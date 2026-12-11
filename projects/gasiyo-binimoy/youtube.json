@@ -1,0 +1,25 @@
+{
+  "title": "Udbhide Gasiyo Binimoy (gas exchange in plants), Topic 01 (7.1) - full 11.6 s intro clip",
+  "zooms": [
+    [0.0, 2.5, 1.3, 1.36, 560, 320],
+    [2.5, 4.0, 1.45, 1.5, 960, 290],
+    [4.0, 7.0, 1.18, 1.22, 760, 330],
+    [7.0, 8.5, 1.3, 1.35, 500, 300],
+    [8.5, 10.4, 1.25, 1.3, 620, 300],
+    [10.4, 11.0, 1.12, 1.0, 640, 360],
+    [11.0, 11.634, 1.0, 1.0, 640, 360]
+  ],
+  "leaks": [[2.4, "yellow"], [3.9, "yellow"], [6.9, "yellow"]],
+  "captions": [
+    {"setup_at": 0.1, "punch_at": 1.76, "end": 2.45, "setup": "আজকে আমরা শুরু করছি",
+     "punch": "[l]নতুন[/l] অধ্যায়!", "color": "yellow", "sticker": "📚"},
+    {"setup_at": 2.6, "punch_at": 2.84, "end": 3.9, "setup": "আজকের টপিক",
+     "punch": "গ্যাসীয় বিনিময়", "color": "yellow", "sticker": "🌿"},
+    {"setup_at": 4.05, "punch_at": 5.64, "end": 6.85, "setup": "এই অধ্যায় থেকে আসা",
+     "punch": "[l]বিগত[/l] বছরের প্রশ্ন", "color": "yellow", "sticker": "📖"},
+    {"setup_at": 7.05, "punch_at": 8.56, "end": 9.6, "setup": "সামনের বছরগুলোতে",
+     "mark": "সামনের বছরগুলোতে", "mark_delay": 0.4,
+     "punch": "[l]কী[/l] প্রশ্ন আসবে?", "color": "yellow", "bang": true}
+  ],
+  "sfx": [["boom", 0.0, 0.5]]
+}
