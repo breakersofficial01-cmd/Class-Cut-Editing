@@ -4,9 +4,8 @@ Source: 15 s owner-supplied clip, 1280x720, 30 fps, 44.1 kHz. A Bangla physics c
 frequency), teacher standing at a dark set, question slide in a purple box across the top. The channel
 watermarks belong to another brand: **never copy their logos, names or slide frame**, only the editing ideas.
 
-> Status: **learning only, not approved house style.** `docs/STYLE_GUIDE.md` (white text + yellow accent)
-> still wins. This look breaks two hard rules (purple fill, red/orange leak). Use it only if the owner
-> asks for "the lavender style" or for a test. The ideas that fit our house style are listed at the end.
+> Status: **owner-approved DEFAULT since 2026-12-12** ("edit it in this manner now"). The working rules are in
+> the DEFAULT section of `docs/STYLE_GUIDE.md`. The renderer is `engine/kinetic_intro.py`.
 
 ## 1. Caption layout
 - **Position: mid-left, in the empty dark space beside the teacher** (x ~ 2-35 % of width, y ~ 45-65 %),
@@ -67,7 +66,7 @@ Each line has its own entrance, staggered ~0.25 s, so one caption builds in 3 st
   "এইটা যে ভুলে যাবে এই ম্যাথ পারবে না") -> [leak] -> rule ("যতক্ষণ মাধ্যম একই, বেগ একই") -> one-line summary.
   It is a mini-lesson in the hook: the viewer learns the rule *and* is warned they'll fail without it.
 
-## What to borrow for our house style (no rule broken)
+## Ideas that also fit the classic style (no classic rule broken)
 1. **Three-tier stack with a right-aligned tail** and the big keyword in the middle.
 2. **Blur-in** for setup/tail lines and the **typewriter-spread** entrance for the punch word, as alternatives to our wipe/slide-up.
 3. **Mid-left placement in empty space** when the teacher stands right of frame (a per-caption `pos` override).
@@ -76,5 +75,4 @@ Each line has its own entrance, staggered ~0.25 s, so one caption builds in 3 st
 6. **English terms in a Latin geometric italic** instead of rendering them with the Bangla font.
 7. A denser caption rhythm (a group every ~2 s) for fast-talking segments.
 
-Machine-readable values: `engine/style/presets/lavender_kinetic.json`. The renderer can't draw gradient fills or
-the blur/typewriter entrances yet. Add them to `engine/youtube_intro.py` before using this preset.
+Machine-readable values: `engine/style/presets/lavender_kinetic.json`, rendered by `engine/kinetic_intro.py`.

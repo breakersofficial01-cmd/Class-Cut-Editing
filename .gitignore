@@ -3,3 +3,4 @@
 *.raw
 __pycache__/
 engine/fonts/LiAdor*
+engine/fonts/Poppins*

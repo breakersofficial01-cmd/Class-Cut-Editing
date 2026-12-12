@@ -1,0 +1,184 @@
+{
+  "title": "Engine test: rebuild reference 02's captions on the reference clip (not for delivery)",
+  "first_frame_punch": [
+    1.3,
+    0.2,
+    640,
+    200
+  ],
+  "leaks": [
+    10.65
+  ],
+  "groups": [
+    {
+      "end": 1.95,
+      "lines": [
+        {
+          "text": "যদি",
+          "role": "lead",
+          "at": 0.25,
+          "dx": 70
+        },
+        {
+          "text": "মাধ্যম",
+          "role": "big",
+          "at": 0.45
+        },
+        {
+          "text": "চেঞ্জ হয়",
+          "role": "tail",
+          "at": 0.75
+        }
+      ],
+      "y": 330
+    },
+    {
+      "end": 2.7,
+      "y": 330,
+      "lines": [
+        {
+          "text": "তরঙ্গবেগ",
+          "role": "big",
+          "at": 2.0,
+          "size": 90
+        },
+        {
+          "text": "চেঞ্জ হবে",
+          "role": "tail",
+          "at": 2.45
+        }
+      ]
+    },
+    {
+      "end": 3.95,
+      "y": 330,
+      "lines": [
+        {
+          "text": "যদি উৎস",
+          "role": "big",
+          "at": 2.75,
+          "size": 90,
+          "in": "slide_left"
+        },
+        {
+          "text": "চেঞ্জ হয়",
+          "role": "tail",
+          "at": 3.4
+        }
+      ]
+    },
+    {
+      "end": 6.05,
+      "y": 330,
+      "exit": "blur_out",
+      "lines": [
+        {
+          "text": "Frequency",
+          "role": "big",
+          "at": 4.2,
+          "size": 84
+        },
+        {
+          "text": "f চেঞ্জ হবে",
+          "role": "tail",
+          "at": 5.2
+        }
+      ]
+    },
+    {
+      "end": 7.6,
+      "y": 330,
+      "lines": [
+        {
+          "text": "এইটা কিন্তু",
+          "role": "lead",
+          "at": 6.25,
+          "dx": 60
+        },
+        {
+          "text": "মাথায় রাখতে হবে",
+          "role": "big",
+          "at": 6.95,
+          "size": 84
+        }
+      ]
+    },
+    {
+      "end": 10.65,
+      "y": 330,
+      "lines": [
+        {
+          "text": "এইটা যে ভুলে যাবে",
+          "role": "lead",
+          "at": 7.75,
+          "in": "blur_in",
+          "dx": 30
+        },
+        {
+          "text": "এই ম্যাথ",
+          "role": "big",
+          "at": 9.2
+        },
+        {
+          "text": "পারবে না",
+          "role": "tail",
+          "at": 9.6
+        }
+      ]
+    },
+    {
+      "end": 12.7,
+      "y": 330,
+      "exit": "blur_out",
+      "lines": [
+        {
+          "text": "যতক্ষণ",
+          "role": "lead",
+          "at": 11.0
+        },
+        {
+          "text": "মাধ্যম",
+          "role": "big",
+          "at": 11.6,
+          "dx": 40
+        },
+        {
+          "text": "একই",
+          "role": "tail",
+          "at": 12.05
+        }
+      ]
+    },
+    {
+      "end": 13.4,
+      "y": 330,
+      "lines": [
+        {
+          "text": "বেগ একই",
+          "role": "big",
+          "at": 12.75,
+          "size": 84,
+          "in": "slide_left"
+        }
+      ]
+    },
+    {
+      "end": 14.95,
+      "pos": "bottom",
+      "lines": [
+        {
+          "text": "[g]মাধ্যম[/g] চেঞ্জ তো [g]বেগ[/g] চেঞ্জ",
+          "role": "summary",
+          "at": 13.6
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    [
+      "sparkle",
+      0.3,
+      0.7
+    ]
+  ]
+}

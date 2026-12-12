@@ -1,6 +1,6 @@
 ---
 name: youtube-intro
-description: Edit the first ~20 seconds of a Breaking School Bangla class video for YouTube in the approved house style (Li Ador 3D white+yellow captions, stickers, light leaks, jump zooms, synthesized SFX). Use when the user shares a video or Drive link and asks to edit / make engaging / "edit that 20 seconds" / make an intro.
+description: Edit the first ~20 seconds of a Breaking School Bangla class video for YouTube in the approved house style (default since 2026-12-12 is the lavender kinetic look - gradient Li Ador keywords, typewriter/blur/slide entrances, warm light leak; classic white+yellow 3D only on request). Use when the user shares a video or Drive link and asks to edit / make engaging / "edit that 20 seconds" / make an intro.
 ---
 
 # YouTube intro: one-shot workflow
@@ -15,8 +15,8 @@ Work dir: `W=<scratchpad>/<slug>` (slug = short English name of the topic, e.g. 
 ```
 bash engine/setup.sh
 ```
-If it reports missing Li Ador fonts, ask the user to upload the three .ttf files (Bold Italic, Italic,
-ExtraLight Italic) and copy them into `engine/fonts/` with the names it prints. Never substitute another font.
+If it reports missing Li Ador fonts, ask the user to upload Li Ador Noirrit Bold Italic (all three .ttf files
+only for the classic style) and copy them into `engine/fonts/` with the names it prints. Never substitute another font.
 
 ## 2. Get the video
 ```
@@ -36,23 +36,35 @@ Then **Read** `$W/an/contact.png` and the `grid_*.png` frames. Note:
 - slide changes from `report.json` `scene_cuts` (each gets a light leak + a ~3 s caption-free 1.0x hold);
 - the meaning of each sentence (the transcript is phonetic; reconstruct the real Bangla).
 
-## 4. Write `projects/<slug>/youtube.json`
-Copy the structure of `projects/tarunasthi-mcq11/youtube.json` (the gold example). Style keys come from
-`engine/style/house_style.json`, so the project file holds **content only**:
-- `zooms`: `[start, end, z_start, z_end, cx, cy]` in **1280x720 design coords** (use the grid frames).
-  Hard cuts between levels. Cover the whole clip. The last segment ends at 1.0 about 0.6 s before the end.
-- `leaks`: `[[t, "yellow"], ...]` at each idea or slide change (3-5 total).
-- `captions`: 5-6 objects `{setup_at, punch_at, end, setup, punch, color:"yellow", sticker | bang, mark?,
-  mark_delay?}`. Follow the recipe and the **Hard rules** in the style guide (white+yellow only, "Hard" not
-  হঠাৎ, `[l]..[/l]` light words, no caption during the first ~3 s of a new slide, last caption ends
-  ~3 s before the clip end).
-- `sfx`: `[["boom", 0.0, 0.5]]` (everything else is automatic).
+## 4. Write `projects/<slug>/kinetic.json` (default style)
+Copy the structure of `projects/_ref02-test/kinetic.json`. Style keys come from
+`engine/style/presets/lavender_kinetic.json`; follow the DEFAULT section of `docs/STYLE_GUIDE.md`.
+```
+{"first_frame_punch": [1.3, 0.2, <face cx>, <face cy>],
+ "leaks": [<t of the main idea change>],
+ "groups": [
+   {"end": 1.95, "lines": [                                   # pos "left" (default), x 40, big top y 320
+      {"text": "যদি", "role": "lead", "at": 0.25, "dx": 70},
+      {"text": "মাধ্যম", "role": "big", "at": 0.45},
+      {"text": "চেঞ্জ হয়", "role": "tail", "at": 0.75}]},
+   {"end": 3.9, "lines": [{"text": "যদি উৎস", "role": "big", "at": 2.75, "size": 90, "in": "slide_left"}, ...]},
+   {"end": 14.0, "pos": "bottom", "lines": [{"text": "[g]মাধ্যম[/g] চেঞ্জ তো [g]বেগ[/g] চেঞ্জ", "role": "summary", "at": 12.6}]}],
+ "sfx": [["sparkle", 0.3, 0.7]]}
+```
+- Coordinates are 1280x720 design px. Put the stack where the frame is empty: if the teacher is on the
+  left, give the group `"x": 760` (or so). Never cover the face or the slide text.
+- `at` = word timestamps from words.json (lead slightly before, big ON the keyword, tail on the result word).
+- Group `end` = just before the next group's first `at` (≥0.1 s gap). Optional `"exit": "blur_out"`.
+- Lines: `role` lead | big | tail | summary; optional `in` (typewriter | blur_in | slide_left),
+  `size`, `dx`, `end`.
 
 ## 5. Render
 ```
-python3 -I engine/youtube_intro.py projects/<slug>/youtube.json $W/src.mp4 $W/<Slug>_YouTube_Intro.mp4
+python3 -I engine/kinetic_intro.py projects/<slug>/kinetic.json $W/src.mp4 $W/<Slug>_YouTube_Intro.mp4
 ```
-(~40 s). Output matches the source size, fps and audio rate automatically.
+(~10-40 s). Output matches the source size, fps, length and audio rate automatically.
+(Classic style only on request: `projects/<slug>/youtube.json` + `engine/youtube_intro.py`, see the gold
+example `projects/tarunasthi-mcq11/`.)
 
 ## 6. QC before sending (do not skip)
 Extract one frame mid-way through every caption plus one at the end:
@@ -61,9 +73,10 @@ for t in <list>; do ffmpeg -v error -y -ss $t -i OUT.mp4 -frames:v 1 -vf scale=6
 ```
 Tile them into one image with PIL and **Read** it. Check:
 - Bangla conjuncts look right; no raw `{\...}` tag text visible; nothing cut off at the frame edges;
-- setup and punch lines don't overlap; stickers and "?!" don't cover the text;
-- only white and yellow text; the marker bar sits behind the marked words;
-- zoom targets frame the face or the board word (not empty space);
+- lead / big / tail lines don't collide, the tail ends under the big word's end;
+- no text over the face or the slide; long keywords not running into the teacher;
+- big keyword in the lavender gradient, small lines white, English in Poppins;
+- also grab one frame ~0.1 s after a typewriter / slide / blur start to see the motion;
 - the last frame is unzoomed with no text (clean join).
 Also run `ffmpeg -i OUT.mp4 -af ebur128=peak=true -f null -` and check the peak is at most -0.5 dBFS,
 and that the duration matches the source to within 0.1 s.
@@ -73,5 +86,5 @@ Fix and re-render if anything fails. One extra QC loop is cheaper than a revisio
 - SendUserFile the MP4 (status normal) with a one-line caption.
 - Short summary: the captions used (Bangla), where the zooms and leaks are, and anything uncertain in the
   transcript that the owner should double-check.
-- Commit `projects/<slug>/youtube.json` (never commit videos or the Li Ador fonts) and push to the
+- Commit `projects/<slug>/kinetic.json` (never commit videos or the Li Ador fonts) and push to the
   session's branch.

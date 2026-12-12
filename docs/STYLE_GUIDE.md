@@ -1,5 +1,45 @@
 # Breaking School: YouTube intro edit, house style
 
+## DEFAULT since 2026-12-12: "lavender kinetic" (owner: "edit it in this manner now")
+The owner switched the default look to reference 02 (`docs/references/ref02-lavender-kinetic.md`).
+Renderer: `engine/kinetic_intro.py`, style values: `engine/style/presets/lavender_kinetic.json`,
+per-video content: `projects/<slug>/kinetic.json`. The "classic" white+yellow 3D look below is kept only
+for when the owner asks for it by name. Its color, font and 3D rules do **not** apply to the default.
+
+**Still valid from the classic rules:** YouTube 16:9, same resolution/fps/length/speed/voice level, no
+top/bottom banners, CTAs, stickers, question cards or answer reveals, "Hard" instead of হঠাৎ, captions
+rewritten by meaning (never garbled transcript), correct science spellings.
+
+**Text**
+- Bangla: Li Ador Noirrit **Bold Italic** only (all tiers). English words: **Poppins ExtraBold Italic**
+  (auto-split by the engine). Flat 2D, soft drop shadow only: no 3D, outline or glow.
+- Big keyword: vertical gradient `#A086FE` -> `#ECBDFC`. Lead/tail lines: white.
+- Layout: in the empty space beside the teacher (default mid-left, x 40, big word top at y≈320 of 720).
+  Stack = `lead` (small, above) -> `big` -> `tail` (small, right-aligned to the big word's end).
+  If the teacher stands left, set the group's `x` to the right side (e.g. 760).
+- Last group: one `summary` line bottom-center, keywords wrapped in `[g]..[/g]` (gradient).
+- Entrances, ~0.25 s apart: `typewriter` (lead, big), `blur_in` (tail, summary), `slide_left`
+  (use on 1-2 groups that start a new condition, e.g. "যদি উৎস"). Exit: `cut`, or `blur_out` before a pause.
+
+**Writing**
+- A new group every ~1.5-2.5 s, text on screen most of the time. Big word = the spoken keyword, landing
+  on its word timestamp. Lead = the 1-2 words before it ("যদি", "যতক্ষণ", "এইটা কিন্তু"). Tail = the result
+  ("চেঞ্জ হয়", "পারবে না", "একই").
+- Beat order that works: condition -> consequence -> 2nd condition -> consequence -> **warning**
+  ("এটা না জানলে এই অঙ্ক পারবে না") -> [leak] -> rule -> one-line summary.
+- Long keywords (6+ clusters or 2 words) use `"size": 84-90` so they don't reach the teacher.
+
+**Picture and sound**
+- `first_frame_punch: [1.3, 0.2, cx, cy]` on the face: a jolt on frame 1, then wide and static.
+  Optional `zooms` only if the teacher is tiny in frame.
+- `leaks`: 1 (max 2) warm burns at the main idea change (orange -> white flash -> red, 0.4 s).
+- SFX automatic (ticks on typewriter, air on blur-in, whoosh on slide/leak); add `["sparkle", 0.3, 0.7]`.
+- Last group (summary) ends ≥1 s before the clip end; no fade to black (the long video is appended).
+
+---
+
+# CLASSIC style (white + yellow 3D), only when the owner asks for it
+
 This is the approved result of a long review session with the owner. Follow it exactly. Don't "improve"
 it with ideas the owner already rejected (see **Rejected**). The gold-standard example is
 `projects/tarunasthi-mcq11/youtube.json` (MCQ 11, তরুণাস্থি). Render that file to see the target look.

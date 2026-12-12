@@ -17,6 +17,10 @@ fc-list | grep -q NotoColorEmoji || apt-get install -y -q fonts-noto-color-emoji
 echo "== tools"
 for t in ffmpeg ffprobe; do command -v $t >/dev/null || { echo "MISSING: $t"; }; done
 
+echo "== latin font for English words (Poppins ExtraBold Italic, OFL)"
+[ -f fonts/Poppins-ExtraBoldItalic.ttf ] || curl -sfL -o fonts/Poppins-ExtraBoldItalic.ttf \
+  https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-ExtraBoldItalic.ttf || echo "  MISSING Poppins"
+
 echo "== house fonts (Li Ador Noirrit, licensed - not stored in git; owner re-uploads each session)"
 # auto-install from chat uploads (file names like <id>-Li_Ador_Noirrit_Bold_Italic.ttf)
 for up in /root/.claude/uploads/*/*; do
@@ -32,7 +36,8 @@ for f in LiAdorNoirrit-BoldItalic.ttf LiAdorNoirrit-Italic.ttf LiAdorNoirrit-Ext
   [ -f fonts/$f ] || { echo "  MISSING fonts/$f"; missing=1; }
 done
 if [ $missing = 1 ]; then
-  echo "  -> Ask the user to upload the three Li Ador Noirrit .ttf files (Bold Italic, Italic, ExtraLight Italic),"
+  echo "  -> Default (lavender kinetic) style needs only Li Ador Noirrit Bold Italic; classic needs all three."
+  echo "  -> Ask the user to upload the missing Li Ador Noirrit .ttf files,"
   echo "     then copy them to engine/fonts/ with the names above. Do NOT substitute another font silently."
 else
   echo "  ok"
