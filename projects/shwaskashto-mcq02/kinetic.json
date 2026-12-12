@@ -1,0 +1,333 @@
+{
+ "title": "MCQ 02 - why breathing gets hard under a big tree at night (respiration), lavender kinetic",
+ "caption_style": {
+  "backdrop": 0.5
+ },
+ "first_frame_punch": [
+  1.3,
+  0.2,
+  960,
+  300
+ ],
+ "leaks": [
+  5.55,
+  32.2
+ ],
+ "groups": [
+  {
+   "end": 1.58,
+   "x": 430,
+   "max_w": 560,
+   "lines": [
+    {
+     "text": "রাতে",
+     "role": "lead",
+     "at": 0.05
+    },
+    {
+     "text": "গাছের নিচে",
+     "role": "big",
+     "at": 0.86
+    },
+    {
+     "text": "ঘুমালে",
+     "role": "tail",
+     "at": 1.34
+    }
+   ]
+  },
+  {
+   "end": 3.45,
+   "x": 430,
+   "max_w": 560,
+   "lines": [
+    {
+     "text": "শ্বাসকষ্ট",
+     "role": "big",
+     "at": 1.66
+    },
+    {
+     "text": "কেন?",
+     "role": "tail",
+     "at": 2.44
+    }
+   ]
+  },
+  {
+   "end": 4.35,
+   "x": 430,
+   "max_w": 340,
+   "exit": "blur_out",
+   "lines": [
+    {
+     "text": "শ্বসনের",
+     "role": "big",
+     "at": 3.62,
+     "in": "slide_left"
+    },
+    {
+     "text": "জন্য!",
+     "role": "tail",
+     "at": 4.06
+    }
+   ]
+  },
+  {
+   "end": 8.35,
+   "x": 985,
+   "max_w": 250,
+   "lines": [
+    {
+     "text": "এই গাছটা",
+     "role": "lead",
+     "at": 6.18
+    },
+    {
+     "text": "কী করে?",
+     "role": "big",
+     "at": 7.0
+    }
+   ]
+  },
+  {
+   "end": 10.6,
+   "x": 935,
+   "max_w": 300,
+   "lines": [
+    {
+     "text": "বাতাস থেকে",
+     "role": "lead",
+     "at": 8.5
+    },
+    {
+     "text": "অক্সিজেন",
+     "role": "big",
+     "at": 9.06
+    },
+    {
+     "text": "টানে",
+     "role": "tail",
+     "at": 9.5
+    }
+   ]
+  },
+  {
+   "end": 12.75,
+   "x": 935,
+   "max_w": 300,
+   "lines": [
+    {
+     "text": "যেহেতু সে",
+     "role": "lead",
+     "at": 10.7
+    },
+    {
+     "text": "শ্বসন",
+     "role": "big",
+     "at": 11.66
+    },
+    {
+     "text": "করছে",
+     "role": "tail",
+     "at": 12.0
+    }
+   ]
+  },
+  {
+   "end": 14.75,
+   "x": 935,
+   "max_w": 300,
+   "exit": "blur_out",
+   "lines": [
+    {
+     "text": "CO2",
+     "role": "big",
+     "at": 12.84,
+     "in": "slide_left"
+    },
+    {
+     "text": "ছাড়ছে",
+     "role": "tail",
+     "at": 13.32
+    }
+   ]
+  },
+  {
+   "end": 17.7,
+   "x": 40,
+   "max_w": 420,
+   "lines": [
+    {
+     "text": "গাছের আশেপাশে",
+     "role": "big",
+     "at": 14.86
+    },
+    {
+     "text": "ওখানে",
+     "role": "tail",
+     "at": 17.15
+    }
+   ],
+   "backdrop": 1.0
+  },
+  {
+   "end": 19.2,
+   "x": 40,
+   "max_w": 420,
+   "lines": [
+    {
+     "text": "অক্সিজেনের",
+     "role": "big",
+     "at": 17.81
+    },
+    {
+     "text": "অভাব!",
+     "role": "tail",
+     "at": 18.53
+    }
+   ],
+   "backdrop": 1.0
+  },
+  {
+   "end": 21.1,
+   "x": 40,
+   "max_w": 420,
+   "lines": [
+    {
+     "text": "গাছ তো",
+     "role": "lead",
+     "at": 19.6
+    },
+    {
+     "text": "অক্সিজেন",
+     "role": "big",
+     "at": 20.01
+    },
+    {
+     "text": "বানায়",
+     "role": "tail",
+     "at": 20.39
+    }
+   ],
+   "backdrop": 1.0
+  },
+  {
+   "end": 23.9,
+   "x": 40,
+   "max_w": 440,
+   "exit": "blur_out",
+   "lines": [
+    {
+     "text": "কিন্তু রাতে",
+     "role": "lead",
+     "at": 21.19
+    },
+    {
+     "text": "সালোকসংশ্লেষণ",
+     "role": "big",
+     "at": 22.1
+    },
+    {
+     "text": "করে না!",
+     "role": "tail",
+     "at": 23.08
+    }
+   ],
+   "backdrop": 1.0
+  },
+  {
+   "end": 29.05,
+   "x": 900,
+   "max_w": 330,
+   "lines": [
+    {
+     "text": "রাতে গাছ",
+     "role": "lead",
+     "at": 27.4
+    },
+    {
+     "text": "অক্সিজেন",
+     "role": "big",
+     "at": 27.85
+    },
+    {
+     "text": "বানায় না",
+     "role": "tail",
+     "at": 28.43
+    }
+   ]
+  },
+  {
+   "end": 30.8,
+   "x": 900,
+   "max_w": 330,
+   "lines": [
+    {
+     "text": "উল্টো অক্সিজেন",
+     "role": "lead",
+     "at": 29.13
+    },
+    {
+     "text": "খেয়ে ফেলে!",
+     "role": "big",
+     "at": 29.91
+    }
+   ]
+  },
+  {
+   "end": 32.15,
+   "x": 900,
+   "max_w": 330,
+   "lines": [
+    {
+     "text": "CO2",
+     "role": "big",
+     "at": 30.87,
+     "in": "slide_left"
+    },
+    {
+     "text": "ছেড়ে দেয়",
+     "role": "tail",
+     "at": 31.69
+    }
+   ]
+  },
+  {
+   "end": 34.4,
+   "x": 900,
+   "max_w": 330,
+   "exit": "blur_out",
+   "lines": [
+    {
+     "text": "অক্সিজেন কম",
+     "role": "lead",
+     "at": 32.61
+    },
+    {
+     "text": "CO2 বেশি",
+     "role": "big",
+     "at": 33.09
+    }
+   ]
+  },
+  {
+   "end": 36.0,
+   "pos": "bottom",
+   "x": 40,
+   "lines": [
+    {
+     "text": "[g]অক্সিজেন[/g] কম তো [g]শ্বাসকষ্ট[/g]",
+     "role": "summary",
+     "at": 34.63
+    }
+   ]
+  }
+ ],
+ "sfx": [
+  [
+   "sparkle",
+   0.3,
+   0.7
+  ]
+ ]
+}

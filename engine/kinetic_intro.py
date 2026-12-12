@@ -128,7 +128,7 @@ GT, GB = _hex(CAP["big_fill"]["top"]), _hex(CAP["big_fill"]["bottom"])
 PAD = 40
 
 
-def render_line(text, size, default_fill):
+def render_line(text, size, default_fill, backdrop=0.0):
     """RGBA image of one line at frame scale, cluster x-boundaries (for typewriter), ink box."""
     s = int(round(size * K))
     pieces = []                                   # (text, fill, script)
@@ -172,6 +172,12 @@ def render_line(text, size, default_fill):
     shadow = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     shadow.putalpha(a)
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    if backdrop > 0:          # soft dark halo so text reads over busy slides
+        halo = Image.fromarray(ink).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(14 * K))
+        halo = halo.point(lambda v: min(255, int(v * 2.2 * backdrop)))
+        hl = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        hl.putalpha(halo)
+        img.alpha_composite(hl)
     img.alpha_composite(shadow, (int(sh["offset"][0] * K), int(sh["offset"][1] * K)))
     img.alpha_composite(face)
     return img, sorted(set(int(b) for b in bounds)), box
@@ -190,7 +196,13 @@ for g in cfg["groups"]:
     R = []
     for ln in g["lines"]:
         role = ln["role"]
-        img, bnds, box = render_line(ln["text"], ln.get("size", SIZES[role]), FILLS[role])
+        size = ln.get("size", SIZES[role])
+        bd = g.get("backdrop", CAP.get("backdrop", 0.0))
+        img, bnds, box = render_line(ln["text"], size, FILLS[role], bd)
+        max_w = g.get("max_w")
+        if max_w and (box[2] - box[0]) / K > max_w:      # auto-shrink to fit the free space
+            size = size * max_w / ((box[2] - box[0]) / K)
+            img, bnds, box = render_line(ln["text"], size, FILLS[role], bd)
         R.append(dict(ln=ln, role=role, img=img, bounds=bnds, box=box,
                       h=(box[3] - box[1]) / K, w=(box[2] - box[0]) / K))
     big = next((r for r in R if r["role"] == "big"), R[0])
@@ -204,7 +216,7 @@ for g in cfg["groups"]:
     for i, r in enumerate(R):
         ln = r["ln"]
         if pos == "bottom":
-            x_ink = W / 2 - r["w"] / 2
+            x_ink = gx if "x" in g else W / 2 - r["w"] / 2
         elif r["role"] == "tail" and r is not big:
             x_ink = gx + big["w"] - r["w"] + ln.get("dx", 0)
         else:
