@@ -38,8 +38,9 @@ _proj = json.load(open(sys.argv[1]))
 _cap = {**cfg.get("caption_style", {}), **_proj.get("caption_style", {})}
 cfg.update(_proj)
 cfg["caption_style"] = _cap
-# Design space for captions / zoom targets is always 1280x720; the real frame is probed from the source.
-W, H = 1280, 720
+# Design space for captions / zoom targets: 1280x720 by default (YouTube 16:9); a project can set
+# "design_size": [1080, 1920] for a vertical short. The real frame is probed from the source.
+W, H = cfg.get("design_size", [1280, 720])
 
 
 def _probe(path):
