@@ -1,8 +1,26 @@
-# Style specs B–E (studied from the owner's reference edits, Dec 2026)
+# Style specs A–I (studied from the owner's reference edits, Dec 2026)
 
-All references: 864x480 (16:9), 30 fps, 20-29 s hook edits of a Breaking School class. Render at the
-source's resolution. Contact sheets (one frame every 0.5 s, first 15 s) are in `frames/style-X-0-15s.jpg`:
-open them before building a clip in that style. Style A = `docs/STYLE_GUIDE.md`.
+All references are 16:9 hook edits (B–E 864x480, A and F–I 1280x720; 15-50 s). Render at the source's
+resolution. Contact sheets (one frame every 0.5 s, first 15 s) are in `frames/style-X-0-15s.jpg`: open
+them before building a clip in that style. The House gold-3D intro = `docs/STYLE_GUIDE.md`.
+
+---
+
+## Style A: Violet Glide  (ref Drive file `Style A`, physics wave theory, talk-to-camera)
+**Feel:** calm, premium, confident. Teacher stands on a dark set with the question card on top.
+
+**Captions**
+- Placed in the **empty dark space beside the teacher** (left or centre), not a fixed subtitle line;
+  occasionally a long line runs along the bottom.
+- Font: heavy **italic** Bangla display. Colour: **lavender → violet** fill with soft violet glow; English
+  terms (Frequency) same colour. Small lead-in words above/below in smaller italic.
+- Builds word by word; key word big ("মাধ্যম", "তরঙ্গবেগ", "এই ম্যাথ"), short tail line small under it.
+  Line clears every phrase (~1.5-2.5 s).
+
+**Picture:** locked medium shot, slight push-in. One **red colour-flash** (0.3 s) on a warning line
+("এই ম্যাথ পারবে না"). No cut-aways.
+
+**Sound:** soft swish per word, a hit on the red flash.
 
 ---
 
@@ -99,3 +117,69 @@ chalk-maths texture** (formulas on a dark board) behind the teacher to mark a ne
 around 15 s and the class continues clean.
 
 **Sound:** soft pop per word, a light zap on the glow word, tick sound with the stopwatch icon.
+
+---
+
+## Style F: Promo Hype  (ref `VID_20261213_051654.mp4`, biology course promo over a screen recording)
+**Feel:** sales energy. Use only for promo/offer clips, not normal teaching.
+
+- Teacher (cut out) in front of a **screen recording** of the YouTube channel / class list.
+- Bangla info lines in a **blue glass card** top-right, typing in line by line.
+- Huge **gold 3D headline** ("PREMIUM CLASS"): heavy condensed English caps, gold gradient + dark
+  extrusion, slams in letter by letter with slight glitch, holds ~3 s.
+- **Subject tag boxes**: bold white caps on solid blue/teal rectangles ("BIOLOGY", "CHEMISTRY") pop in on
+  the beat of the word.
+- Subtitle line along the bottom in **yellow-green italic** with dark outline.
+- White flash transition (0.3 s) between the promo part and the class footage.
+- Sound: impact boom on the headline, pops on tags, upbeat music bed.
+
+---
+
+## Style G: Neon Motion  (ref `VID_20261213_051937.mp4`, physics electric field / integration)
+**Feel:** modern, techy, the most "motion graphics" style.
+
+**Captions**
+- Heavy Bangla display with strong **neon glow**, colour per role: **yellow-orange** hook term
+  ("তড়িৎ ক্ষেত্রটা", "Integration"), **red-pink** contrast term ("অসম তড়িৎ ক্ষেত্র"), **blue** action
+  ("করতে হবে"), **teal-cyan** reassurance ("কোন ঝামেলা নেই"), **yellow-green** payoff word.
+- A **typewriter line** with a blinking cursor runs along the bottom in pink/white for a long sentence.
+- Stacked 2-line punch with a small white lead-in word above.
+
+**Graphics**
+- **Glass pill badges** (teal/violet, rounded, glowing) for symbols or options (E_x, E_y,
+  "একমাত্রিক হোক / দ্বিমাত্রিক হোক") pop in at top-right with sparkles.
+- A **full-screen animated diagram scene** (dark navy space background): axes draw on, a vector arrow
+  grows, labels appear, a highlighted area fills in yellow. Build it to match the clip's concept.
+
+**Picture:** dark set, slight push-ins; the diagram scene replaces the teacher for 3-5 s.
+**Sound:** digital blips per word, whoosh into the diagram, ticks as lines draw.
+
+---
+
+## Style H: Announcement  (ref `VID_20261213_052042.mp4`, HSC 27 Physics Champ announcement, 50 s)
+**Feel:** official, branded, exciting news. Only for announcements/exams/offers.
+
+- Opens with a **blue tech intro card** (0-3 s): blue grid background, the teacher's footage shrinks into
+  a framed **picture-in-picture**, bold italic white title ("HSC 27 / PHYSICS CHAMP") slides in with
+  small bullet chips (offer points), then zooms back to full frame.
+- Captions bottom-centre, **heavy italic caps**, colour per meaning: **blue** for the headline
+  ("ANNOUNCEMENT", "2015 সালে HSC"), **green** for positive ("Test পরীক্ষা শেষ?", "CONFIDENCE BUILD"),
+  **gold/yellow** for money/goal ("৫ লক্ষ টাকা", "BUET-এ Chance পাবো?").
+- Tiny white lead-in text above each line; a matching **icon** after the line (megaphone, green check,
+  money, signal bars).
+- Locked talk-to-camera shot, gentle push-ins.
+- Sound: whoosh on the intro card, chime on each icon, light music bed.
+
+---
+
+## Style I: Formula Blue  (ref `VID_20261213_052904.mp4`, physics MCQ, calculation)
+**Feel:** "now the maths begins" — focused, slightly dramatic.
+
+- When calculation starts, a **floating maths-formula overlay** (quadratic formula, integrals, log,
+  sqrt in thin white strokes) drifts across the frame for 2-4 s.
+- Captions: small white lead-in line ("এইবার একটা ম্যাথ আসছে") + **heavy blue italic punch word with
+  white outline** ("হিসাব-নিকাশ", "একটি ইস্পাতের") + small white tail line under it, bottom-left /
+  bottom-centre. Builds word by word.
+- **Warm orange light-leak** flash (0.4 s) to change section; brief fade-to-dark at the end.
+- Teacher stays wide (board + MCQ options visible); no zoom tricks so the options remain readable.
+- Sound: low riser under the formula overlay, swoosh on the light-leak, soft pop per punch word.

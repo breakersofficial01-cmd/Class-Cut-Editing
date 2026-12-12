@@ -12,8 +12,8 @@ style questions: they were settled with the owner and are written down there.
 
 ## Clips from long lectures (Reels/Shorts) — style library
 When cutting several clips from a long class, never edit randomly: pick one style per clip from
-**`docs/styles/README.md`** (styles A–E, studied from the owner's reference edits; specs in
-`docs/styles/catalog.md`, Style A = `docs/STYLE_GUIDE.md`). Choose the style that fits the clip's moment
+**`docs/styles/README.md`** (styles A–I plus the House gold-3D intro, studied from the owner's 9
+reference edits in Drive; specs in `docs/styles/catalog.md`, House = `docs/STYLE_GUIDE.md`). Choose the style that fits the clip's moment
 and rotate so consecutive clips never share a style.
 
 ## Key rules (details in docs/STYLE_GUIDE.md)
