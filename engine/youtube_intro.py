@@ -517,7 +517,7 @@ with wave.open(WAV, "wb") as w:
 # ---------- final: captions burned in, speech level untouched, SFX underneath ----------
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp_v, "-i", SRC, "-i", WAV, "-filter_complex",
                 f"[0:v]ass={ASS}:fontsdir={FONTS_DIR}[v];[2:a]volume={cfg['sfx_volume']}[fx];"
-                f"[1:a][fx]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.89:level=false[a]",
+                f"[1:a][fx]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.84:level=false[a]",
                 "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "16", "-preset", "slow",
                 "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", str(SR),
                 "-ac", "2", "-t", f"{dur:.3f}", "-movflags", "+faststart", OUT], check=True)
