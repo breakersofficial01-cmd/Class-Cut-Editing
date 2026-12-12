@@ -1,0 +1,406 @@
+{
+ "title": "MCQ 06 - which nutrient helps plant respiration (answer: magnesium), lavender kinetic",
+ "caption_style": {
+  "backdrop": 0.6
+ },
+ "first_frame_punch": [
+  1.3,
+  0.2,
+  960,
+  300
+ ],
+ "leaks": [
+  7.62,
+  51.55
+ ],
+ "groups": [
+  {
+   "end": 2.5,
+   "x": 360,
+   "max_w": 560,
+   "lines": [
+    {
+     "text": "উদ্ভিদের",
+     "role": "lead",
+     "at": 0.05
+    },
+    {
+     "text": "শ্বসনে",
+     "role": "big",
+     "at": 0.4
+    },
+    {
+     "text": "সাহায্য করে কে?",
+     "role": "tail",
+     "at": 1.08
+    }
+   ]
+  },
+  {
+   "end": 4.6,
+   "x": 360,
+   "max_w": 360,
+   "lines": [
+    {
+     "text": "চারটার মধ্যে",
+     "role": "lead",
+     "at": 2.9
+    },
+    {
+     "text": "কোনটি?",
+     "role": "big",
+     "at": 3.98,
+     "in": "slide_left"
+    }
+   ]
+  },
+  {
+   "end": 7.55,
+   "x": 820,
+   "max_w": 360,
+   "exit": "blur_out",
+   "lines": [
+    {
+     "text": "চলো দেখি",
+     "role": "lead",
+     "at": 5.45
+    },
+    {
+     "text": "পুষ্টি উপাদানের",
+     "role": "big",
+     "at": 5.7
+    },
+    {
+     "text": "কাজ",
+     "role": "tail",
+     "at": 6.25
+    }
+   ]
+  },
+  {
+   "end": 12.5,
+   "x": 1000,
+   "max_w": 270,
+   "lines": [
+    {
+     "text": "এখান থেকে",
+     "role": "lead",
+     "at": 10.3
+    },
+    {
+     "text": "কী লাগবে?",
+     "role": "big",
+     "at": 10.69
+    }
+   ],
+   "backdrop": 0.9
+  },
+  {
+   "end": 15.3,
+   "x": 1000,
+   "max_w": 270,
+   "lines": [
+    {
+     "text": "প্রত্যেকটার",
+     "role": "lead",
+     "at": 12.66
+    },
+    {
+     "text": "ভূমিকা",
+     "role": "big",
+     "at": 13.68
+    },
+    {
+     "text": "দেওয়া আছে",
+     "role": "tail",
+     "at": 14.1
+    }
+   ],
+   "backdrop": 0.9
+  },
+  {
+   "end": 18.3,
+   "x": 1000,
+   "max_w": 270,
+   "lines": [
+    {
+     "text": "সাথে আরেকটা",
+     "role": "lead",
+     "at": 15.4
+    },
+    {
+     "text": "অভাবজনিত",
+     "role": "big",
+     "at": 16.76
+    },
+    {
+     "text": "লক্ষণ",
+     "role": "tail",
+     "at": 17.4
+    }
+   ],
+   "backdrop": 0.9
+  },
+  {
+   "end": 21.1,
+   "x": 1000,
+   "max_w": 270,
+   "exit": "blur_out",
+   "lines": [
+    {
+     "text": "লক্ষণ বেশি",
+     "role": "lead",
+     "at": 18.85
+    },
+    {
+     "text": "Important!",
+     "role": "big",
+     "at": 19.93,
+     "in": "slide_left"
+    }
+   ],
+   "backdrop": 0.9
+  },
+  {
+   "end": 25.15,
+   "x": 1000,
+   "max_w": 270,
+   "lines": [
+    {
+     "text": "লাইন বাই লাইন",
+     "role": "lead",
+     "at": 23.0
+    },
+    {
+     "text": "সব পড়া",
+     "role": "big",
+     "at": 23.62
+    },
+    {
+     "text": "লাগবে না!",
+     "role": "tail",
+     "at": 24.48
+    }
+   ],
+   "backdrop": 0.9
+  },
+  {
+   "end": 28.5,
+   "x": 1000,
+   "max_w": 270,
+   "lines": [
+    {
+     "text": "যেগুলো",
+     "role": "lead",
+     "at": 25.22
+    },
+    {
+     "text": "দাগানো",
+     "role": "big",
+     "at": 25.98
+    },
+    {
+     "text": "ওখানেই উত্তর!",
+     "role": "tail",
+     "at": 27.4
+    }
+   ],
+   "backdrop": 0.9
+  },
+  {
+   "end": 31.75,
+   "x": 950,
+   "max_w": 320,
+   "lines": [
+    {
+     "text": "আমাদের",
+     "role": "lead",
+     "at": 30.5
+    },
+    {
+     "text": "প্রশ্ন কী?",
+     "role": "big",
+     "at": 31.12
+    }
+   ],
+   "backdrop": 0.9
+  },
+  {
+   "end": 34.4,
+   "x": 950,
+   "max_w": 320,
+   "lines": [
+    {
+     "text": "শ্বসনে",
+     "role": "lead",
+     "at": 31.86
+    },
+    {
+     "text": "কোনটা",
+     "role": "big",
+     "at": 32.72
+    },
+    {
+     "text": "সাহায্য করে?",
+     "role": "tail",
+     "at": 33.5
+    }
+   ],
+   "backdrop": 0.9
+  },
+  {
+   "end": 37.7,
+   "x": 950,
+   "max_w": 320,
+   "lines": [
+    {
+     "text": "খেয়াল করো",
+     "role": "lead",
+     "at": 34.74
+    },
+    {
+     "text": "শ্বসনে",
+     "role": "big",
+     "at": 35.92
+    },
+    {
+     "text": "সাহায্য করে",
+     "role": "tail",
+     "at": 36.62
+    }
+   ],
+   "backdrop": 0.9
+  },
+  {
+   "end": 40.0,
+   "x": 950,
+   "max_w": 320,
+   "exit": "blur_out",
+   "lines": [
+    {
+     "text": "এমন",
+     "role": "lead",
+     "at": 37.74
+    },
+    {
+     "text": "কে আছে?",
+     "role": "big",
+     "at": 37.96,
+     "in": "slide_left"
+    }
+   ],
+   "backdrop": 0.9
+  },
+  {
+   "end": 44.9,
+   "x": 1000,
+   "max_w": 270,
+   "lines": [
+    {
+     "text": "এই যে",
+     "role": "lead",
+     "at": 41.78
+    },
+    {
+     "text": "ম্যাগনেসিয়াম",
+     "role": "big",
+     "at": 42.34
+    }
+   ],
+   "backdrop": 0.9
+  },
+  {
+   "end": 47.95,
+   "x": 1000,
+   "max_w": 270,
+   "lines": [
+    {
+     "text": "ম্যাগনেসিয়াম",
+     "role": "lead",
+     "at": 45.06
+    },
+    {
+     "text": "শ্বসনের",
+     "role": "big",
+     "at": 45.84
+    },
+    {
+     "text": "সাথে যুক্ত!",
+     "role": "tail",
+     "at": 46.5
+    }
+   ],
+   "backdrop": 0.9
+  },
+  {
+   "end": 51.4,
+   "x": 1000,
+   "max_w": 270,
+   "exit": "blur_out",
+   "lines": [
+    {
+     "text": "এই লাইনটা",
+     "role": "lead",
+     "at": 48.08
+    },
+    {
+     "text": "খুঁজে বের",
+     "role": "big",
+     "at": 49.84
+    },
+    {
+     "text": "করতে হবে",
+     "role": "tail",
+     "at": 50.2
+    }
+   ],
+   "backdrop": 0.9
+  },
+  {
+   "end": 53.45,
+   "x": 840,
+   "max_w": 340,
+   "lines": [
+    {
+     "text": "তাহলে",
+     "role": "lead",
+     "at": 51.82
+    },
+    {
+     "text": "অপশন কী?",
+     "role": "big",
+     "at": 52.18
+    }
+   ]
+  },
+  {
+   "end": 55.8,
+   "x": 840,
+   "max_w": 360,
+   "lines": [
+    {
+     "text": "সঠিক উত্তর",
+     "role": "lead",
+     "at": 53.54
+    },
+    {
+     "text": "ম্যাগনেসিয়াম",
+     "role": "big",
+     "at": 53.79
+    },
+    {
+     "text": "(গ)",
+     "role": "tail",
+     "at": 54.3
+    }
+   ]
+  }
+ ],
+ "sfx": [
+  [
+   "sparkle",
+   0.3,
+   0.7
+  ]
+ ]
+}
