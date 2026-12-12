@@ -1,0 +1,37 @@
+{
+  "_doc": "Decoded from reference 02 (docs/references/ref02-lavender-kinetic.md). NOT approved house style; opt-in only. Renderer support for gradient fill, blur_in and typewriter_spread is still to be built.",
+  "canvas": [1280, 720],
+  "caption_style": {
+    "fonts": {
+      "bangla": "LiAdorNoirrit-BoldItalic.ttf",
+      "latin": "Poppins-ExtraBoldItalic.ttf"
+    },
+    "anchor": "mid_left",
+    "x": 40,
+    "big_y": 330,
+    "big_size": 108,
+    "small_size": 48,
+    "summary_size": 60,
+    "summary_y": 640,
+    "line_overlap": 0.12,
+    "tail_align": "right_of_big",
+    "big_fill": {"type": "linear_vertical", "top": "#A086FE", "bottom": "#ECBDFC"},
+    "small_fill": "#FFFFFF",
+    "extrude_depth": 0,
+    "outline": 0,
+    "glow": 0,
+    "shadow": {"blur": 4, "offset": [0, 2], "opacity": 0.35},
+    "stagger_sec": 0.25,
+    "entrances": {
+      "big": "typewriter_spread",
+      "lead": "typewriter_spread|slide_left",
+      "tail": "blur_in"
+    },
+    "entrance_sec": 0.25,
+    "exit": "cut|blur_out",
+    "exit_sec": 0.15
+  },
+  "picture": {"first_frame_punch": 1.3, "first_frame_sec": 0.2, "jump_zooms": false},
+  "leak": {"palette": ["#FF5A1F", "#FFFFFF", "#E8261A"], "sec": 0.35, "count_per_15s": 1},
+  "pacing": {"groups_per_15s": 7, "text_coverage": 0.9}
+}

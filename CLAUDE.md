@@ -21,6 +21,8 @@ style questions: they were settled with the owner and are written down there.
 ## Layout
 - `engine/youtube_intro.py`: the renderer (zooms, light leaks, stickers, 3D captions, SFX kit, mix).
 - `engine/style/house_style.json`: approved style values (fonts, sizes, glow, SFX level).
+- `docs/references/`: decoded reference videos (learnings only, not approved style). `engine/style/presets/`
+  holds their opt-in values. Read them when the owner asks for a new look or names a reference.
 - `engine/setup.sh`, `fetch.sh`, `transcribe.py`, `analyze.py`: session setup, Drive download,
   Bangla transcript, clip analysis.
 - `projects/<slug>/youtube.json`: per-video content (zooms, leaks, captions). The gold example is
