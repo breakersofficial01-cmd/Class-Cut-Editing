@@ -10,6 +10,12 @@ When the owner sends a class video or Drive link and says something like "edit t
 follow `docs/STYLE_GUIDE.md` exactly. The goal is one render that is right first time. Don't re-ask
 style questions: they were settled with the owner and are written down there.
 
+## Clips from long lectures (Reels/Shorts) — style library
+When cutting several clips from a long class, never edit randomly: pick one style per clip from
+**`docs/styles/README.md`** (styles A–E, studied from the owner's reference edits; specs in
+`docs/styles/catalog.md`, Style A = `docs/STYLE_GUIDE.md`). Choose the style that fits the clip's moment
+and rotate so consecutive clips never share a style.
+
 ## Key rules (details in docs/STYLE_GUIDE.md)
 - YouTube 16:9, same resolution, fps, length, speed and voice level as the source. The owner appends the
   rest of the long video after it.
