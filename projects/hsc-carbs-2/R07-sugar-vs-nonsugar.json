@@ -1,6 +1,6 @@
 {
  "start": 2.0,
- "end": 179.1,
+ "end": 173.1,
  "style": "A",
  "hook": 19.5,
  "beats": [
@@ -84,7 +84,7 @@
  ],
  "source_range_in_class": [
   2335.0,
-  2512.1
+  2506.1
  ],
  "look": {
   "x": 0.58,
@@ -95,5 +95,6 @@
  "zoom_center": [
   0.4,
   0.45
- ]
+ ],
+ "source_file": "recut_R07 with chat aside 54.05-60.05 s removed (jump cut)"
 }
