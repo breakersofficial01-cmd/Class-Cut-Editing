@@ -62,3 +62,16 @@ Muse feedback given to the owner: cut the exact ranges and names, ask before cha
 The owner asked Muse to recut the 15 approved ranges above into the same Drive folder, named
 `recut_R01_why-carbohydrate.mp4` … `recut_R15_carbon-number-1.mp4` (R-number = row # in the approved table).
 Use only files starting with `recut_R`; ignore Muse's old `01-`…`14-` files.
+
+## Content check of the approved ranges (Dec 13, 2026)
+Owner rule: a clip with a teaching or transcript mistake is not used.
+- R05 DROP: forms the polyhydroxy aldehyde by "adding water" so that the OH replaces a C–H hydrogen. Hydration does
+  not do that; the end product (glyceraldehyde) is right, the mechanism is not.
+- R13 DROP: says aldose/ketose are "made from" an aldehyde/ketone (they *contain* the group), and repeats the
+  water-addition explanation at 01:14:25–01:14:42.
+- R10 DROP: says "carbohydrate" where he means aldehyde (53:27–53:45), and the aldehyde/ketone description at
+  54:03–54:14 is garbled.
+- Owner to decide: R06 (says anything a carbohydrate reacts to form is also a carbohydrate; too broad),
+  R12 (says "3 to 9, or 3 to 10" on camera; check the textbook range), R02 (check the term "কার্বনের জলায়ন"
+  against the textbook), R01 ("80% of questions" is a claim we can't verify).
+- No problems: R03, R04, R07, R08, R09, R11, R14, R15.
