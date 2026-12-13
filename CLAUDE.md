@@ -43,6 +43,10 @@ and rotate so consecutive clips never share a style.
 - Delivery: the Drive connector uploads only files under ~7 MB, so finished clips go to the owner with
   SendUserFile; the delivery note (captions/hashtags per platform) goes in Drive as a Google Doc.
 
+## Growth plan
+Channel strategy, competitor research (Redwan's Method, Rakib's Classroom, ACS, Bondi Pathshala) and the
+30-day content calendar (Dec 2026 – Jan 2027, goal 1k subs): `docs/growth/2026-12-research-and-30-day-plan.md`.
+
 ## Key rules (details in docs/STYLE_GUIDE.md)
 - YouTube 16:9, same resolution, fps, length, speed and voice level as the source. The owner appends the
   rest of the long video after it.
