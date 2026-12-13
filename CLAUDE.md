@@ -29,7 +29,19 @@ and rotate so consecutive clips never share a style.
    and ready-to-post captions/hashtags per platform (Instagram, YouTube Shorts, Facebook, TikTok).
 - Reference videos live in Drive folder `1WH-s8LMHmsmnbZjiQ9_ejfgYp57HWM2S` (download with
   `engine/fetch.sh <file-id>`; the Drive connector can't download files over 10 MB).
-- Open question to confirm with the owner on the first batch: 9:16 vertical for Reels/Shorts vs 16:9.
+- Format: the owner chose **16:9** (first batch, Dec 2026).
+- Render with `python3 engine/clips.py <spec.json> <source.mp4> <out.mp4>`; worked example with all
+  12 specs: `projects/gas-transport-ch7/`.
+- Source video: YouTube blocks downloads from the cloud ("confirm you're not a bot"). Either the owner
+  uploads the class to Drive ("anyone with the link"), or the owner's assistant **Muse** cuts the ranges
+  (with 2 s padding each side, exact names) into the output Drive folder. Then snap each start/end to the
+  nearest pause with silencedetect and shift caption times by the same offset.
+- Frame layouts: **PDF pages** (teacher left) → captions bottom-centre, x≈0.58, y≈0.9. **MCQ slides**
+  (question top, 4 options, teacher right, ticker at the bottom) → one-line captions in the band between
+  option ঘ and the ticker (`look: {x:0.42, y:0.955, stack:false, inline_mix:true, size:84, small:60}`),
+  stickers in the header gap (~[1490,80]), zoom ≤1.08. Never cover the question or options.
+- Delivery: the Drive connector uploads only files under ~7 MB, so finished clips go to the owner with
+  SendUserFile; the delivery note (captions/hashtags per platform) goes in Drive as a Google Doc.
 
 ## Key rules (details in docs/STYLE_GUIDE.md)
 - YouTube 16:9, same resolution, fps, length, speed and voice level as the source. The owner appends the
