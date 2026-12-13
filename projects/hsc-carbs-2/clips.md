@@ -75,3 +75,12 @@ Owner rule: a clip with a teaching or transcript mistake is not used.
   R12 (says "3 to 9, or 3 to 10" on camera; check the textbook range), R02 (check the term "কার্বনের জলায়ন"
   against the textbook), R01 ("80% of questions" is a claim we can't verify).
 - No problems: R03, R04, R07, R08, R09, R11, R14, R15.
+
+## Final delivery (Dec 13, 2026)
+12 clips edited from the `recut_R??` files and sent to the owner. Specs: `R??-*.json` in this folder.
+Styles: R01 B · R02 C · R03 A · R04 G · R06 D · R07 A · R08 G · R09 C · R11 B · R12 E · R14 D · R15 E
+(each style twice, no consecutive repeats). R07 is rendered from a copy with the 6 s chat aside cut out
+(54.05–60.05 s of the recut file). Caption wording comes from the owner's transcript; word timing comes
+from large-v3 run on the hook (first ~24 s) only.
+Delivery note (captions/hashtags per platform): Google Doc `1jTrwsXCteWlO9Gzd4gBHQpMDBAQnO_oVK9s71ETSGwo`
+in the output folder. R05/R10/R13 were not edited (content errors); the owner renames them in Drive.
