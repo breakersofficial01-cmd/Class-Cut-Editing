@@ -57,3 +57,8 @@ match only the first ~25 s against the class transcript; the on-screen clock, e.
 gives the minute). Then pick styles in rotation, write the specs (board layout: teacher left, captions
 bottom-centre x≈0.58 y≈0.9 above the ticker), render, and deliver.
 Muse feedback given to the owner: cut the exact ranges and names, ask before changing anything, and reply with the time range of each cut.
+
+## Recut requested (Dec 13, 2026)
+The owner asked Muse to recut the 15 approved ranges above into the same Drive folder, named
+`recut_R01_why-carbohydrate.mp4` … `recut_R15_carbon-number-1.mp4` (R-number = row # in the approved table).
+Use only files starting with `recut_R`; ignore Muse's old `01-`…`14-` files.
