@@ -16,6 +16,21 @@ When cutting several clips from a long class, never edit randomly: pick one styl
 reference edits in Drive; specs in `docs/styles/catalog.md`, House = `docs/STYLE_GUIDE.md`). Choose the style that fits the clip's moment
 and rotate so consecutive clips never share a style.
 
+### The clips workflow (agreed with the owner, Dec 2026)
+1. Owner sends: the long class (YouTube link, or better a Drive link shared "anyone with the link"),
+   its **Bangla transcript** (ideally .srt with timestamps), and a Drive folder for the results.
+2. Read the transcript and pick segments where one topic or MCQ is explained **completely** (clear
+   start, clean ending, no mid-sentence cuts). Length follows the explanation: usually 1-5 min.
+3. For the first few batches, send the owner the list (time range, topic, hook line, chosen style)
+   for approval before cutting. Once the owner trusts the picks, go straight to rendering.
+4. Cut, then edit each clip in its chosen style (`docs/styles/`), using the owner's transcript for
+   exact caption wording.
+5. Upload finished clips to the owner's Drive folder with a delivery note: clip, time range, style,
+   and ready-to-post captions/hashtags per platform (Instagram, YouTube Shorts, Facebook, TikTok).
+- Reference videos live in Drive folder `1WH-s8LMHmsmnbZjiQ9_ejfgYp57HWM2S` (download with
+  `engine/fetch.sh <file-id>`; the Drive connector can't download files over 10 MB).
+- Open question to confirm with the owner on the first batch: 9:16 vertical for Reels/Shorts vs 16:9.
+
 ## Key rules (details in docs/STYLE_GUIDE.md)
 - YouTube 16:9, same resolution, fps, length, speed and voice level as the source. The owner appends the
   rest of the long video after it.
