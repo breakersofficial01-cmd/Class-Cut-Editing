@@ -126,6 +126,8 @@ def add_beat(b):
             role = role if role in ("key", "alt", "neg", "w") else "w"
             ms = int(cum[k] * 1000); k += 1
             sz = sizes[li]
+            if L.get("inline_mix") and role == "w":    # one-line layout: lead/tail words smaller than the key word
+                sz = L["small"]
             fill = L[role][0]
             tags = [f"\\fs{FS(sz)}", f"\\1c{ass_col(fill)}", "\\alpha&HFF&", f"\\t({ms},{ms + 1},\\alpha&H00&)"]
             if L["pop"]:
