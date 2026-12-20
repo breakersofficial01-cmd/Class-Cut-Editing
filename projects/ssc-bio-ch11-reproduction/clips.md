@@ -2,7 +2,7 @@
 
 Source: YouTube 30eBqxMfJDI (1:57:16). Transcript: Google Doc "SSC CHAP 11 MasterClass".
 Output folder (Drive): 1H_p8oqLFQHgMSe-EUgInuIRsftVspu4Q. Format 16:9.
-Status: **proposed, waiting for the owner's approval** (Dec 20, 2026). The times are from the transcript; snap each start and end to the nearest pause with silencedetect at cut time.
+Status: **all 24 approved by the owner (Dec 20, 2026)**. Muse cuts the ranges (see muse-prompt.md) into the Drive folder; then edit and re-upload. The times are from the transcript; snap each start and end to the nearest pause with silencedetect at cut time.
 
 Style counts (24 clips): A3 B3 C3 D3 E3 G3 I3 F2 H1. No two clips in a row share a style. F and H fit only promo and announcement clips, so they are left out of the "max 2x" spread rule.
 
