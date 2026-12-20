@@ -5,7 +5,7 @@ usage: python3 engine/clips.py <spec.json> <source.mp4> <out.mp4>
 
 spec = {
   "start": 406.0, "end": 467.0,          # seconds in the source class
-  "style": "D",                          # A B C D E G I
+  "style": "D",                          # A B C D E F G H I
   "hook": 16,                            # seconds of heavy editing at the start (captions, zooms, leaks)
   "beats": [                             # caption groups, times relative to clip start
      {"at": 0.4, "spread": 1.6, "hold": 2.4,
@@ -19,7 +19,11 @@ spec = {
   "scene": {"at":.., "end":.., "items":[..]},       # style G diagram card
   "pills": [...], "typewriter": [...],              # style G extras
   "formulas": [...],                                # style I maths overlay
-  "sfx": [["boom", 3.0, 0.8]]                       # extra sound hits
+  "sfx": [["boom", 3.0, 0.8]],                      # extra sound hits
+  "headlines": [{"at":..,"end":..,"text":"PREMIUM CLASS","sub":"..","x":960,"y":300,"size":150}],  # style F gold 3D slam
+  "card": {"at":0,"end":3,"title":"..","chips":["..",".."]},  # style H blue intro card + picture-in-picture
+  "dark_intro": {"dur": 2.6, "band": 0.24},         # contrast intro: dark top/bottom bands + punchier contrast
+  "audio_fix": true, "target_lufs": -14             # voice clean-up + level (default on; false = untouched)
 }
 Roles: w = small white lead/tail, key = main punch word, alt = second colour, neg = warning colour.
 Voice is untouched (no speed change); SFX are mixed underneath with a limiter.
@@ -80,6 +84,14 @@ LOOK = {
  "I": dict(font="CC Anek Black", shear=-0.18, size=112, small=50, y=0.86, x=0.5, stack=True,
            key=("2E86FF", "FFFFFF"), alt=("2E86FF", "FFFFFF"), neg=("FF4D4D", "FFFFFF"), w=("FFFFFF", "000000"),
            pop=False, outline_key=True, leak=("ffb347", "ff6a00"), sfx="swish"),
+ # F Promo Hype: gold punch words, teal tag colour, yellow-green italic subtitle feel (+ "headlines" slam)
+ "F": dict(font="CC Anek Black", shear=-0.14, size=100, small=64, y=0.9, x=0.5, stack=False, inline_mix=True,
+           key=("FFD54A", "C98A00"), alt=("3EE6D0", "0A8F9E"), neg=("FF6B6B", "C00000"), w=("E6FF8A", "2E4A00"),
+           pop=True, leak=("ffffff", "ffd54a"), sfx="pop"),
+ # H Announcement: heavy italic, blue headline / green positive / gold money-goal (+ "card" blue intro)
+ "H": dict(font="CC Anek Black", shear=-0.18, size=96, small=58, y=0.9, x=0.5, stack=False, inline_mix=True,
+           key=("6FB6FF", "0B5CFF"), alt=("7DFF9E", "00B347"), neg=("FFD54A", "D99A00"), w=("FFFFFF", "0B3A8F"),
+           pop=False, leak=("9fd0ff", "0b5cff"), sfx="swish"),
 }
 L = dict(LOOK[S["style"]])
 L.update(S.get("look", {}))          # per-clip overrides (e.g. caption x/y)
@@ -180,6 +192,33 @@ for f in S.get("formulas", []):                   # style I drifting maths
         events.append((0, f["at"], f["end"], f"{{\\an5\\move({PX(x0)},{PX(y0)},{PX(x1)},{PX(y1)})\\fnDejaVu Serif\\i1"
                                               f"\\fs{PX(sz)}\\1c&H00FFFFFF&\\1a&H40&\\bord0\\shad0\\blur{PX(0.6)}"
                                               f"\\fad(400,500)}}" + esc(txt)))
+
+for hl in S.get("headlines", []):                 # style F gold 3D headline: slams in letter-sized, holds, fades
+    at, end, txt = hl["at"], hl["end"], hl["text"]
+    x, y, sz = hl.get("x", 960), hl.get("y", 300), hl.get("size", 150)
+    pos = f"\\an5\\pos({PX(x)},{PX(y)})\\fn{L['font']}\\fs{FS(sz)}\\fad(60,250)"
+    slam = f"\\fscx160\\fscy160\\t(0,180,\\fscx100\\fscy100)"
+    for k in range(10, 0, -2):                    # dark extrusion = stacked offset copies
+        events.append((4, at, end, f"{{\\an5\\pos({PX(x + k * 1.2)},{PX(y + k * 1.6)})\\fn{L['font']}\\fs{FS(sz)}"
+                                   f"\\fad(60,250){slam}\\1c&H00104A6B&\\bord0\\shad0}}" + esc(txt)))
+    events.append((5, at, end, f"{{{pos}{slam}\\1c&H0030C8FF&\\3c&H00007ACC&\\bord{PX(4)}\\blur{PX(1)}\\shad0"
+                               f"\\t(180,600,\\1c&H0060E0FF&)}}" + esc(txt)))
+    if hl.get("sub"):
+        events.append((5, at + 0.35, end, f"{{\\an5\\pos({PX(x)},{PX(y + sz * 0.85)})\\fn{L['font']}\\fs{FS(sz * 0.36)}"
+                                          f"\\1c&H00FFFFFF&\\3c&H00402000&\\bord{PX(3)}\\fad(200,250)}}" + esc(hl["sub"])))
+card = S.get("card")                               # style H blue intro card text (picture drawn in frame loop)
+if card:
+    events.append((6, card["at"] + 0.25, card["end"] - 0.15,
+                   f"{{\\an4\\pos({PX(110)},{PX(330)})\\fn{L['font']}\\fax-0.18\\fs{FS(card.get('size', 104))}"
+                   f"\\1c&H00FFFFFF&\\3c&H00FF5C0B&\\bord{PX(5)}\\blur{PX(3)}\\move({PX(-300)},{PX(330)},{PX(110)},{PX(330)},0,300)"
+                   f"\\fad(0,150)}}" + esc(card["title"])))
+    for i, chip in enumerate(card.get("chips", [])):
+        t0 = card["at"] + 0.7 + 0.35 * i
+        y0 = 470 + 110 * i
+        events.append((6, t0, card["end"] - 0.15, f"{{\\an7\\pos(0,0)\\p1\\1c&H00FF8A1F&\\1a&H20&\\bord0\\fad(120,150)}}"
+                                                  + rrect(110, y0, 70 + 34 * len(chip), 84, 18)))
+        events.append((7, t0, card["end"] - 0.15, f"{{\\an4\\pos({PX(140)},{PX(y0 + 42)})\\fn{L['font']}\\fs{FS(48)}"
+                                                  f"\\1c&H00FFFFFF&\\bord0\\shad0\\fad(120,150)}}" + esc(chip)))
 
 ASS = os.path.join(TMP, "caps.ass")
 with open(ASS, "w", encoding="utf-8") as fh:
@@ -301,6 +340,57 @@ def zoom_at(t):
     return z
 
 
+_grid = None
+
+
+def card_frame(t, f, c):
+    """Style H intro: footage shrinks into a framed picture-in-picture on a blue tech grid, then grows back."""
+    global _grid
+    if _grid is None:
+        g = np.zeros((H, W, 3), np.float32)
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        g[:] = (8, 28, 92)
+        g += (np.exp(-(((xx - 0.72 * W) / (0.6 * W)) ** 2 + ((yy - 0.4 * H) / (0.7 * H)) ** 2))[..., None]
+              * np.array([20, 70, 160], np.float32))
+        step = PX(64)
+        g[::step, :] += (18, 60, 120); g[:, ::step] += (18, 60, 120)
+        _grid = np.clip(g, 0, 255).astype(np.uint8)
+    p = t - c["at"]; d = c["end"] - c["at"]
+    e = min(1.0, p / 0.4, (d - p) / 0.4)
+    e = 0.5 - 0.5 * np.cos(np.pi * max(0.0, e))     # ease 0..1
+    s = 1 - 0.42 * e                                 # footage scale
+    w, h = int(W * s), int(H * s)
+    x0 = int((W - w) * (0.5 + 0.42 * e)); y0 = int((H - h) * 0.5)
+    out = _grid.copy() if e > 0 else f.copy()
+    small = cv2.resize(f, (w, h), interpolation=cv2.INTER_AREA)
+    b = PX(8) if e > 0 else 0
+    if b:
+        cv2.rectangle(out, (x0 - b, y0 - b), (x0 + w + b, y0 + h + b), (110, 190, 255), -1)
+    out[y0:y0 + h, x0:x0 + w] = small
+    return out
+
+
+dark = S.get("dark_intro")
+
+
+def dark_frame(t, f, dk):
+    """Contrast intro: deep top/bottom shade bands + punchier contrast for the first seconds, easing out."""
+    a = min(1.0, (dk["dur"] - t) / 0.6)              # fade out over the last 0.6 s
+    a = max(0.0, a) * dk.get("strength", 1.0)
+    if a <= 0:
+        return f
+    g = f.astype(np.float32)
+    c = 1 + 0.22 * a                                 # contrast around mid-grey, slight crush of blacks
+    g = (g - 128) * c + 128 - 10 * a
+    luma = g.mean(axis=2, keepdims=True)
+    g = luma + (g - luma) * (1 + 0.12 * a)           # a touch more saturation
+    yy = (np.arange(H, dtype=np.float32) / H)[:, None, None]
+    band = dk.get("band", 0.24)
+    m = np.clip(1 - yy / band, 0, 1) ** 1.3 + np.clip((yy - (1 - band)) / band, 0, 1) ** 1.3
+    g *= 1 - 0.82 * a * np.clip(m, 0, 1)
+    return np.clip(g, 0, 255).astype(np.uint8)
+
+
 hook_v = os.path.join(TMP, "hook.mp4")
 dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{S['start']:.3f}", "-i", SRC, "-t", f"{HOOK:.3f}",
                         "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
@@ -321,6 +411,10 @@ while True:
         f = cv2.warpAffine(f, M, (W, H), flags=cv2.INTER_LINEAR)
     if scene and scene["at"] <= t < scene["end"]:
         f = scene_frame(t, scene)
+    if card and card["at"] <= t < card["end"]:
+        f = card_frame(t, f, card)
+    if dark and t < dark["dur"]:
+        f = dark_frame(t, f, dark)
     for t0 in S.get("leaks", []):
         p = (t - t0) / 0.5
         if 0 <= p <= 1:
@@ -416,6 +510,13 @@ for b in S.get("beats", []):
         hits.append(["pop", b["at"] + b.get("spread", 1.2) * 0.6, 0.8])
 if scene:
     hits += [["swoosh", scene["at"] - 0.25, 0.7], ["riser", scene["at"], 0.5]]
+for hl in S.get("headlines", []):
+    hits += [["riser", hl["at"] - 1.1, 0.35], ["boom", hl["at"], 0.8]]
+if card:
+    hits += [["swoosh", card["at"], 0.7]] + [["sparkle", card["at"] + 0.7 + 0.35 * i, 0.3]
+                                            for i in range(len(card.get("chips", [])))]
+if dark:
+    hits.append(["boom", 0.0, 0.5])
 track = np.zeros((int(SR * (DUR + 1)), 2))
 for name, at, gain in hits:
     s = KIT[name]()
@@ -427,13 +528,19 @@ with wave.open(WAV, "wb") as w:
     w.writeframes((np.clip(track, -1, 1) * 32767).astype(np.int16).tobytes())
 
 # ---------------------------------------------------------------- assemble: edited hook + clean rest, captions, voice + SFX
+# Voice clean-up (owner asked, Dec 2026): cut rumble, light de-hiss, gentle compression so shouts and soft words
+# sit closer, then even the level to -14 LUFS (social standard) with true peak under -1.5 dB. No speed/pitch change.
+VOICE_FIX = ("" if S.get("audio_fix", True) is False else
+             ",highpass=f=70,afftdn=nr=8:nf=-46:tn=1,"
+             "acompressor=threshold=-22dB:ratio=2.5:attack=8:release=220:makeup=1.6,"
+             f"loudnorm=I={S.get('target_lufs', -14)}:TP=-1.5:LRA=7,aresample={SR}")
 pre = max(0.0, S["start"] - 3)
 rs, re_ = S["start"] + HOOK - pre, S["end"] - pre
 a0, a1 = S["start"] - pre, S["end"] - pre
 fc = (f"[0:v]setpts=PTS-STARTPTS,fps={FPS}[h];"
       f"[1:v]trim=start={rs:.3f}:end={re_:.3f},setpts=PTS-STARTPTS,fps={FPS}[r];"
       f"[h][r]concat=n=2:v=1:a=0,ass={ASS}:fontsdir={FONTS_DIR}[v];"
-      f"[1:a]atrim=start={a0:.3f}:end={a1:.3f},asetpts=PTS-STARTPTS,aresample={SR}[voice];"
+      f"[1:a]atrim=start={a0:.3f}:end={a1:.3f},asetpts=PTS-STARTPTS,aresample={SR}{VOICE_FIX}[voice];"
       f"[2:a]volume={S.get('sfx_volume', 0.6)}[fx];"
       f"[voice][fx]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.89:level=false,"
       f"afade=t=out:st={DUR - 0.4:.3f}:d=0.4[a]")

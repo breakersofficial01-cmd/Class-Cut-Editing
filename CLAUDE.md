@@ -68,3 +68,11 @@ and rotate so consecutive clips never share a style.
   are missing, ask the owner to upload them
   (the owner re-uploads them every session by choice; `engine/setup.sh` auto-installs uploads).
 - Never commit videos, audio or fonts. Work in the scratchpad and deliver with SendUserFile.
+- **Transcript timestamps can drift from the real video** (Ch 11, Dec 2026: exact for the first ~29 min, then
+  +21 s at 34 min growing to ~+10 min at the end, because the transcript skipped silent drawing stretches). Before sending
+  a Muse prompt for a long class, check drift: transcribe ~10 s at a few points (whisper large-v3, beam 1) and match to the
+  transcript, or ask Muse to cut a couple of test clips first. Re-cut maths: `projects/ssc-bio-ch11-reproduction/muse-prompt-v2.md`.
+- **Caption timing:** whisper word timestamps on this CPU are slow (~7x realtime) and drift. Instead, force-align the owner's
+  transcript text with Whisper cross-attention (`faster_whisper` `find_alignment`; ~30 s per clip). See `engine/falign.py`.
+- **Sound:** clips.py now cleans the voice by default (rumble cut, light de-hiss, gentle compression, -14 LUFS, TP -1.5 dB).
+  The owner asked for this (Dec 2026). Set `"audio_fix": false` to keep the voice untouched.
