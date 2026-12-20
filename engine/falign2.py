@@ -2,7 +2,7 @@
 The transcript's clock can drift from the video, also inside one clip (it skips silent stretches), so each
 ~20 s window of cues searches nearby offsets and keeps the one Whisper is most confident about; the offset
 carries forward to the next window.
-usage: falign2.py <raw.mp4> <compact.txt> <clip_real_start_s> <drift_s> <out.json> [head_s tail_s]
+usage: falign2.py <raw.mp4> <compact.txt> <clip_real_start_s> <drift_s> <out.json> [head_s tail_s [planned_end_transcript_s]]
 With head_s/tail_s only the first head_s and last tail_s seconds are aligned (hook captions + clean ending).
 compact.txt lines: "MMM:SS text" in transcript time. drift = real - transcript at the clip start.
 Writes [[start, end, word, cue_index, prob, window_confidence], ...] in raw-clip seconds."""
@@ -26,9 +26,15 @@ for ln in open(comp, encoding="utf-8"):
         if -4 < t < dur + 12: cues.append([t, clean(m[3])])
 ntok = [len(tok.encode(" " + c[1])) for c in cues]
 HEAD, TAIL = (float(sys.argv[6]), float(sys.argv[7])) if len(sys.argv) > 7 else (1e9, 0)
+# optional 8th arg: the planned end in transcript seconds; then the tail region is centred on it, not on the
+# file's end (re-cuts carry extra padding, and the drift estimate can be off by a minute)
+PE = float(sys.argv[8]) + drift - cstart if len(sys.argv) > 8 else None
 groups, g, n, region = [], [], 0, []
 for i in range(len(cues)):
-    r = 0 if cues[i][0] < HEAD else (1 if cues[i][0] > dur - TAIL - 15 else None)
+    if PE is None:
+        r = 0 if cues[i][0] < HEAD else (1 if cues[i][0] > dur - TAIL - 15 else None)
+    else:
+        r = 0 if cues[i][0] < HEAD else (1 if PE - 40 < cues[i][0] < PE + 25 else None)
     if r is None: continue
     if g and (n + ntok[i] > 360 or cues[i][0] - cues[g[0]][0] > 22 or r != region[-1]):
         groups.append(g); g, n = [], 0
@@ -64,7 +70,7 @@ for gi, g in enumerate(groups):
         if score(o) <= tried[best][0] + 0.005: break
         best = o
     if first_tail and tried[best][0] < 0.75:           # drift jumps hide in silent stretches: probe further ahead
-        for o in (6, 10, 15, 20, 26, 32, -6):
+        for o in (6, 10, 15, 20, 26, 32, -6, -12):
             if score(o) > tried[best][0] + 0.03: best = o
         for o in (best - 2, best + 2):
             if score(o) > tried[best][0]: best = o

@@ -191,7 +191,10 @@ for tw in S.get("typewriter", []):                # style G typing line with cur
 for f in S.get("formulas", []):                   # style I drifting maths
     for txt, x0, y0, x1, y1, sz in f["items"]:
         events.append((0, f["at"], f["end"], f"{{\\an5\\move({PX(x0)},{PX(y0)},{PX(x1)},{PX(y1)})\\fnDejaVu Serif\\i1"
-                                              f"\\fs{PX(sz)}\\1c&H00FFFFFF&\\1a&H40&\\bord0\\shad0\\blur{PX(0.6)}"
+                                              f"\\fs{PX(sz)}\\1c&H00FFFFFF&\\1a&H40&"
+                                              + (f"\\1a&H00&\\bord{PX(4)}\\3c&H00301A08&\\shad{PX(3)}"   # light backgrounds
+                                                 if f.get("outline") else "\\bord0\\shad0")
+                                              + f"\\blur{PX(0.6)}"
                                               f"\\fad(400,500)}}" + esc(txt)))
 
 for hl in S.get("headlines", []):                 # style F gold 3D headline: slams in letter-sized, holds, fades
