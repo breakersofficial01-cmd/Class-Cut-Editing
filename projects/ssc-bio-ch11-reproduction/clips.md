@@ -4,7 +4,7 @@ Source: YouTube 30eBqxMfJDI (1:57:16). Transcript: Google Doc "SSC CHAP 11 Maste
 Output folder (Drive): 1H_p8oqLFQHgMSe-EUgInuIRsftVspu4Q. Format 16:9.
 Status: **proposed, waiting for the owner's approval** (Dec 20, 2026). The times are from the transcript; snap each start and end to the nearest pause with silencedetect at cut time.
 
-Style counts: A2 B2 C2 D2 E2 G2 I2 F1. No two clips in a row share a style.
+Style counts (24 clips): A3 B3 C3 D3 E3 G3 I3 F2 H1. No two clips in a row share a style. F and H fit only promo and announcement clips, so they are left out of the "max 2x" spread rule.
 
 | # | Time range | Len | Type | Topic / hook line | Style | Why |
 |---|---|---|---|---|---|---|
@@ -24,4 +24,14 @@ Style counts: A2 B2 C2 D2 E2 G2 I2 F1. No two clips in a row share a style.
 | 14 | 85:53-87:38 | 1:45 | MCQ | "আপেলের যে অংশ কামড়ে খাও সেটা আসলে কী?" প্রকৃত vs অপ্রকৃত ফল (আপেল, চালতা) | A | Calm concept to MCQ |
 | 15 | 111:49-114:30 | 2:41 | Concept | "AIDS রোগ, HIV ভাইরাস: দুইটা গুলায় ফেলো না" (full forms, CD4) | I | Acronym breakdown as a floating overlay |
 
-Left out on purpose: the human reproduction, period and sperm animation section (91:17-111:42), because of platform sensitivity and a poor fit for Reels. Also left out: the gametophyte theory (too long and technical), and short moments that cannot stand alone (55:29 "মার্কেটিং ঘরের ডিম", 62:03 seniors' admission exam, 75:00 "পোলার বডি = নষ্ট পোলা"). Any of these can be added if the owner wants.
+| 16 | 09:34-10:20 | 0:46 | Exam tip | "পাকনামি না করে বইয়ের ছবিই আঁকবা, তাহলে টিচার মার্ক দিতে বাধ্য" | C | Don't-make-this-mistake rule |
+| 17 | 38:00-40:21 | 2:21 | Concept/confusion | অনিয়ত vs নিয়ত পুষ্পমঞ্জরি: "উপরে ছোট ফুল নাকি বড় ফুল? এক দেখাতেই চিনো" | D | Two look-alike terms |
+| 18 | 47:01-48:22 | 1:21 | CQ concept | "স্ব না পর-পরাগায়ন, কোনটা বেটার? পড়শীর সাথে রিলেশন করলেই নতুন বৈশিষ্ট্য" | A | Calm cause-and-effect for a CQ answer |
+| 19 | 53:59-55:37 | 1:38 | Promo (funny) | দাগানো বই + ১৪ অধ্যায়ের MCQ Booster: "মার্কেটিং? ঘরের ডিম করতেছি নারে বলদ!" | F | Free-resources promo with a punchline |
+| 20 | 61:44-62:24 | 0:40 | Emotional/relatable | "কালকে ওদের মেডিকেল ভর্তি পরীক্ষা... আমার তো আর পড়ানো হবে না ওদের" | B | Teacher's emotion, motivation for juniors |
+| 21 | 74:09-75:24 | 1:15 | Memory trick (funny) | "৪টার মধ্যে ৩টা নষ্ট হয়, পোলার বডি। পোলা তো নষ্টই!" | E | Number pops (1→4, 3 নষ্ট, 1 বাকি) |
+| 22 | 91:40-93:56 | 2:16 | Concept + MCQ | বহিঃনিষেক vs অন্তঃনিষেক with the রুই মাছ example, plus the exception: হাঙর | G | Fish/egg diagram is better shown |
+| 23 | 106:36-108:21 | 1:45 | MCQ numbers | "গর্ভাবস্থা ৩৮-৪০ সপ্তাহ, অমরা ১২ নাম্বার সপ্তাহে: স্টার দিয়ে রাখো" | I | Number/fact overlay |
+| 24 | 115:24-117:15 | 1:51 | Announcement | Chapter done: free MCQ Booster on Breaking School, CQ series coming, Drive link to the marked books | H | Offer/announcement, talk to camera |
+
+Left out on purpose: the period and sperm-animation parts (97:37-105:47, 108:28-111:42), because of platform sensitivity and a poor fit for Reels. Also left out: the gametophyte theory (too long and technical), and short moments that cannot stand alone (55:29 "মার্কেটিং ঘরের ডিম"). Any of these can be added if the owner wants.
