@@ -95,7 +95,7 @@ D["09"] = dict(slug="shimul-bolod-dhuti", src="recut/09.mp4", style="C", lay="bo
            dict(find="বোকা শোকা ঠিক", lines=[[["একটু", "w"]], [["বোকা-শোকা", "neg"]]], sticker="😂", hold=2.4)],
     leaks=[2, 4], look={"y": 0.9})
 D["10"] = dict(slug="sho-vs-por-poragayon", src="recut/10.mp4", style="G", lay="board", hook=40,
-    start="এরপরে আসো হচ্ছে", end="এরা হচ্ছে পর পরাগায়ন ঠিক আছে",
+    start="এরপরে আসো হচ্ছে", end="এরা হচ্ছে পর পরাগায়ন ঠিক আছে", end_at=281.5,
     beats=[dict(find="এরপরে আসো হচ্ছে", lines=[[["পরাগায়ন", "key"]]], sticker="🌼"),
            dict(find="মূল উদ্দেশ্যটা", lines=[[["মূল উদ্দেশ্য", "w"]], [["প্রজননে সাহায্য", "key"]]]),
            dict(find="মানুষের প্রজননে", lines=[[["মানুষের?", "neg"]]], sticker="🙅"),
@@ -234,7 +234,7 @@ D["23"] = dict(slug="pregnancy-mcq", src="recut/23.mp4", style="I", lay="pdf_lef
     formulas=[dict(find="৩৮ থেকে ৪০", dur=6, items=[["38 – 40 weeks", 1300, 300, 1400, 300, 66]])],
     leaks=[3])
 D["24"] = dict(slug="closing-announcement", src="recut/24.mp4", style="H", lay="pdf_left", hook=46,
-    start="আমাদের সবগুলো টপিকই", end="সাহায্য করব",
+    start="আমাদের সবগুলো টপিকই", end="সাহায্য করব", end_at=208.75,
     card=dict(dur=3.6, title="জীবের প্রজনন: শেষ!", chips=["CQ টপিক", "MCQ সাজেশন", "দাগানো বই"]),
     beats=[dict(find="দাগানো বইয়ের", lines=[[["দাগানো বইয়ের", "w"], ["PDF", "key"]]], sticker="📄"),
            dict(find="একদম ফাটায়", lines=[[["MCQ", "key"], ["ফাটায় ফেলবা", "alt"]]], sticker="💥"),
@@ -280,7 +280,8 @@ def build(n, wd, out):
     d = D[n]; lay = LAY[d["lay"]]
     words = load(os.path.join(wd, f"{n}.json"))
     s = find(words, d["start"])
-    e = find(words, d["end"], last=True)
+    # end_at: a fixed end (raw-clip seconds) for when the last words fall outside the aligned windows
+    e = (d["end_at"] - 0.25, d["end_at"] - 0.25) if "end_at" in d else find(words, d["end"], last=True)
     if not s or not e:
         print(f"{n}: start/end words not found: start={bool(s)} end={bool(e)}"); return
     sil = silences(os.path.join(os.path.dirname(os.path.abspath(wd)), d["src"]))
