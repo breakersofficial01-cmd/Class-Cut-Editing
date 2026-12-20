@@ -129,7 +129,7 @@ def add_beat(b):
     for line in b["lines"]:
         big = any(r in ("key", "alt", "neg") for _, r in line) if L["stack"] else True
         sizes.append(L["size"] if big else L["small"])
-    heights = [s * 1.12 for s in sizes]
+    heights = [s * 1.3 for s in sizes]           # Bangla vowel signs rise above the em box: leave room
     y = L["y"] * 1080 - sum(heights[1:])        # first line top-most; last line sits on y
     k = 0
     for li, line in enumerate(b["lines"]):
@@ -144,7 +144,8 @@ def add_beat(b):
             tags = [f"\\fs{FS(sz)}", f"\\1c{ass_col(fill)}", "\\alpha&HFF&", f"\\t({ms},{ms + 1},\\alpha&H00&)"]
             if L["pop"]:
                 tags += [f"\\t({ms},{ms + 110},\\fscx116\\fscy116)", f"\\t({ms + 110},{ms + 200},\\fscx100\\fscy100)"]
-            body += "{" + "".join(tags) + "}" + esc(txt) + (" " if wi < len(line) - 1 else "")
+            sep = " \\h" if (L.get("inline_mix") or L["shear"]) else " "   # slanted / mixed sizes need a wider gap
+            body += "{" + "".join(tags) + "}" + esc(txt) + (sep if wi < len(line) - 1 else "")
         base = f"\\an2\\pos({PX(L['x'] * 1920)},{PX(y)})\\fax{L['shear']}\\fad(120,180)"
         glow_body = body
         for r in ("key", "alt", "neg", "w"):
