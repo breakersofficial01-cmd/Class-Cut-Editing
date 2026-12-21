@@ -46,3 +46,9 @@ Skipped: 0:00–4:30 intro (class logistics, weak motivation), 7:16–12:55 (rep
 slide fumbling), 15:48–16:41 and 42:38–43:52 (PDF download trouble), 1:00:24–1:03:43 (mutation
 re-explained, clip 11 is cleaner), 1:04:23–1:05:32 (roll call), 1:10:05 on (outro). This class has no
 real motivation segment; the funniest bits are inside clips 1, 4, 5, 9 and 12.
+
+## Cut times verified by Muse (Dec 21 2026)
+Source is 1:11:50, 1080p60; sync at 06:17 exact. The transcript timestamps drift (up to ~46 s near the end),
+so 7 ranges were corrected by listening: 03 16:48–18:16, 08 38:54–40:12, 10 50:30–51:54,
+11 54:45–56:20, 12 1:06:37–1:10:44, 16 40:37–41:41, 18 52:21–53:37 (all with 2 s padding).
+For captions, re-time from each clip's own audio (engine/transcribe.py), not from the transcript times.
