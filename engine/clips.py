@@ -19,6 +19,7 @@ spec = {
   "scene": {"at":.., "end":.., "items":[..]},       # style G diagram card
   "pills": [...], "typewriter": [...],              # style G extras
   "formulas": [...],                                # style I maths overlay
+  "shade": {"top": 0.28, "bottom": 0.32, "alpha": 0.6},  # dark gradient top+bottom, ON by default (false = off)
   "sfx": [["boom", 3.0, 0.8]]                       # extra sound hits
 }
 Roles: w = small white lead/tail, key = main punch word, alt = second colour, neg = warning colour.
@@ -427,17 +428,30 @@ with wave.open(WAV, "wb") as w:
     w.writeframes((np.clip(track, -1, 1) * 32767).astype(np.int16).tobytes())
 
 # ---------------------------------------------------------------- assemble: edited hook + clean rest, captions, voice + SFX
+# optional top/bottom dark gradient ("shade"), drawn under the captions so text stays bright
+SH = S.get("shade", {"top": 0.28, "bottom": 0.32, "alpha": 0.6})   # house rule: on by default; "shade": false turns it off
+SHADE_PNG = os.path.join(TMP, "shade.png")
+if SH:
+    ys = np.arange(1080, dtype=np.float32)
+    top, bot, amax = SH.get("top", 0.28) * 1080, SH.get("bottom", 0.32) * 1080, SH.get("alpha", 0.6)
+    a = np.maximum(np.clip(1 - ys / top, 0, 1), np.clip(1 - (1079 - ys) / bot, 0, 1)) ** 1.6 * amax
+    rgba = np.zeros((1080, 1920, 4), np.uint8)
+    rgba[..., 3] = (a[:, None] * 255).astype(np.uint8)
+    Image.fromarray(rgba, "RGBA").save(SHADE_PNG)
 pre = max(0.0, S["start"] - 3)
 rs, re_ = S["start"] + HOOK - pre, S["end"] - pre
 a0, a1 = S["start"] - pre, S["end"] - pre
 fc = (f"[0:v]setpts=PTS-STARTPTS,fps={FPS}[h];"
       f"[1:v]trim=start={rs:.3f}:end={re_:.3f},setpts=PTS-STARTPTS,fps={FPS}[r];"
-      f"[h][r]concat=n=2:v=1:a=0,ass={ASS}:fontsdir={FONTS_DIR}[v];"
+      + (f"[h][r]concat=n=2:v=1:a=0[cv];[3:v]format=rgba[sh];[cv][sh]overlay=0:0:format=auto,"
+         if SH else "[h][r]concat=n=2:v=1:a=0,") +
+      f"ass={ASS}:fontsdir={FONTS_DIR}[v];"
       f"[1:a]atrim=start={a0:.3f}:end={a1:.3f},asetpts=PTS-STARTPTS,aresample={SR}[voice];"
       f"[2:a]volume={S.get('sfx_volume', 0.6)}[fx];"
       f"[voice][fx]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.89:level=false,"
       f"afade=t=out:st={DUR - 0.4:.3f}:d=0.4[a]")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", hook_v, "-ss", f"{pre:.3f}", "-i", SRC, "-i", WAV,
+                *(["-loop", "1", "-i", SHADE_PNG] if SH else []),
                 "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast",
                 "-crf", "18", "-pix_fmt", "yuv420p", "-r", f"{FPS}", "-c:a", "aac", "-b:a", "192k",
                 "-t", f"{DUR:.3f}", "-movflags", "+faststart", OUT], check=True)

@@ -147,5 +147,10 @@
  "source_range_in_class": [
   2021.5,
   2105.3
- ]
+ ],
+ "shade": {
+  "top": 0.28,
+  "bottom": 0.32,
+  "alpha": 0.6
+ }
 }

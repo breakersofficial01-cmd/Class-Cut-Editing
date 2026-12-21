@@ -36,6 +36,10 @@ and rotate so consecutive clips never share a style.
   uploads the class to Drive ("anyone with the link"), or the owner's assistant **Muse** cuts the ranges
   (with 2 s padding each side, exact names) into the output Drive folder. Then snap each start/end to the
   nearest pause with silencedetect and shift caption times by the same offset.
+- **Dark contrast (owner rule, Dec 2026):** every clip gets a dark gradient on the top and bottom of the frame
+  (black fading to clear, ~28% of the height at the top, ~32% at the bottom, 60% at the edge) so captions and
+  stickers pop. `engine/clips.py` adds it automatically under the captions; only turn it off (`"shade": false`)
+  if the owner asks.
 - Frame layouts: **PDF pages** (teacher left) → captions bottom-centre, x≈0.58, y≈0.9. **MCQ slides**
   (question top, 4 options, teacher right, ticker at the bottom) → one-line captions in the band between
   option ঘ and the ticker (`look: {x:0.42, y:0.955, stack:false, inline_mix:true, size:84, small:60}`),

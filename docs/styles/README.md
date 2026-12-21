@@ -49,3 +49,6 @@ a new reference, study it, add a spec to `catalog.md` and a row above (or note i
 3. Record the choice in `projects/<slug>/clips.md` (clip, time range, style, one-line reason) and list it
    in the Drive delivery note so the owner can compare performance per style.
 4. If the owner later says a style performs best, raise its weight here.
+
+## Always, in every style
+- Dark contrast on the top and bottom of the frame (gradient to clear). `engine/clips.py` does it by default; see CLAUDE.md.
