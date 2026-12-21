@@ -44,6 +44,10 @@ and rotate so consecutive clips never share a style.
   (question top, 4 options, teacher right, ticker at the bottom) → one-line captions in the band between
   option ঘ and the ticker (`look: {x:0.42, y:0.955, stack:false, inline_mix:true, size:84, small:60}`),
   stickers in the header gap (~[1490,80]), zoom ≤1.08. Never cover the question or options.
+- **File names = hook captions (owner rule, Dec 2026):** name every delivered clip with its best scroll-stopping
+  Bangla hook (the owner pastes the file name as the post caption), e.g. `ক্যাপসিড কী দিয়ে তৈরি？ MCQ-তে এই প্রশ্ন আসবেই.mp4`.
+  No clip numbers or slugs. Use the full-width `？` (a plain `?` is not allowed in Windows file names) and avoid
+  `/ \ : * " < > |`. List each title in the delivery note too.
 - Delivery: the Drive connector uploads only files under ~7 MB, so finished clips go to the owner with
   SendUserFile; the delivery note (captions/hashtags per platform) goes in Drive as a Google Doc.
 
