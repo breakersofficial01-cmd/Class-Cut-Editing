@@ -1,0 +1,219 @@
+{
+ "start": 2.39,
+ "end": 83.7,
+ "style": "G",
+ "hook": 20,
+ "beats": [
+  {
+   "at": 0.15,
+   "spread": 1.4,
+   "hold": 2.6,
+   "lines": [
+    [
+     [
+      "প্রথম অধ্যায়ের",
+      "w"
+     ]
+    ],
+    [
+     [
+      "সেই প্রসেস",
+      "key"
+     ]
+    ]
+   ]
+  },
+  {
+   "at": 13.38,
+   "spread": 1.4,
+   "hold": 2.6,
+   "lines": [
+    [
+     [
+      "কোষের মধ্যে",
+      "w"
+     ]
+    ],
+    [
+     [
+      "DNA",
+      "key"
+     ]
+    ]
+   ]
+  },
+  {
+   "at": 30.05,
+   "spread": 1.4,
+   "hold": 3.4,
+   "lines": [
+    [
+     [
+      "DNA → mRNA",
+      "alt"
+     ]
+    ],
+    [
+     [
+      "Transcription",
+      "key"
+     ]
+    ]
+   ]
+  },
+  {
+   "at": 47.41,
+   "spread": 1.4,
+   "hold": 3.4,
+   "lines": [
+    [
+     [
+      "mRNA → প্রোটিন",
+      "alt"
+     ]
+    ],
+    [
+     [
+      "Translation",
+      "key"
+     ]
+    ]
+   ]
+  },
+  {
+   "at": 57.41,
+   "spread": 1.4,
+   "hold": 3.0,
+   "lines": [
+    [
+     [
+      "প্রোটিন",
+      "w"
+     ]
+    ],
+    [
+     [
+      "বৈশিষ্ট্য প্রকাশ করে",
+      "key"
+     ]
+    ]
+   ]
+  }
+ ],
+ "zooms": [
+  [
+   0,
+   1.0
+  ]
+ ],
+ "zoom_center": [
+  0.4,
+  0.45
+ ],
+ "leaks": [],
+ "pulse": [],
+ "sfx": [],
+ "look": {
+  "x": 0.6,
+  "y": 0.9
+ },
+ "source_range_in_class": [
+  1854.2,
+  1935.5
+ ],
+ "typewriter": [
+  {
+   "at": 70.96,
+   "text": "DNA → mRNA → প্রোটিন → বৈশিষ্ট্য",
+   "cps": 12
+  }
+ ],
+ "scene": {
+  "at": 6.78,
+  "end": 11.78,
+  "items": [
+   {
+    "kind": "label",
+    "text": "DNA",
+    "x": 300,
+    "y": 520,
+    "size": 110,
+    "color": "FFC233",
+    "from": 0.0
+   },
+   {
+    "kind": "arrow",
+    "a": [
+     440,
+     520
+    ],
+    "b": [
+     640,
+     520
+    ],
+    "color": "4DD8FF",
+    "from": 0.6,
+    "dur": 0.4
+   },
+   {
+    "kind": "label",
+    "text": "mRNA",
+    "x": 800,
+    "y": 520,
+    "size": 110,
+    "color": "4DD8FF",
+    "from": 1.0
+   },
+   {
+    "kind": "arrow",
+    "a": [
+     980,
+     520
+    ],
+    "b": [
+     1180,
+     520
+    ],
+    "color": "4DD8FF",
+    "from": 1.6,
+    "dur": 0.4
+   },
+   {
+    "kind": "label",
+    "text": "প্রোটিন",
+    "x": 1370,
+    "y": 520,
+    "size": 100,
+    "color": "FF5C8A",
+    "from": 2.0
+   },
+   {
+    "kind": "label",
+    "text": "= বৈশিষ্ট্য প্রকাশ",
+    "x": 1300,
+    "y": 700,
+    "size": 76,
+    "color": "B6FF3D",
+    "from": 2.8
+   },
+   {
+    "kind": "label",
+    "text": "Transcription",
+    "x": 540,
+    "y": 400,
+    "size": 46,
+    "color": "4DD8FF",
+    "from": 0.8
+   },
+   {
+    "kind": "label",
+    "text": "Translation",
+    "x": 1080,
+    "y": 400,
+    "size": 46,
+    "color": "4DD8FF",
+    "from": 1.8
+   }
+  ]
+ }
+}
