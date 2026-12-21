@@ -2,7 +2,7 @@
 
 Source: YouTube live `iZfTnoBiZ_I` (1:11:00). Transcript: Google Doc "Virus 1 hsc" (SRT timestamps).
 Output Drive folder: `1uw-Zb2g4lCppppZIYgUGKqPueJUf-WBk`. Format 16:9.
-Status: **waiting for owner approval** (batch 1 of this class).
+Status: **approved by owner Dec 21 2026** (clip 09 dropped). Waiting for Muse's cuts in the output Drive folder.
 
 Styles available in `engine/clips.py`: A C D E G I (B/F/H not supported), so 12 clips = 2 per style,
 never the same style twice in a row.
@@ -17,7 +17,7 @@ never the same style twice in a row.
 | 6 | 28:20–29:11 | 0:51 | বংশগতি: গরুর বাচ্চা গরুই হয় | "গরুর বাচ্চা গরুই হয়, ছাগলের বাচ্চা ছাগল!" | E Center Pop | Clean pops: গরু→গরু, মানুষ→মানুষ, আম গাছ→আম গাছ |
 | 7 | 33:41–35:05 | 1:24 | প্রোটিন তৈরির কারখানা নাই, তাই সুস্থ কোষের রাইবোজোম ধার করে | "প্রোটিন তৈরির কারখানা কে? এর তো সেটাও নাই!" | A Violet Glide | Cause→effect rule told calmly |
 | 8 | 38:53–39:57 | 1:04 | জীব vs জড়: সংখ্যা বৃদ্ধি | "১০০ টাকার নোট থেকে কি দুইটা ১০০ টাকার নোট হয়?" | E Center Pop | One clear idea, text-only punch |
-| 9 | 48:39–50:07 | 1:28 | ভাইরাস কীভাবে তৈরি হলো? কোষেরও আগে! | "ভাইরাস তৈরি হইছে কোষেরও অনেক অনেক আগে!" (ends on "আশা করি কিছুই বুঝো নাই" 😄) | G Neon Motion | Earth → ocean → protein + DNA → virus timeline card |
+| ~~9~~ DROPPED | 48:39–50:07 | 1:28 | ভাইরাস কীভাবে তৈরি হলো? কোষেরও আগে! | "ভাইরাস তৈরি হইছে কোষেরও অনেক অনেক আগে!" (ends on "আশা করি কিছুই বুঝো নাই" 😄) | G Neon Motion | Earth → ocean → protein + DNA → virus timeline card |
 | 10 | 50:29–51:52 | 1:23 | MCQ strategy: জীবীয় নাকি জড় বৈশিষ্ট্য? | "নিচের কোনটি ভাইরাসের জীবীয় বৈশিষ্ট্য নয়? একটা শব্দ মনে রাখো" | C Kinetic Stack | MCQ trick, punchy |
 | 11 | 54:39–56:07 | 1:28 | মিউটেশন: DNA কপি ১০০% same হয় না | "DNA কপি কি ১০০% same হয়? টু বি অনেস্ট, না!" | I Formula Blue | Floating A-T-G-C sequence with one letter changing |
 | 12 | 1:06:08–1:09:54 | 3:46 | ৪ বিজ্ঞানী, ৪ ট্রিক: আইভানোভস্কি, জেনার, ওয়াল্টার রিড, স্ট্যানলি | "আ দিয়ে আইভানোভস্কি, আ দিয়ে আবিষ্কারক!" | D Magenta Mind | Memory tricks (brain metaphors); funny "স্ট্যানলি = সবার বাপ" |
