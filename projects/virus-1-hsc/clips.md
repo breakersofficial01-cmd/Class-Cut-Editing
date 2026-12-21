@@ -22,7 +22,25 @@ never the same style twice in a row.
 | 11 | 54:39–56:07 | 1:28 | মিউটেশন: DNA কপি ১০০% same হয় না | "DNA কপি কি ১০০% same হয়? টু বি অনেস্ট, না!" | I Formula Blue | Floating A-T-G-C sequence with one letter changing |
 | 12 | 1:06:08–1:09:54 | 3:46 | ৪ বিজ্ঞানী, ৪ ট্রিক: আইভানোভস্কি, জেনার, ওয়াল্টার রিড, স্ট্যানলি | "আ দিয়ে আইভানোভস্কি, আ দিয়ে আবিষ্কারক!" | D Magenta Mind | Memory tricks (brain metaphors); funny "স্ট্যানলি = সবার বাপ" |
 
-Order D I A G C E A E G C I D: no repeats, each style twice.
+| 13 | 02:15–03:36 | 1:21 | অণুজীব মানে কী? অণু + জীব, অ্যান্টিবায়োটিক কেন খাই | "অ্যান্টিবায়োটিক কেন খাও? ব্যাকটেরিয়া কি খালি চোখে দেখা যায়?" | E Center Pop | Word split অণু + জীব pops |
+| 14 | 08:15–09:22 | 1:07 | DNA ভাইরাস নাকি RNA ভাইরাস? | "মাঝখানে DNA থাকলে DNA ভাইরাস, RNA থাকলে RNA ভাইরাস" | C Kinetic Stack | MCQ classification, punchy |
+| 15 | 30:54–32:15 | 1:21 | DNA → mRNA → Protein → বৈশিষ্ট্য (ট্রান্সক্রিপশন, ট্রান্সলেশন) | "DNA-র মধ্যে বৈশিষ্ট্য লুকায় আছে, প্রকাশ পায় কীভাবে?" | G Neon Motion | Flow diagram card |
+| 16 | 40:32–41:35 | 1:03 | জড় বৈশিষ্ট্য: লবণের কণার মতো, সেন্ট্রিফিউজ করা যায় | "কোষের বাইরে ভাইরাস একটা লবণের কণার মতো!" | I Formula Blue | Floating জীব / জড় overlay |
+| 17 | 46:38–47:30 | 0:52 | স্পাইক: কোষের সাথে যুক্ত হতে সাহায্য করে | "ভাইরাসের গায়ে কাঁটা কেন?" | A Violet Glide | Calm structure fact |
+| 18 | 52:23–53:28 | 1:05 | বাধ্যতামূলক পরজীবী কেন? | "কোষের মধ্যে থাকে, কোষেরটা খায়, কোষ থেকেই সব নেয়!" | D Magenta Mind | Story of a freeloader |
+
+Order D I A G C E A E G C I D | E C G I A D: no repeats, each style three times.
+
+## Fact-check (owner asked, Dec 21 2026)
+- **Clip 5** 23:16 says কেন্দ্রীয় বস্তু "DNA **এবং** RNA". A virus has DNA **or** RNA, never both. Caption it as "DNA অথবা RNA".
+- **Clip 7** 34:45 "DNA রাইবোজোমের মধ্যে গেল, প্রোটিন তৈরি করতেছে". DNA doesn't enter the ribosome: DNA → mRNA (transcription), mRNA goes to the ribosome. Caption as "DNA → mRNA → রাইবোজোমে প্রোটিন". Also 35:00 new viruses need copied DNA/RNA too, not just protein (minor).
+- **Clip 9** states as fact that viruses formed "কোষের অনেক আগে". That is only one hypothesis (virus-first); others say viruses came from cells, and viruses can't multiply without a host cell, which the teacher stresses elsewhere. Early-Earth details are also off (H/He was the nebula, not Earth; gases were in the atmosphere; amino acids/RNA first). **Recommend dropping clip 9.**
+- **Clip 11** 56:08 "মিউটেশন হয় যখন DNA থেকে DNA তৈরি হয়": replication error is one cause; radiation and chemicals also cause mutation (minor, caption "একটা কারণ").
+- **Clip 12** 1:09:27 "ভাইরোলজির জনক স্ট্যানলি": internationally Beijerinck is usually called the father of virology; Stanley crystallised TMV (Nobel 1946). Check the board textbook; if it doesn't say Stanley, cut 1:09:21–1:09:54. Also Walter Reed discovered the yellow fever **virus** (first human virus), not the disease. "জন দি ১২, জন দি ৭" kings aren't real (no caption).
+- **Clip 4** (minor): "DNA ইনজেক্ট করে" and "কোষ ফেটে বের হয়" are true for bacteriophage; influenza-type viruses enter whole and many bud out. Fine as a simplification.
+- **Clip 18** (minor): "নামের মধ্যে জীব আছে তাই জীব" is a memory hook, not a reason. Captions shouldn't present it as proof.
+- **Not clipped, has an error:** 56:43–57:31 অভিযোজন: wearing warm clothes after moving to a cold place isn't adaptation (the teacher half-admits it). Adaptation happens over generations.
+- Clips 1, 2, 3, 6, 8, 10, 13–17: no errors found.
 
 Skipped: 0:00–4:30 intro (class logistics, weak motivation), 7:16–12:55 (repeats the same structure with
 slide fumbling), 15:48–16:41 and 42:38–43:52 (PDF download trouble), 1:00:24–1:03:43 (mutation
