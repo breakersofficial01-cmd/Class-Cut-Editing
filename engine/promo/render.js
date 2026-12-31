@@ -4,7 +4,7 @@
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),http=require('http'),{spawnSync}=require('child_process');
 (async()=>{const[dir,out,a='4',ts]=process.argv.slice(2);const root=path.resolve(dir);
 const srv=http.createServer((q,r)=>{const f=path.join(root,path.normalize(decodeURIComponent(q.url.split('?')[0])));if(!f.startsWith(root)||!fs.existsSync(f)){r.writeHead(404);return r.end()}
- r.writeHead(200,{'content-type':{'.html':'text/html;charset=utf-8','.jpg':'image/jpeg','.png':'image/png','.ttf':'font/ttf'}[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)}).listen(0,'127.0.0.1');
+ r.writeHead(200,{'content-type':{'.html':'text/html;charset=utf-8','.jpg':'image/jpeg','.png':'image/png','.ttf':'font/ttf','.js':'text/javascript'}[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)}).listen(0,'127.0.0.1');
 await new Promise(r=>srv.once('listening',r));const url=`http://127.0.0.1:${srv.address().port}/index.html`;
 const stills=a==='--at',W=stills?1:+a;const b=await chromium.launch();let info,times;const tmp=stills?out:out+'.frames';fs.mkdirSync(tmp,{recursive:true});
 await Promise.all([...Array(W)].map(async(_,w)=>{const pg=await b.newPage({viewport:{width:1080,height:1920}});pg.on('pageerror',e=>{console.error(e);process.exit(1)});await pg.goto(url);info=await pg.evaluate(()=>window.ready);

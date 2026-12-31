@@ -55,6 +55,8 @@ When the owner uploads a viral/satisfying clip with no class in it, make a 9:16 
 3. Style: near-black, white, brand yellow `#FFB11F`; CC Anek. Keep text out of the bottom 400 px.
    Music: hard phonk (owner's choice), silent on the hook, dropping exactly on the clip's impact. `engine/promo/phonk.py`
    synthesizes an original 150 BPM track (vary LEAD/ROOT per promo); put every title and stamp on a beat (`BEATS` map).
+   Research on what works: `docs/research/2026-12-reels.md` (record every test result there). Proposed exception to the
+   no-text hook, **pending the owner's OK**: a native-looking student meme line (`projects/promo-ssc-car/`), never ad text.
 4. Only real facts. Owner-confirmed (Dec 2026): 14 free classes, free suggestion, free marked book.
 Example, voice-line timing and commands: `projects/promo-one-chance/`. Renderer: `engine/promo/render.js`.
 

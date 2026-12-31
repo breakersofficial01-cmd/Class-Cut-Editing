@@ -38,6 +38,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:#0b0906;font-family:K
   <div class="c" id="e2" style="top:1315px;font:58px M">ক্লাস, সাজেশন, দাগানো বই: <span class="y" style="font-family:K">সব FREE</span></div></div></div>
 <canvas id="loop" width="1080" height="1920"></canvas>
 <div id="fl" style="inset:0;background:#FFB11F;opacity:0"></div></div>
+<script src="hook.js"></script>
 <script>
 const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),p=(t,a,d)=>cl((t-a)/d);
 const out=x=>1-(1-x)**4,inn=x=>x**3,io=x=>x<.5?4*x**3:1-(2-2*x)**3/2,back=x=>x<=0?0:x>=1?1:1+2.6*(x-1)**3+1.6*(x-1)**2;
@@ -61,11 +62,16 @@ const HITS=[3.72,3.9,5.75,6.4,8.4];
 // music grid: 150 bpm from 3.4 s. [video time, animation time] pairs put every hit on a beat
 const BEATS=[[0,0],[3.4,3.4],[3.8,3.9],[5.8,5.75],[6.6,6.4],[7.25,7.2],[8.2,8.4],[9.15,9.1],[9.8,9.65],[10.6,10.5],[11.8,11.6],[12.2,12]];
 const warp=t=>{const i=Math.max(1,BEATS.findIndex(b=>t<b[0]-1e-6)),[a,b]=BEATS[i-1],[c,d]=BEATS[i];return b+(t-a)/(c-a)*(d-b)};
+// optional meme hook (hook.js sets window.HOOK={lines,label,track}): plain native-style text, label rides on the tracked object
+function meme(c,f){const H=window.HOOK;if(!H)return;c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
+ const tx=(s,x,y,z)=>{c.font=`${z}px M, "Noto Color Emoji"`;c.lineWidth=z*.2;c.strokeStyle='#000';c.strokeText(s,x,y);c.fillStyle='#fff';c.fillText(s,x,y)};
+ H.lines.forEach((l,i)=>tx(l,540,250+i*104,84));
+ const[x,y,w,h]=H.track[f],z=Math.max(58,Math.min(230,w*.27)),k=Math.max(0,Math.min(1,(w-90)/170));tx(H.label,Math.max(z*2.3,Math.min(1080-z*2.3,x)),(y-h/2-52)*(1-k)+y*k,z)}
 window.seek=now=>{const t=now<3.4?now:warp(Math.min(now,12.19));
  let sx=0,sy=0;for(const h of HITS)if(t>=h&&t<h+.4){const a=24*(1-(t-h)/.4)**2;sx+=a*Math.sin((t-h)*95);sy+=a*Math.cos((t-h)*117)}
  $('stage').style.transform=`translate(${sx}px,${sy}px) scale(${1+Math.min(.03,Math.hypot(sx,sy)/500)+(now>=3.4&&now<11.8?.014*Math.exp(-((now-3.4+1e-6)%.4)*11):0)})`;
  const hook=t<3.4;show('s1',hook);show('s2',!hook);
- if(hook)$('clip').getContext('2d').drawImage(im[Math.min(N-1,Math.round(t*30))],0,0);
+ if(hook)$('clip').getContext('2d').drawImage(im[Math.min(N-1,Math.round(t*30))],0,0),meme($('clip').getContext('2d'),Math.min(N-1,Math.round(t*30)));
  else{bg(t);
   fit(1,t,3.42,540-540,190);fit(2,t,3.6,0,-50);
   // the title never leaves: full size, then a header, then back for the search card
@@ -78,7 +84,7 @@ window.seek=now=>{const t=now<3.4?now:warp(Math.min(now,12.19));
   show('B',t>=7.2&&t<9.3);if(t>=7.2&&t<9.3){T('B',1,0,500*bx,0,1-bx);for(const[i,a,r,d]of[[1,7.25,-5,-1],[2,7.45,5,1]]){const q=back(p(t,a,.4));T('d'+i,1,900*(1-q),0,r+18*(1-q),t>=a?1:0);up('t'+i,t,a+.2)}
    document.querySelectorAll('.tk').forEach((n,i)=>n.style.strokeDashoffset=46*(1-p(t,7.6+i*.1,.15)));document.querySelectorAll('#d2 .hl').forEach((n,i)=>n.style.transform=`scaleX(${out(p(t,7.8+i*.1,.2))})`);stamp('fr2',t,8.2)}
   show('C',t>=9.3);if(t>=9.3){up('e1',t,9.3);const s=back(p(t,9.55,.3));T('sb',.7+.3*s,0,0,0,p(t,9.55,.12));const q='Breaking School MCQ',k=Math.floor(p(t,9.75,.75)*q.length);$('ty').innerHTML=q.slice(0,k)+(Math.floor(t*3)%2||k<q.length?'<span class="y">|</span>':'');up('e2',t,10.1)}}
- const L=$('loop').getContext('2d');L.clearRect(0,0,1080,1920);const v=p(t,11.6,.34);if(v>0){const r=1420*inn(v)+2;L.save();L.beginPath();L.arc(540,860,r,0,7);L.clip();L.drawImage(im[0],0,0);L.restore();L.strokeStyle='#FFB11F';L.lineWidth=26;L.beginPath();L.arc(540,860,r,0,7);L.stroke()}
+ const L=$('loop').getContext('2d');L.clearRect(0,0,1080,1920);const v=p(t,11.6,.34);if(v>0){const r=1420*inn(v)+2;L.save();L.beginPath();L.arc(540,860,r,0,7);L.clip();L.drawImage(im[0],0,0);meme(L,0);L.restore();L.strokeStyle='#FFB11F';L.lineWidth=26;L.beginPath();L.arc(540,860,r,0,7);L.stroke()}
  $('fl').style.opacity=t>=3.9&&t<4.15?.55*(1-(t-3.9)/.25):t>=6.4&&t<6.6?.3*(1-(t-6.4)/.2):0};
 window.ready=(async()=>{await document.fonts.load('10px K','কA');await document.fonts.load('10px M','কA');await load;await Promise.all([...document.images].map(i=>i.decode()));for(const k of[1,2,3])W[k]=$('o'+k).offsetWidth;return{DUR,FPS,W,free:["fr1","fr2"].map(i=>[$(i).scrollWidth,$(i).clientWidth])}})();
 </script></html>
