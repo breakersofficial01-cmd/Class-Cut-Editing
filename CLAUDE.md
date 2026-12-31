@@ -43,6 +43,15 @@ and rotate so consecutive clips never share a style.
 - Delivery: the Drive connector uploads only files under ~7 MB, so finished clips go to the owner with
   SendUserFile; the delivery note (captions/hashtags per platform) goes in Drive as a Google Doc.
 
+## MCQ Booster promos from viral hook clips (9:16)
+When the owner uploads a viral/satisfying clip with no class in it, make a 9:16 MCQ Booster promo:
+1. Use only the 3-5 s with the strongest tension, ending on its impact. Crop out the clip's own banner.
+2. Find the clip's **mechanic** (fit the outline, one chance, ...) and rebuild it as motion graphics: hook ->
+   "the exam works the same way" -> a playable MCQ -> MCQ BOOSTER -> YouTube search bar -> loop to frame 0.
+3. Style: near-black, white, brand yellow `#FFB11F`; CC Anek. Keep text out of the bottom 400 px.
+4. Only real facts: MCQ from the SSC syllabus, no invented numbers, prices or "free" claims.
+Example, voice-line timing and commands: `projects/promo-one-chance/`. Renderer: `engine/promo/render.js`.
+
 ## Key rules (details in docs/STYLE_GUIDE.md)
 - YouTube 16:9, same resolution, fps, length, speed and voice level as the source. The owner appends the
   rest of the long video after it.
