@@ -58,7 +58,7 @@ When the owner uploads a viral/satisfying clip with no class in it, make a 9:16 
    Research on what works: `docs/research/2026-12-reels.md` (record every test result there). Proposed exception to the
    no-text hook, **pending the owner's OK**: a native-looking student meme line (`projects/promo-ssc-car/`), never ad text.
 4. Only real facts. Owner-confirmed (Dec 2026): 14 free classes, free suggestion, free marked book.
-Examples: `projects/promo-one-chance/` (voice-line timing, commands), `projects/promo-hammer/` (hook from two moments, funk beat). Renderer: `engine/promo/render.js`.
+Examples: `projects/promo-one-chance/` (voice-line timing, commands), `projects/promo-hammer/` (hook from two moments, funk beat), `projects/promo-bag/` (an object from the clip throws out the titles). Renderer: `engine/promo/render.js`.
 
 ## Key rules (details in docs/STYLE_GUIDE.md)
 - YouTube 16:9, same resolution, fps, length, speed and voice level as the source. The owner appends the
