@@ -34,6 +34,7 @@ LEAD = [[(0, 78), (3, 78), (6, 81), (8, 78), (10, 76), (12, 73), (14, 76)],
         [(0, 78), (2, 78), (3, 81), (6, 78), (8, 76), (10, 73), (12, 76), (13, 78), (14, 81)],
         [(0, 86), (3, 85), (6, 81), (8, 83), (10, 81), (12, 78), (14, 76), (15, 77)]]
 ROOT = [30, 30, 26, 28]; BASS = [(0, 3, 0), (3, 3, 0), (6, 4, 0), (10, 2, 0), (12, 4, 5)]
+KICKS = [0, 4, 8, 12]   # steps in a bar; [0, 3, 6, 10, 12] gives a Brazilian-funk bounce
 
 def phonk(beats):
     n = int(round(SR * BEAT * beats)); tail = n + SR
@@ -45,7 +46,9 @@ def phonk(beats):
         z = bar * 16; j = bar % 4
         for s, m in LEAD[j]: put("lead", cowbell(m), z + s); put("lead", cowbell(m - 12), z + s, .5)
         for s, l, sl in BASS: put("bass", bass(ROOT[j] + (12 if ROOT[j] < 28 else 0), l * STEP * .97, sl), z + s)
-        for q in range(4): put("kick", kick(), z + q * 4); put("hat", hat(True), z + q * 4 + 2, .9)
+        for q in range(max(4, len(KICKS))):
+            if q < len(KICKS): put("kick", kick(), z + KICKS[q])
+            if q < 4: put("hat", hat(True), z + q * 4 + 2, .9)
         if j % 2: put("kick", kick(), z + 14, .8); put("clap", clap(), z + 15, .5)
         for q in (4, 12): put("clap", clap(), z + q)
         for s in range(16): put("hat", hat(), z + s, .75 if s % 2 else .45)
