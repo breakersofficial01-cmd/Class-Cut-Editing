@@ -23,10 +23,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:#0b0906;font-family:K
 .ol{color:#171005;-webkit-text-stroke:14px var(--y);paint-order:stroke fill}
 </style>
 <div id="stage"><canvas id="bg" width="1080" height="1920"></canvas>
-<div id="s1" class="sc"><canvas id="clip" width="1080" height="1920"></canvas>
- <div style="inset:0;background:linear-gradient(rgba(0,0,0,.5),transparent 24%)"></div>
- <div class="c sh" id="h1" style="top:112px;font-size:138px">সুযোগ <span class="y">একটাই!</span></div>
- <div class="c" id="h2" style="top:1560px;font-size:58px"><span class="pill">গাড়ি দাগে মিললেই TAP করো</span></div></div>
+<div id="s1" class="sc"><canvas id="clip" width="1080" height="1920"></canvas></div>
 <div id="s2" class="sc">
  <div class="c" id="m1" style="top:660px;font-size:290px;line-height:1.05">মিস<br><span class="y">করলে?</span></div>
  <div id="card" style="left:290px;top:560px;width:500px;height:800px;border-radius:44px;overflow:hidden;border:10px solid #fff"><canvas id="mini" width="1080" height="1920" style="left:-10px;top:-50px;width:500px;height:889px"></canvas></div>
@@ -53,7 +50,6 @@ body{width:1080px;height:1920px;overflow:hidden;background:#0b0906;font-family:K
   <div id="ty" style="left:126px;top:35px;font-size:56px;line-height:1.1;white-space:nowrap"></div></div>
  <div class="c" id="b3" style="top:1490px;font:52px M">YouTube-এ সার্চ করো · SSC 2027 Biology</div></div>
 <canvas id="loop" width="1080" height="1920"></canvas>
-<div id="loopT" style="inset:0;visibility:hidden"><div class="c sh" style="position:absolute;top:112px;font-size:138px">সুযোগ <span class="y">একটাই!</span></div><div class="c" style="position:absolute;top:1560px;font-size:58px"><span class="pill">গাড়ি দাগে মিললেই TAP করো</span></div></div>
 <div id="fl" style="inset:0;background:#FFB11F;opacity:0"></div></div>
 <script>
 const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),p=(t,a,d)=>cl((t-a)/d);
@@ -79,8 +75,7 @@ window.seek=t=>{
  const Z=$('stage');Z.style.transform=`translate(${sx}px,${sy}px) scale(${1+Math.min(.03,Math.hypot(sx,sy)/500)})`;
  bg(t);
  show('s1',t<3.4);show('s2',t>=3.4&&t<7.4);show('s3',t>=7.4&&t<13.4);show('s4',t>=13.4&&t<15.4);show('s5',t>=15.4);
- if(t<3.4){$('clip').getContext('2d').drawImage(im[Math.min(N-1,Math.round(t*30))],0,0);
-  T('h1',1,0,0,0,1);T('h2',1+.05*Math.max(0,Math.sin(t*12.57)),0,0,0,t<3.28?1:0)}
+ if(t<3.4){$('clip').getContext('2d').drawImage(im[Math.min(N-1,Math.round(t*30))],0,0)}
  if(t>=3.4&&t<7.4){slam('m1',t,3.43);if(t>=4.4)T('m1',1,0,0,0,0);
   const a=back(p(t,4.4,.45)),b=inn(p(t,5.7,.22));up('m2',t,4.4);if(t>=5.7)T('m2',1,0,-300*b,0,1-b);
   $('card').style.transform=`perspective(1600px) translateY(${1100*(1-a)+1500*b}px) rotateY(${-16+14*p(t,4.4,1.3)}deg) rotateZ(${4-3*a+30*b}deg)`;$('card').style.opacity=t<4.4?0:1;
@@ -112,7 +107,6 @@ window.seek=t=>{
   const s=back(p(t,17.4,.35));T('sb',.7+.3*s,0,0,0,p(t,17.4,.12));const q='Breaking School MCQ';const k=Math.floor(p(t,17.7,1.1)*q.length);$('ty').innerHTML=q.slice(0,k)+(Math.floor(t*3)%2||k<q.length?'<span class="y">|</span>':'');up('b3',t,17.9)}
  // loop: iris opens straight back onto frame 0
  const L=$('loop').getContext('2d');L.clearRect(0,0,1080,1920);const v=p(t,20.0,.34);if(v>0){L.save();L.beginPath();L.arc(540,860,1420*inn(v)+2,0,7);L.clip();L.drawImage(im[0],0,0);L.restore();L.strokeStyle='#FFB11F';L.lineWidth=26;L.beginPath();L.arc(540,860,1420*inn(v)+2,0,7);L.stroke()}
- show('loopT',v>=.9);
  $('fl').style.opacity=t>=3.4&&t<3.6?.0:t>=11.4&&t<11.6?.45*(1-(t-11.4)/.2):t>=16&&t<16.25?.6*(1-(t-16)/.25):0;
 };
 window.ready=(async()=>{await document.fonts.load('10px K','কA');await document.fonts.load('10px M','কA');await load;await Promise.all([...document.images].map(i=>i.decode()));W1=$('o1').offsetWidth;W2=$('o2').offsetWidth;return{DUR,FPS,W1,W2}})();

@@ -5,7 +5,7 @@ to the dark graphics is hidden. Output 1080x1920, 30 fps, 20.4 s, last frame = f
 
 | Time | Beat | Voice line (if a voice is added) |
 |---|---|---|
-| 0.0 | Hook clip, "সুযোগ একটাই!" | (none, let the clip play) |
+| 0.0 | Raw hook clip, no text or added sound | (none, let the clip play) |
 | 3.4 | মিস করলে? / replay card | মিস করলে? গেমে আবার খেলা যায়। |
 | 5.9 | MCQ-তে যায় না। | কিন্তু MCQ-তে যায় না! |
 | 7.4 | Playable MCQ with 3-2-1 | স্বরযন্ত্রের ইংরেজি কোনটা? তিন সেকেন্ড! |

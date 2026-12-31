@@ -19,11 +19,9 @@ def whoosh(d, up=True):
     return (a*(1-t if up else t) + b*(t if up else 1-t)) * e
 def tick(f=1800, d=.07): t = tt(d); return (np.sin(2*np.pi*f*t) + .4*np.sin(2*np.pi*f*2.4*t)) * np.exp(-t*70)
 def bell(f, d=.9): t = tt(d); return sum(np.sin(2*np.pi*f*k*t)*np.exp(-t*(4+3*k))/k for k in (1, 2, 3.01))
-# hook: the clip's own audio carries the tension, and its impact tail rings over the cut
+# hook: only the clip's own audio, so it reads as a raw post (nothing added before 3.4 s), and its impact tail rings over the cut
 raw = subprocess.run(["ffmpeg","-v","error","-i",sys.argv[1],"-t","4.5","-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout
 c = np.frombuffer(raw, np.float32).astype(float); f = np.ones(len(c)); k = int(.8*SR); f[-k:] = np.linspace(1,0,k)**2; add(c*f, 0, 1.5)
-t = tt(3.4); add(np.sin(2*np.pi*(55*t + 14*t*t)) * (t/3.4)**2, 0, .16); add(whoosh(1.6), 1.8, .3)
-for i in range(6): add(kick(.2), .4 + i*.5, .14 + i*.05)
 # bed: 120 bpm, starts on the cut; drops out for the countdown, returns on the answer
 roots = [41.2, 41.2, 49.0, 36.7]; T = 3.9
 while T < 19.9:
