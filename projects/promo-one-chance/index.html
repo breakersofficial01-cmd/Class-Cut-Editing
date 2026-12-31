@@ -2,112 +2,80 @@
 <style>
 @font-face{font-family:K;src:url(CCAnekBlack.ttf)}@font-face{font-family:M;src:url(CCAnekSemi.ttf)}
 *{margin:0;box-sizing:border-box}
-:root{--y:#FFB11F;--w:#fff;--ink:#17130b;--paper:#f7f2e6}
-body{width:1080px;height:1920px;overflow:hidden;background:#0b0906;font-family:K;color:var(--w)}
-#stage,#stage>*{position:absolute}#stage{inset:0;overflow:hidden}
-.sc{inset:0;visibility:hidden}.sc *{position:absolute}
-.sc span,.sc b,.sc i{position:static;font-style:normal;font-weight:400}
+:root{--y:#FFB11F;--ink:#17130b;--paper:#f7f2e6}
+body{width:1080px;height:1920px;overflow:hidden;background:#0b0906;font-family:K;color:#fff}
+#stage,#stage div,#stage canvas,#stage img,#stage svg{position:absolute}#stage,.sc{inset:0}
 .c{left:0;width:1080px;text-align:center;white-space:nowrap;line-height:1.15}
 .y{color:var(--y)}
-.pill{background:var(--y);color:var(--ink);border-radius:18px;padding:14px 34px 6px;display:inline-block;line-height:1.2}
-.sh{text-shadow:0 6px 0 rgba(0,0,0,.35),0 0 40px rgba(0,0,0,.55)}
-#paper{left:80px;top:400px;width:920px;height:1010px;background:var(--paper);border-radius:34px;color:var(--ink);box-shadow:0 50px 120px rgba(0,0,0,.7)}
-.opt{left:50px;width:820px;height:132px}
-.opt .hl{inset:6px 0;border-radius:24px;background:var(--y);transform-origin:left}
-.opt .bub{left:22px;top:22px;width:88px;height:88px;border:7px solid var(--ink);border-radius:50%;font-size:46px;line-height:86px;text-align:center}
-.opt .tx{left:150px;top:28px;font-size:70px;line-height:1.2;white-space:nowrap}
-.opt .tag{right:26px;top:36px;font-size:52px;line-height:1.2;white-space:nowrap;font-family:M}
-.cell{width:132px;height:132px;border:8px solid rgba(255,255,255,.85);border-radius:50%}
-.cell div{inset:4px;border-radius:50%;background:var(--y)}
-.big{left:540px;white-space:nowrap;line-height:1;transform-origin:0 50%}
+.big{left:540px;white-space:nowrap;line-height:1}
 .ol{color:#171005;-webkit-text-stroke:14px var(--y);paint-order:stroke fill}
+.free{background:var(--y);color:var(--ink);border-radius:34px;text-align:center;white-space:nowrap;line-height:1}
+.tile{width:112px;height:84px;border-radius:18px;border:5px solid rgba(255,255,255,.55)}
+.tile div{inset:0;border-radius:12px;background:var(--y)}
+.tile svg{left:35px;top:20px}
+.doc{width:330px;height:430px;background:var(--paper);border-radius:16px;box-shadow:0 40px 80px rgba(0,0,0,.6)}
+.ln{height:16px;border-radius:8px;background:#c9c0ab}.hl{height:34px;border-radius:6px;background:var(--y);transform-origin:left}
 </style>
 <div id="stage"><canvas id="bg" width="1080" height="1920"></canvas>
 <div id="s1" class="sc"><canvas id="clip" width="1080" height="1920"></canvas></div>
 <div id="s2" class="sc">
- <div class="c" id="m1" style="top:660px;font-size:290px;line-height:1.05">মিস<br><span class="y">করলে?</span></div>
- <div id="card" style="left:290px;top:560px;width:500px;height:800px;border-radius:44px;overflow:hidden;border:10px solid #fff"><canvas id="mini" width="1080" height="1920" style="left:-10px;top:-50px;width:500px;height:889px"></canvas></div>
- <div class="c" id="m2" style="top:310px;font-size:98px">গেমে <span class="y">আবার</span> খেলা যায়</div>
- <div class="c" id="m3" style="top:700px;font-size:190px">MCQ-তে</div>
- <div class="c y" id="m4" style="top:900px;font-size:270px">যায় না।</div></div>
-<div id="s3" class="sc">
- <div class="c" id="q0" style="top:215px;font-size:92px">এবার এটা <span class="y">দাগাও</span></div>
- <div id="q1" class="c y" style="top:195px;font-size:150px"></div>
- <div id="bar" style="left:80px;top:362px;width:920px;height:16px;border-radius:8px;background:var(--y);transform-origin:left"></div>
- <div id="paper"><div style="left:60px;top:52px;font:42px M;opacity:.65">SSC 2027 · জীববিজ্ঞান · অধ্যায় ৭</div>
-  <div style="left:60px;top:118px;font-size:100px;line-height:1.16;white-space:nowrap">‘স্বরযন্ত্র’-এর<br>ইংরেজি কোনটা?</div><div id="opts"></div></div>
- <div id="dot" style="width:88px;height:88px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--y)"></div>
- <div class="c" id="q2" style="top:1452px;font-size:74px">গুলিয়ে ফেললেই <span class="y">১ নম্বর শেষ</span></div></div>
-<div id="s4" class="sc"><div class="c" id="g1" style="top:250px;font-size:190px"><span class="y" id="n">২৫</span>টা MCQ</div><div id="grid" style="left:0;top:0"></div>
- <div class="c" id="g2" style="top:1440px;font-size:88px">প্রতিটায় সুযোগ <span class="y">একটাই</span></div></div>
-<div id="s5" class="sc"><img id="logo" src="logo.png" style="left:422px;top:205px;width:236px">
- <div class="big ol" id="o1" style="top:560px;font-size:300px">MCQ</div><div class="big ol" id="o2" style="top:830px;font-size:240px">BOOSTER</div>
- <div class="big" id="f1" style="top:560px;font-size:300px">MCQ</div><div class="big" id="f2" style="top:830px;font-size:240px">BOOSTER</div>
- <div class="c" id="b1" style="top:1105px;font-size:80px">এক অধ্যায়ের MCQ, <span class="y">এক ক্লাসে</span></div>
- <div class="c" id="b2" style="top:1215px;font:56px M">প্রতিটা MCQ-এর পেছনের কনসেপ্টসহ</div>
- <div id="sb" style="left:110px;top:1335px;width:860px;height:128px;border-radius:64px;background:#fff;color:var(--ink)">
-  <svg style="left:42px;top:36px" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#17130b" stroke-width="8" stroke-linecap="round"><circle cx="23" cy="23" r="17"/><path d="M36 36 50 50"/></svg>
-  <div id="ty" style="left:126px;top:35px;font-size:56px;line-height:1.1;white-space:nowrap"></div></div>
- <div class="c" id="b3" style="top:1490px;font:52px M">YouTube-এ সার্চ করো · SSC 2027 Biology</div></div>
+ <img id="logo" src="logo.png" style="left:422px;top:205px;width:236px">
+ <div id="tt" class="sc" style="transform-origin:540px 820px">
+  <div class="big ol" id="o1" style="top:560px;font-size:300px">MCQ</div><div class="big ol" id="o2" style="top:830px;font-size:240px">BOOSTER</div>
+  <div class="big" id="f1" style="top:560px;font-size:300px">MCQ</div><div class="big" id="f2" style="top:830px;font-size:240px">BOOSTER</div></div>
+ <div class="c" id="a1" style="top:1130px;font-size:92px">MCQ প্রস্তুতি <span class="y">Level Up</span> করো</div>
+ <div id="A"><div class="big ol" id="o3" style="top:570px;font-size:430px">১৪</div><div class="big" id="f3" style="top:570px;font-size:430px">১৪</div>
+  <div id="k1" style="left:640px;top:590px;font-size:180px;line-height:1.1;white-space:nowrap">টা<br>ক্লাস</div>
+  <div class="free" id="fr1" style="left:240px;top:1050px;width:600px;height:210px;font-size:220px;padding-top:12px">FREE</div>
+  <div id="tiles"></div></div>
+ <div id="B"><div class="doc" id="d1" style="left:140px;top:560px"></div><div class="doc" id="d2" style="left:610px;top:560px"></div>
+  <div class="c" id="t1" style="left:0;width:610px;top:1025px;font-size:94px">সাজেশন</div><div class="c" id="t2" style="left:470px;width:610px;top:1025px;font-size:94px">দাগানো বই</div>
+  <div class="free" id="fr2" style="left:110px;top:1185px;width:860px;height:190px;font-size:124px;padding-top:38px">এগুলোও FREE</div></div>
+ <div id="C"><div class="c" id="e1" style="top:985px;font-size:88px">YouTube-এ <span class="y">সার্চ করো</span></div>
+  <div id="sb" style="left:90px;top:1120px;width:900px;height:150px;border-radius:75px;background:#fff;color:var(--ink)">
+   <svg style="left:46px;top:43px" width="64" height="64" viewBox="0 0 56 56" fill="none" stroke="#17130b" stroke-width="8" stroke-linecap="round"><circle cx="23" cy="23" r="17"/><path d="M36 36 50 50"/></svg>
+   <div id="ty" style="left:142px;top:41px;font-size:66px;line-height:1.1;white-space:nowrap"></div></div>
+  <div class="c" id="e2" style="top:1315px;font:58px M">ক্লাস, সাজেশন, দাগানো বই: <span class="y" style="font-family:K">সব FREE</span></div></div></div>
 <canvas id="loop" width="1080" height="1920"></canvas>
 <div id="fl" style="inset:0;background:#FFB11F;opacity:0"></div></div>
 <script>
 const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),p=(t,a,d)=>cl((t-a)/d);
-const out=x=>1-(1-x)**4,inn=x=>x**3,back=x=>x>=1?1:1+2.6*(x-1)**3+1.6*(x-1)**2;
-const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
-const FPS=30,DUR=20.4,N=103; const im=[];
+const out=x=>1-(1-x)**4,inn=x=>x**3,io=x=>x<.5?4*x**3:1-(2-2*x)**3/2,back=x=>x<=0?0:x>=1?1:1+2.6*(x-1)**3+1.6*(x-1)**2;
+const FPS=30,DUR=12,N=103,im=[];
 const load=Promise.all([...Array(N)].map((_,i)=>new Promise(r=>{const g=new Image;g.onload=r;g.src='fr/'+String(i+1).padStart(3,'0')+'.jpg';im.push(g)})));
-[['ক','Pharynx','গলবিল'],['খ','Larynx','স্বরযন্ত্র'],['গ','Trachea','শ্বাসনালি'],['ঘ','Bronchus','ক্লোমশাখা']].forEach((o,i)=>{
- $('opts').insertAdjacentHTML('beforeend',`<div class="opt" id="op${i}" style="top:${400+i*142}px"><div class="hl"></div><div class="bub">${o[0]}</div><div class="tx">${o[1]}</div><div class="tag">${o[2]}</div></div>`)});
-for(let i=0;i<25;i++)$('grid').insertAdjacentHTML('beforeend',`<div class="cell" style="left:${134+(i%5)*170}px;top:${540+(i/5|0)*170}px"><div></div></div>`);
-let W1,W2;
+for(let i=0;i<14;i++)$('tiles').insertAdjacentHTML('beforeend',`<div class="tile" style="left:${94+(i%7)*130}px;top:${1310+(i/7|0)*102}px"><div></div><svg width="40" height="36"><path d="M6 2 36 18 6 34Z" fill="#17130b"/></svg></div>`);
+// suggestion sheet: ticked list. marked book: lines the highlighter runs over
+$('d1').innerHTML='<div style="left:34px;top:34px;width:190px;height:34px;border-radius:8px;background:#17130b"></div>'+[0,1,2,3].map(i=>`<svg style="left:32px;top:${108+i*76}px" width="46" height="46" fill="none" stroke-width="7"><rect x="4" y="4" width="38" height="38" rx="8" stroke="#17130b"/><path class="tk" d="M12 23 21 32 38 10" stroke="#FFB11F" stroke-width="10" stroke-dasharray="46"/></svg><div class="ln" style="left:98px;top:${123+i*76}px;width:${[190,150,196,130][i]}px"></div>`).join('');
+$('d2').innerHTML='<div style="left:0;top:0;width:40px;height:430px;border-radius:16px 0 0 16px;background:#17130b"></div>'+[0,1,2,3,4,5,6].map(i=>`${[1,3,4,6].includes(i)?`<div class="hl" style="left:62px;top:${37+i*54}px;width:${[0,230,0,238,170,0,210][i]}px"></div>`:''}<div class="ln" style="left:70px;top:${46+i*54}px;width:${[228,214,190,222,154,226,194][i]}px;background:#6d6555"></div>`).join('');
+const W={};
 const T=(e,s=1,x=0,y=0,r=0,o=1)=>{e=typeof e=='string'?$(e):e;e.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`;e.style.opacity=o};
 const show=(i,v)=>$(i).style.visibility=v?'visible':'hidden';
-const slam=(e,t,a,d=.22)=>{const q=p(t,a,d);T(e,1+3.2*(1-out(q)),0,0,-5*(1-out(q)),q>0?cl(q*3):0)};
-const up=(e,t,a,d=.35)=>{const q=out(p(t,a,d));T(e,1,0,70*(1-q),0,q)};
-// seeded streaks: the road keeps rushing at the viewer after the clip ends
+const up=(e,t,a,d=.3)=>{const q=out(p(t,a,d));T(e,1,0,60*(1-q),0,q)};
+const stamp=(e,t,a)=>{const q=out(p(t,a,.2));T(e,1+2.4*(1-q)+.025*Math.sin(Math.max(0,t-a-.2)*9),0,0,-4,cl(p(t,a,.2)*3))};
+// the hook's move: a shape flies in from far away and fits its outline
+const fit=(k,t,a,dx,dy)=>{const w=W[k],d=p(t,a,.3);$('o'+k).style.transform=`translateX(${dx-w/2}px)`;$('f'+k).style.transform=`translate(${dx-w/2}px,${dy*(1-d)}px) scale(${1/(1+22*(1-d)**1.6)})`;$('f'+k).style.opacity=d>0?1:0};
 let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;const st=[...Array(110)].map(()=>[rnd()*6.283,rnd(),.35+rnd()*.9,rnd()]);
 function bg(t){const c=$('bg').getContext('2d');const g=c.createRadialGradient(540,900,60,540,900,1150);g.addColorStop(0,'#3a2806');g.addColorStop(.55,'#150f05');g.addColorStop(1,'#070503');c.fillStyle=g;c.fillRect(0,0,1080,1920);
- c.lineCap='round';for(const[a,o,v,k]of st){const z=(o+(t-3.4)*v*.8)%1,r0=140+1300*z*z,r1=r0+20+260*z*z;c.strokeStyle=k>.7?`rgba(255,177,31,${.55*z})`:`rgba(255,255,255,${.16*z})`;c.lineWidth=1+7*z*z;c.beginPath();c.moveTo(540+Math.cos(a)*r0,900+Math.sin(a)*r0);c.lineTo(540+Math.cos(a)*r1,900+Math.sin(a)*r1);c.stroke()}}
-const HITS=[3.43,5.92,6.42,7.42,11.4,14.65,16.0];
+ c.lineCap='round';for(const[a,o,v,k]of st){const z=(o+(t+1)*v*.8)%1,r0=140+1300*z*z,r1=r0+20+260*z*z;c.strokeStyle=k>.7?`rgba(255,177,31,${.55*z})`:`rgba(255,255,255,${.16*z})`;c.lineWidth=1+7*z*z;c.beginPath();c.moveTo(540+Math.cos(a)*r0,900+Math.sin(a)*r0);c.lineTo(540+Math.cos(a)*r1,900+Math.sin(a)*r1);c.stroke()}}
+const HITS=[3.72,3.9,5.75,6.4,8.4];
 window.seek=t=>{
- let sx=0,sy=0;for(const h of HITS)if(t>=h&&t<h+.4){const a=26*(1-(t-h)/.4)**2;sx+=a*Math.sin((t-h)*95);sy+=a*Math.cos((t-h)*117)}
- const Z=$('stage');Z.style.transform=`translate(${sx}px,${sy}px) scale(${1+Math.min(.03,Math.hypot(sx,sy)/500)})`;
- bg(t);
- show('s1',t<3.4);show('s2',t>=3.4&&t<7.4);show('s3',t>=7.4&&t<13.4);show('s4',t>=13.4&&t<15.4);show('s5',t>=15.4);
- if(t<3.4){$('clip').getContext('2d').drawImage(im[Math.min(N-1,Math.round(t*30))],0,0)}
- if(t>=3.4&&t<7.4){slam('m1',t,3.43);if(t>=4.4)T('m1',1,0,0,0,0);
-  const a=back(p(t,4.4,.45)),b=inn(p(t,5.7,.22));up('m2',t,4.4);if(t>=5.7)T('m2',1,0,-300*b,0,1-b);
-  $('card').style.transform=`perspective(1600px) translateY(${1100*(1-a)+1500*b}px) rotateY(${-16+14*p(t,4.4,1.3)}deg) rotateZ(${4-3*a+30*b}deg)`;$('card').style.opacity=t<4.4?0:1;
-  // rewind the hook, then play it again
-  const u=t-4.4,f=u<.55?100-u/.55*62:38+(u-.55)*83;if(t>=4.4)$('mini').getContext('2d').drawImage(im[Math.max(0,Math.min(100,Math.round(f)))],0,0);
-  slam('m3',t,5.92);slam('m4',t,6.42);if(t>7.2){const z=inn(p(t,7.2,.2));for(const e of['m3','m4'])T(e,1+2.5*z,0,0,0,1-z)}}
- if(t>=7.4&&t<13.4){const q=out(p(t,7.4,.4)),x=inn(p(t,13.2,.2));
-  $('paper').style.transform=`perspective(1800px) translateY(${1300*(1-q)-200*x}px) rotateX(${34*(1-q)}deg) scale(${(1+.03*p(t,7.8,5.4))*(1-.6*x)})`;$('paper').style.opacity=1-x;
-  up('q0',t,7.5);if(t>=8.4)T('q0',1,0,0,0,0);
-  const n=t<8.4?0:t<9.4?3:t<10.4?2:t<11.4?1:0,ph=(t-8.4)%1;$('q1').textContent=n?bn(n):t>=11.4?'Larynx!':'';
-  if(n)T('q1',1+.9*(1-out(cl(ph*4))));else if(t>=11.4)slam('q1',t,11.5);if(x)T('q1',1,0,0,0,1-x);
-  $('bar').style.transform=`scaleX(${1-p(t,8.4,3)})`;$('bar').style.opacity=t<7.8?0:1;
-  for(let i=0;i<4;i++){const e=$('op'+i),r=out(p(t,7.75+i*.09,.3));T(e,1,-90*(1-r),0,0,r*(t>11.6&&i>1?1-.68*p(t,11.6,.25):1));
-   e.children[0].style.transform=`scaleX(${i==1?out(p(t,11.5,.3)):0})`;e.children[3].style.opacity=i<2?p(t,i==1?11.75:12.05,.2):0;
-   // the target ring hunts between options while the clock runs
-   const hunt=t>=8.4&&t<11.1&&[0,1,3,1,0,2,1,0,1][Math.floor((t-8.4)/.3)]==i;e.children[1].style.boxShadow=hunt||(i==1&&t>=11.1)?'0 0 0 9px #FFB11F':'none'}
-  // the ink dot drops in from the camera, like the car in reverse
-  const d=p(t,11.12,.28),b=$('op1').children[1].getBoundingClientRect(),z0=1+Math.min(.03,Math.hypot(sx,sy)/500);
-  const bx=(b.left+b.width/2-540-sx)/z0+540,by=(b.top+b.height/2-960-sy)/z0+960;
-  $('dot').style.left=bx-44+'px';$('dot').style.top=by-44+'px';T('dot',(1+20*(1-inn(d)))*(t<13.2?1:1-x),(1-d)*-150,(1-d)*260,0,d>0?cl(d*2.2)*(1-x):0);
-  up('q2',t,12.2);if(x)T('q2',1,0,0,0,1-x)}
- if(t>=13.4&&t<15.4){const x=inn(p(t,15.18,.22));const c=Math.min(25,Math.floor(p(t,13.6,1.05)*25.01));$('n').textContent=bn(Math.max(1,c));T('g1',1,0,0,0,p(t,13.4,.12)*(1-x));up('g2',t,14.65);if(x)T('g2',1,0,0,0,1-x);
-  [...$('grid').children].forEach((e,i)=>{const r=back(p(t,13.4+((i%5)+(i/5|0))*.02,.25)),X=134+(i%5)*170+66,Y=540+(i/5|0)*170+66;T(e,r*(1-.7*x),(540-X)*x,(860-Y)*x,0,cl(r)*(1-x*.6));
-   const f=back(p(t,13.6+i*.042,.16));e.children[0].style.transform=`scale(${f})`})}
- if(t>=15.4){for(const[o,f,w,h,a]of[['o1','f1',W1,300,15.7],['o2','f2',W2,240,15.86]]){const r=out(p(t,15.4,.25));
-   $(o).style.transform=`translateX(${-w/2}px)`;$(o).style.transformOrigin='50% 50%';$(o).style.opacity=r;
-   const d=p(t,a,.3),s=1/(1+22*(1-d)**1.6);$(f).style.transformOrigin='50% 50%';$(f).style.transform=`translate(${-w/2}px,${(900-(o=='o1'?710:950))*(1-d)}px) scale(${s})`;$(f).style.opacity=d>0?1:0}
-  const l=back(p(t,16.25,.35));T('logo',.4+.6*l,0,0,0,p(t,16.25,.12));up('b1',t,16.6);up('b2',t,17.0);
-  const s=back(p(t,17.4,.35));T('sb',.7+.3*s,0,0,0,p(t,17.4,.12));const q='Breaking School MCQ';const k=Math.floor(p(t,17.7,1.1)*q.length);$('ty').innerHTML=q.slice(0,k)+(Math.floor(t*3)%2||k<q.length?'<span class="y">|</span>':'');up('b3',t,17.9)}
- // loop: iris opens straight back onto frame 0
- const L=$('loop').getContext('2d');L.clearRect(0,0,1080,1920);const v=p(t,20.0,.34);if(v>0){L.save();L.beginPath();L.arc(540,860,1420*inn(v)+2,0,7);L.clip();L.drawImage(im[0],0,0);L.restore();L.strokeStyle='#FFB11F';L.lineWidth=26;L.beginPath();L.arc(540,860,1420*inn(v)+2,0,7);L.stroke()}
- $('fl').style.opacity=t>=3.4&&t<3.6?.0:t>=11.4&&t<11.6?.45*(1-(t-11.4)/.2):t>=16&&t<16.25?.6*(1-(t-16)/.25):0;
-};
-window.ready=(async()=>{await document.fonts.load('10px K','কA');await document.fonts.load('10px M','কA');await load;await Promise.all([...document.images].map(i=>i.decode()));W1=$('o1').offsetWidth;W2=$('o2').offsetWidth;return{DUR,FPS,W1,W2}})();
+ let sx=0,sy=0;for(const h of HITS)if(t>=h&&t<h+.4){const a=24*(1-(t-h)/.4)**2;sx+=a*Math.sin((t-h)*95);sy+=a*Math.cos((t-h)*117)}
+ $('stage').style.transform=`translate(${sx}px,${sy}px) scale(${1+Math.min(.03,Math.hypot(sx,sy)/500)})`;
+ const hook=t<3.4;show('s1',hook);show('s2',!hook);
+ if(hook)$('clip').getContext('2d').drawImage(im[Math.min(N-1,Math.round(t*30))],0,0);
+ else{bg(t);
+  fit(1,t,3.42,540-540,190);fit(2,t,3.6,0,-50);
+  // the title never leaves: full size, then a header, then back for the search card
+  const m=io(p(t,5.2,.35)),e=io(p(t,9.2,.35));T('tt',1-.48*m+.33*e,0,-490*m+370*e);
+  const lo=back(p(t,4.05,.3))*(1-p(t,5.2,.15))+back(p(t,9.45,.3));T('logo',.4+.6*lo,0,0,0,cl(lo*2));
+  up('a1',t,4.3);if(t>5.15)T('a1',1,0,-60*p(t,5.15,.2),0,1-p(t,5.15,.2));
+  const ax=inn(p(t,7.2,.2)),bx=inn(p(t,9.1,.2));
+  show('A',t>=5.4&&t<7.4);if(t>=5.4&&t<7.4){T('A',1,-1080*ax);$('o3').style.opacity=p(t,5.4,.1);fit(3,t,5.45,-190,130);up('k1',t,5.8);stamp('fr1',t,6.2);
+   [...$('tiles').children].forEach((n,i)=>{const r=back(p(t,5.55+i*.015,.2));T(n,r,0,0,0,cl(r));n.children[0].style.transform=`scale(${back(p(t,5.8+i*.045,.15))})`;n.children[1].style.opacity=p(t,5.8+i*.045,.1)})}
+  show('B',t>=7.2&&t<9.3);if(t>=7.2&&t<9.3){T('B',1,0,500*bx,0,1-bx);for(const[i,a,r,d]of[[1,7.25,-5,-1],[2,7.45,5,1]]){const q=back(p(t,a,.4));T('d'+i,1,900*(1-q),0,r+18*(1-q),t>=a?1:0);up('t'+i,t,a+.2)}
+   document.querySelectorAll('.tk').forEach((n,i)=>n.style.strokeDashoffset=46*(1-p(t,7.6+i*.1,.15)));document.querySelectorAll('#d2 .hl').forEach((n,i)=>n.style.transform=`scaleX(${out(p(t,7.8+i*.1,.2))})`);stamp('fr2',t,8.2)}
+  show('C',t>=9.3);if(t>=9.3){up('e1',t,9.3);const s=back(p(t,9.55,.3));T('sb',.7+.3*s,0,0,0,p(t,9.55,.12));const q='Breaking School MCQ',k=Math.floor(p(t,9.75,.75)*q.length);$('ty').innerHTML=q.slice(0,k)+(Math.floor(t*3)%2||k<q.length?'<span class="y">|</span>':'');up('e2',t,10.1)}}
+ const L=$('loop').getContext('2d');L.clearRect(0,0,1080,1920);const v=p(t,11.6,.34);if(v>0){const r=1420*inn(v)+2;L.save();L.beginPath();L.arc(540,860,r,0,7);L.clip();L.drawImage(im[0],0,0);L.restore();L.strokeStyle='#FFB11F';L.lineWidth=26;L.beginPath();L.arc(540,860,r,0,7);L.stroke()}
+ $('fl').style.opacity=t>=3.9&&t<4.15?.55*(1-(t-3.9)/.25):t>=6.4&&t<6.6?.3*(1-(t-6.4)/.2):0};
+window.ready=(async()=>{await document.fonts.load('10px K','কA');await document.fonts.load('10px M','কA');await load;await Promise.all([...document.images].map(i=>i.decode()));for(const k of[1,2,3])W[k]=$('o'+k).offsetWidth;return{DUR,FPS,W,free:["fr1","fr2"].map(i=>[$(i).scrollWidth,$(i).clientWidth])}})();
 </script></html>

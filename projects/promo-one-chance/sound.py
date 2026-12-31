@@ -1,7 +1,7 @@
 """Sound design for the one-chance promo. Usage: python3 sound.py <hook_clip.mp4> <out.wav> [voice.wav]"""
 import subprocess, sys, wave
 import numpy as np
-SR, DUR = 48000, 20.4
+SR, DUR = 48000, 12.0
 N = int(SR * DUR); L = np.zeros(N); R = np.zeros(N); rng = np.random.default_rng(3)
 tt = lambda d: np.arange(int(SR * d)) / SR
 def add(x, t, g=1.0, pan=0.0):
@@ -24,30 +24,29 @@ raw = subprocess.run(["ffmpeg","-v","error","-i",sys.argv[1],"-t","4.5","-ac","1
 c = np.frombuffer(raw, np.float32).astype(float); f = np.ones(len(c)); k = int(.8*SR); f[-k:] = np.linspace(1,0,k)**2; add(c*f, 0, 1.5)
 # bed: 120 bpm, starts on the cut; drops out for the countdown, returns on the answer
 roots = [41.2, 41.2, 49.0, 36.7]; T = 3.9
-while T < 19.9:
-    calm = 8.4 <= T < 11.4; beat = round((T-3.4)/.5); r = roots[(beat//4) % 4]
-    if not calm: add(kick(), T, .5); add(noise(.05, 6000, 12000)*np.exp(-tt(.05)*70), T+.25, .13, .3)
+while T < 11.5:
+    beat = round((T-3.4)/.5); r = roots[(beat//4) % 4]
+    add(kick(), T, .5); add(noise(.05, 6000, 12000)*np.exp(-tt(.05)*70), T+.25, .13, .3)
     for o in (0, .25):
-        q = tt(.24); add(np.tanh(2.2*np.sin(2*np.pi*r*2*q))*np.exp(-q*9)*np.minimum(1,q*200), T+o, .1 if calm else .2)
-    if beat % 2 and not calm: add(noise(.14, 900, 6000)*np.exp(-tt(.14)*28), T, .2)
+        q = tt(.24); add(np.tanh(2.2*np.sin(2*np.pi*r*2*q))*np.exp(-q*9)*np.minimum(1,q*200), T+o, .2)
+    if beat % 2: add(noise(.14, 900, 6000)*np.exp(-tt(.14)*28), T, .2)
     T += .5
-add(boom(), 3.43, .55)
-add(whoosh(.35), 4.25, .4); add(whoosh(.5), 5.35, .5); add(boom(.7), 5.92, .6); add(boom(1.2), 6.42, .9)
-add(whoosh(.4), 7.1, .55); add(boom(.5), 7.42, .4)
-for i in range(4): add(tick(900+i*120), 7.8+i*.09, .16)
-for i in range(3): add(tick(1500+i*250, .12), 8.4+i, .5); add(tick(1100, .06), 8.9+i, .22)
-q = tt(3); add(np.sin(2*np.pi*(180*q+45*q*q))*(q/3)**2, 8.4, .07); add(whoosh(.7), 10.7, .5)
-add(boom(1.0), 11.4, .85)
-for i, h in enumerate((659, 830, 988, 1319)): add(bell(h), 11.5+i*.06, .15, (-.4, .4, -.2, .2)[i])
-add(tick(500, .15), 12.05, .25); add(whoosh(.3), 12.0, .25); add(whoosh(.3), 13.12, .4)
-for i in range(25): add(tick(600*2**(i/14), .06), 13.6+i*.042, .24, (i % 5 - 2)*.2)
-add(boom(.6), 14.65, .5); add(whoosh(.55), 15.35, .7)
-add(boom(1.0), 16.0, .7); add(boom(1.5), 16.16, .85)
-for i, h in enumerate((330, 494, 659, 988)): add(bell(h, 1.6), 16.16, .1, (-.5, .5, -.2, .2)[i])
-for a in (16.6, 17.0, 17.9): add(whoosh(.22), a-.1, .16)
-add(tick(1300, .1), 17.45, .25)
-for i in range(19): add(tick(2300+rng.integers(-200, 200), .03), 17.7+i*1.1/19, .16)
-add(whoosh(.45), 19.9, .5)
+# title locks into its outline
+add(boom(.8), 3.72, .6); add(boom(1.5), 3.9, .9)
+for i, h in enumerate((330, 494, 659, 988)): add(bell(h, 1.4), 3.9, .11, (-.5, .5, -.2, .2)[i])
+add(whoosh(.22), 4.2, .18)
+# 14 classes, FREE stamp
+add(whoosh(.35), 5.1, .55); add(boom(.8), 5.75, .7)
+for i in range(14): add(tick(700*2**(i/12), .06), 5.8+i*.045, .22, (i % 7 - 3)*.15)
+add(boom(1.0), 6.4, .8); add(bell(988), 6.4, .13)
+# suggestion + marked book, FREE stamp
+add(whoosh(.3), 7.1, .55); add(whoosh(.3), 7.4, .4)
+for i in range(4): add(tick(1200+i*150), 7.6+i*.1, .16); add(noise(.12, 2500, 6000)*np.exp(-tt(.12)*15), 7.8+i*.1, .1, .3)
+add(boom(1.0), 8.4, .8); add(bell(1319), 8.4, .12)
+# search
+add(whoosh(.35), 9.05, .55); add(tick(1300, .1), 9.6, .25)
+for i in range(19): add(tick(2300+rng.integers(-200, 200), .03), 9.75+i*.75/19, .16)
+add(whoosh(.45), 11.5, .5)
 if len(sys.argv) > 3:   # voice: duck the bed under it
     raw = subprocess.run(["ffmpeg","-v","error","-i",sys.argv[3],"-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout
     v = np.zeros(N); x = np.frombuffer(raw, np.float32)[:N]; v[:len(x)] = x

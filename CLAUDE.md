@@ -48,10 +48,12 @@ When the owner uploads a viral/satisfying clip with no class in it, make a 9:16 
 1. Use only the 3-5 s with the strongest tension, ending on its impact. Crop out the clip's own banner.
    **No added text, shading or sound on the hook** (owner's rule): it must look like a raw post, not a scripted ad.
    Our text starts only after the cut to motion graphics; the loop's last frame is the raw clip too.
-2. Find the clip's **mechanic** (fit the outline, one chance, ...) and rebuild it as motion graphics: hook ->
-   "the exam works the same way" -> a playable MCQ -> MCQ BOOSTER -> YouTube search bar -> loop to frame 0.
+2. **Goal is awareness, not teaching.** Right after the hook go straight to the promotion, in this order:
+   MCQ BOOSTER ("MCQ প্রস্তুতি Level Up করো") -> ১৪টা ক্লাস FREE -> সাজেশন + দাগানো বই FREE -> YouTube search
+   "Breaking School MCQ" -> loop to frame 0. About 12 s total. No sample MCQ, no story text, nothing extra
+   before the promotion. Echo the clip's **mechanic** only in how the titles move (e.g. fly in, fit the outline).
 3. Style: near-black, white, brand yellow `#FFB11F`; CC Anek. Keep text out of the bottom 400 px.
-4. Only real facts: MCQ from the SSC syllabus, no invented numbers, prices or "free" claims.
+4. Only real facts. Owner-confirmed (Dec 2026): 14 free classes, free suggestion, free marked book.
 Example, voice-line timing and commands: `projects/promo-one-chance/`. Renderer: `engine/promo/render.js`.
 
 ## Key rules (details in docs/STYLE_GUIDE.md)
