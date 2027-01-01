@@ -1,0 +1,9 @@
+# Pinned versions that engine/selftest.py passed with (Python 3.13). Install: bash engine/setup.sh
+faster-whisper==1.2.1
+opencv-python-headless==5.1.0.95
+fonttools==4.69.1
+brotli==1.2.1
+numpy==2.5.3
+pillow>=12
+yt-dlp>=2026.12.12
+gdown==7.0.1

@@ -3,3 +3,10 @@
 *.raw
 __pycache__/
 engine/fonts/LiAdor*
+node_modules/
+motion/*/assets/
+motion/*/.hyperframes/
+motion/*/renders/
+*.work/
+*.mp3
+*.m4a

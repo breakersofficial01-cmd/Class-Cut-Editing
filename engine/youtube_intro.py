@@ -58,8 +58,7 @@ if FPS == int(FPS):
     FPS = int(FPS)
 KX, KY = FW / W, FH / H          # design -> frame scale
 CAP = cfg["caption_style"]
-NOTO = "/usr/share/fonts/truetype/noto/"
-EMOJI_FONT = NOTO + "NotoColorEmoji.ttf"
+EMOJI_FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "emoji", "NotoColorEmoji.ttf")
 
 COLORS = {  # ASS is &HBBGGRR&
     "yellow": "&H00F2FF&", "green": "&H2AFF3C&", "red": "&H2A2AFF&", "white": "&HFFFFFF&"}
@@ -488,7 +487,7 @@ def boom():
 
 KIT = {"swish": swish, "swoosh": swoosh, "bubble": bubble, "sparkle": sparkle, "alert": alert,
        "marker": marker, "boom": boom}
-hits = list(cfg["sfx"])
+hits = list(cfg.get("sfx", []))
 for t0, _ in cfg["leaks"]:
     hits.append(["sparkle", t0 - 0.05, 0.9])
     hits.append(["swoosh", t0 - 0.25, 0.4])

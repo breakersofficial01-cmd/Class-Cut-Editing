@@ -51,11 +51,18 @@ and rotate so consecutive clips never share a style.
   the only accent color.
 - Write "Hard" instead of হঠাৎ.
 
+## Toolkit
+`docs/TOOLKIT.md` lists every tool, which job it is for, and what is deliberately not in the repo. For edits
+outside the house styles (cut, join, 9:16, subtitles, music, compress...) use `engine/toolbox.py`. For styles F
+and H and for title cards use `motion/`. After changing anything in `engine/`, run `python3 engine/selftest.py`.
+
 ## Layout
 - `engine/youtube_intro.py`: the renderer (zooms, light leaks, stickers, 3D captions, SFX kit, mix).
 - `engine/style/house_style.json`: approved style values (fonts, sizes, glow, SFX level).
-- `engine/setup.sh`, `fetch.sh`, `transcribe.py`, `analyze.py`: session setup, Drive download,
-  Bangla transcript, clip analysis.
+- `engine/setup.sh`, `fetch.sh`, `transcribe.py`, `analyze.py`: session setup (runs by itself at session
+  start), Drive download and folder listing, Bangla transcript, clip analysis.
+- `engine/toolbox.py`, `selftest.py`: general edits, and a check that every tool works.
+- `motion/`: HTML + GSAP motion graphics rendered to MP4. `vendor/skills/`: MIT-licensed reference skills.
 - `projects/<slug>/youtube.json`: per-video content (zooms, leaks, captions). The gold example is
   `projects/tarunasthi-mcq11/`.
 - `engine/render.py`, `overlays.py`, `build.sh`: older 9:16 shorts pipeline (rejected for YouTube intros;
@@ -67,4 +74,5 @@ and rotate so consecutive clips never share a style.
 - Li Ador Noirrit fonts are licensed (Lipighor) and **git-ignored**. If `engine/fonts/LiAdorNoirrit-*.ttf`
   are missing, ask the owner to upload them
   (the owner re-uploads them every session by choice; `engine/setup.sh` auto-installs uploads).
-- Never commit videos, audio or fonts. Work in the scratchpad and deliver with SendUserFile.
+- **This repo is public.** Never commit videos, audio, licensed fonts, student data or keys (the open-licence
+  fonts in `engine/` are fine). Work in the scratchpad and deliver with SendUserFile.
