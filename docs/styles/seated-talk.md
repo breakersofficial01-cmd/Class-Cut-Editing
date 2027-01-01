@@ -30,3 +30,12 @@ a zoom change or B-roll. Show the owner the first result, since class edits neve
 
 One look for the whole video. `clips.py` renders the A and B captions; H and B-roll need `motion/` or sourced
 footage. `clips.py` edits heavily only for `hook` seconds, so set `hook` to the full length for these.
+
+## First one made: `projects/ssc-practice-talk/` (Jan 2027, version 1, not yet approved)
+Render: `python3 engine/talk.py projects/ssc-practice-talk/talk.json <source> <out>` (`--still 1.5,20` for quick checks).
+- Made before the online research, at the owner's request. Research should still improve it.
+- Look: white + yellow captions with a dark outline under the chin, red only for warnings, face zooms, numbered
+  steps panel, exam-paper cut-away, end card.
+- Word timing: whisper large-v3 stalled on this recording. Aligning the owner's own transcript to the audio in
+  pieces of 10 s or less worked. Check each join for leftover syllables of the removed sentence.
+- Phone recordings can be very quiet (-33.6 LUFS here): `talk.py` raises the voice to about -14.

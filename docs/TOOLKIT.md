@@ -9,6 +9,7 @@ runs by itself at session start (`.claude/settings.json`). Check a machine with 
 |---|---|
 | First 20 s of a YouTube video (House style) | `youtube-intro` skill → `engine/youtube_intro.py` |
 | Clips from a long class, styles A, B, C, D, E, G, I | `engine/clips.py` + `docs/styles/` |
+| Vertical seated talk to camera | `engine/talk.py`, example `projects/ssc-practice-talk/talk.json` |
 | Styles F (promo) and H (announcement), title cards, animated diagrams | `motion/` (HTML + GSAP → MP4) |
 | Download from Drive / list a Drive folder | `engine/fetch.sh <link> out.mp4`, `engine/fetch.sh --list <folder>` |
 | Bangla transcript with word times | `engine/transcribe.py` (about 9x the clip's length on CPU) |

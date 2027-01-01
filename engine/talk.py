@@ -1,0 +1,347 @@
+#!/usr/bin/env python3
+"""Render a vertical seated talk (one person close to the phone) from a spec.
+
+usage: python3 engine/talk.py <spec.json> <source.mp4> <out.mp4> [--still t1,t2,...]   (--still: PNGs only)
+
+Every time in the spec is a SOURCE time in seconds, except "title"[...] and "end_card"[...] lengths.
+spec = {
+  "cuts":     [[start, end], ...],                 # parts of the source to keep, in order
+  "anchor":   [x, y],                              # point that stays put when zooming (the face), 0-1
+  "zooms":    [[t, from, to], ...],                # hard change at t, then slow drift until the next one
+  "title":    {"sec": 3.1, "tag": "..", "lines": ["..", "*key*"]},
+  "captions": [[start, end, "first line|second *key* line"], ...],     # *key* yellow, !key! red
+  "steps":    {"at":, "end":, "items": [[t, "text"], ...]},            # numbered list on a dark panel
+  "marks":    {"at":, "end":, "score": "১৮/৩০", "label": ".."},        # exam-paper cut-away
+  "end_card": {"sec": 2.4, "lines": ["..", "..", ".."]},
+  "sfx":      [["pop", t, gain], ...]
+}
+"""
+import json
+import os
+import subprocess
+import sys
+import wave
+from concurrent.futures import ProcessPoolExecutor
+from functools import lru_cache
+
+import cv2
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+ENGINE = os.path.dirname(os.path.abspath(__file__))
+S = json.load(open(sys.argv[1]))
+SRC, OUT = sys.argv[2], sys.argv[3]
+W, H, FPS, SR = 1080, 1920, 30, 48000
+TMP = OUT + ".work"
+os.makedirs(TMP, exist_ok=True)
+CAP_Y = S.get("caption_y", 1265)                       # centre of captions: under the chin, above the app buttons
+YEL, RED, WHITE, INK = (255, 222, 0), (255, 70, 60), (255, 255, 255), (12, 12, 16)
+CUTS = [[round(a * FPS) / FPS, round(b * FPS) / FPS] for a, b in S["cuts"]]
+BODY = sum(b - a for a, b in CUTS)
+ENDSEC = S.get("end_card", {}).get("sec", 0)
+TOTAL = BODY + ENDSEC
+
+
+def to_out(t):
+    """source time -> output time (None when that moment was cut out)"""
+    o = 0.0
+    for a, b in CUTS:
+        if a - 0.04 <= t <= b + 0.04:
+            return o + min(max(t, a), b) - a
+        o += b - a
+    return None
+
+
+def must(t, what):
+    o = to_out(t)
+    if o is None:
+        sys.exit(f"{what}: source time {t} is inside a part that was cut out")
+    return o
+
+
+CAPS = [(must(a, c), must(b, c), c) for a, b, c in S["captions"]]
+ZOOMS = [(must(t, "zoom"), a, b) for t, a, b in S["zooms"]]
+
+
+@lru_cache(None)
+def font(name, size):
+    return ImageFont.truetype(os.path.join(ENGINE, "fonts", name), size, layout_engine=ImageFont.Layout.RAQM)
+
+
+def parse(line):
+    """'a *b* !c!' -> [(text, colour)]"""
+    out, cur, col = [], "", WHITE
+    for i, ch in enumerate(line):
+        flip = ch == "*" or (ch == "!" and ("!" in line[i + 1:] or col == RED) and (col == RED or (i == 0 or line[i - 1] == " ")))
+        if flip:
+            if cur:
+                out.append((cur, col))
+            cur, col = "", (WHITE if col != WHITE else (YEL if ch == "*" else RED))
+        else:
+            cur += ch
+    return out + ([(cur, col)] if cur else [])
+
+
+@lru_cache(64)
+def text_block(text, size=92, key=112, maxw=960):
+    """Centred lines with a heavy dark outline and soft shadow (readable on the light shirt)."""
+    rows = []
+    for line in text.split("|"):
+        parts = parse(line)
+        k = 1.0
+        while True:
+            fs = [(t, c, font("CCAnekBlack.ttf", int((key if c != WHITE else size) * k))) for t, c in parts]
+            w = sum(f.getlength(t) for t, _, f in fs)
+            if w <= maxw:
+                break
+            k *= maxw / w * 0.99
+        rows.append((fs, w))
+    lh = [int(max(f.size for _, _, f in fs) * 1.22) for fs, _ in rows]
+    im = Image.new("RGBA", (W, sum(lh) + 80))
+    sh = Image.new("RGBA", im.size)
+    for target in (sh, im):
+        d, y = ImageDraw.Draw(target), 40
+        for (fs, w), h in zip(rows, lh):
+            x = (W - w) / 2
+            base = y + h * 0.74
+            for t, c, f in fs:
+                if target is sh:
+                    d.text((x, base + 8), t, font=f, fill=(0, 0, 0, 190), anchor="ls", stroke_width=12, stroke_fill=(0, 0, 0, 190))
+                else:
+                    d.text((x, base), t, font=f, fill=INK, anchor="ls", stroke_width=10, stroke_fill=INK)
+                x += f.getlength(t)
+            if target is im:                       # faces after every outline, so outlines never cover letters
+                x = (W - w) / 2
+                for t, c, f in fs:
+                    d.text((x, base), t, font=f, fill=c, anchor="ls")
+                    x += f.getlength(t)
+            y += h
+    return Image.alpha_composite(sh.filter(ImageFilter.GaussianBlur(9)), im)
+
+
+def put(f, im, cx, cy, scale=1.0, alpha=1.0):
+    if alpha <= 0.01:
+        return
+    if abs(scale - 1) > 0.004:
+        im = im.resize((max(2, int(im.width * scale)), max(2, int(im.height * scale))), Image.BILINEAR)
+    a = np.asarray(im)
+    x, y = int(cx - im.width / 2), int(cy - im.height / 2)
+    x0, y0, x1, y1 = max(0, x), max(0, y), min(W, x + im.width), min(H, y + im.height)
+    if x1 <= x0 or y1 <= y0:
+        return
+    a = a[y0 - y:y1 - y, x0 - x:x1 - x]
+    m = a[..., 3:4].astype(np.float32) * (alpha / 255)
+    f[y0:y1, x0:x1] = (f[y0:y1, x0:x1] * (1 - m) + a[..., :3] * m).astype(np.uint8)
+
+
+def pop(p):
+    """0..1 -> scale with a small overshoot"""
+    return 1.0 if p >= 1 else 0.72 + 0.28 * (1 + 2.2 * (p - 1) ** 3 + 1.2 * (p - 1) ** 2)
+
+
+def ease(p):
+    p = min(1, max(0, p))
+    return 1 - (1 - p) ** 3
+
+
+@lru_cache(None)
+def panel(w, h, col=(14, 15, 22, 225), r=44, line=None):
+    im = Image.new("RGBA", (w, h))
+    ImageDraw.Draw(im).rounded_rectangle((2, 2, w - 3, h - 3), r, fill=col, outline=line, width=4 if line else 0)
+    return im
+
+
+@lru_cache(None)
+def step_row(n, text):
+    im = Image.new("RGBA", (880, 130))
+    d = ImageDraw.Draw(im)
+    d.ellipse((18, 15, 118, 115), fill=YEL)
+    d.text((68, 88), "০১২৩৪৫"[n], font=font("CCAnekBlack.ttf", 70), fill=INK, anchor="ms")
+    d.text((156, 88), text, font=font("CCAnekBlack.ttf", 66), fill=WHITE, anchor="ls")
+    return im
+
+
+@lru_cache(None)
+def tag(text, size=54):
+    f = font("CCAnekBlack.ttf", size)
+    w = int(f.getlength(text)) + 70
+    im = panel(w, int(size * 1.75), YEL + (255,), 28).copy()
+    ImageDraw.Draw(im).text((w / 2, size * 1.2), text, font=f, fill=INK, anchor="ms")
+    return im
+
+
+@lru_cache(None)
+def paper(score, label):
+    im = panel(640, 760, (250, 250, 246, 255), 26).copy()
+    d = ImageDraw.Draw(im)
+    d.text((48, 96), label, font=font("CCAnekBlack.ttf", 56), fill=(30, 32, 44), anchor="ls")
+    d.line((48, 124, 592, 124), fill=(200, 200, 205), width=4)
+    for i, ok in enumerate((1, 0, 1, 1, 0, 0)):
+        y = 185 + i * 62
+        d.rounded_rectangle((120, y - 10, 120 + (420, 360, 450, 330, 400, 370)[i], y + 10), 10, fill=(214, 216, 224))
+        if ok:
+            d.line((56, y, 72, y + 15, 98, y - 18), fill=(30, 160, 80), width=9)
+        else:
+            d.line((58, y - 16, 92, y + 16), fill=(220, 40, 40), width=9)
+            d.line((92, y - 16, 58, y + 16), fill=(220, 40, 40), width=9)
+    d.ellipse((135, 555, 505, 740), outline=(220, 40, 40), width=10)
+    d.text((320, 680), score, font=font("CCAnekBlack.ttf", 92), fill=(220, 40, 40), anchor="ms")
+    return im.rotate(-5, expand=True, resample=Image.BICUBIC)
+
+
+def soft(f, dark):
+    s = cv2.GaussianBlur(cv2.resize(f, (135, 240), interpolation=cv2.INTER_AREA), (0, 0), 7)
+    return (cv2.resize(s, (W, H), interpolation=cv2.INTER_LINEAR) * dark).astype(np.uint8)
+
+
+# gentle grade: lift the face, a little more colour
+_x = np.arange(256) / 255.0
+LUT = np.clip((_x ** 0.9 * 1.02) * 255, 0, 255).astype(np.uint8)
+
+
+def compose(raw, t):
+    f = cv2.LUT(raw, LUT)
+    z0 = next((i for i in range(len(ZOOMS) - 1, -1, -1) if t >= ZOOMS[i][0] - 1e-6), 0)
+    a, b = ZOOMS[z0][1:]
+    end = ZOOMS[z0 + 1][0] if z0 + 1 < len(ZOOMS) else BODY
+    z = a + (b - a) * min(1, max(0, (t - ZOOMS[z0][0]) / max(0.1, end - ZOOMS[z0][0])))
+    ax, ay = S["anchor"]
+    f = cv2.warpAffine(f, np.float32([[z, 0, (1 - z) * ax * W], [0, z, (1 - z) * ay * H]]), (W, H), flags=cv2.INTER_CUBIC)
+
+    ec = S.get("end_card")
+    if ec and t >= BODY:
+        q = t - BODY
+        f = (f * (1 - ease(q / 0.25)) + soft(f, 0.34) * ease(q / 0.25)).astype(np.uint8)
+        put(f, text_block(ec["lines"][0], 84, 84), W / 2, 700, pop(q / 0.3), ease(q / 0.2))
+        put(f, text_block(ec["lines"][1], 130, 150), W / 2, 880, pop((q - 0.15) / 0.3), ease((q - 0.15) / 0.2))
+        put(f, tag(ec["lines"][2], 76), W / 2, 1090 + 8 * np.sin(q * 6), pop((q - 0.35) / 0.3), ease((q - 0.35) / 0.2))
+        return f
+
+    mk = S.get("marks")
+    if mk:
+        a, b = must(mk["at"], "marks"), must(mk["end"], "marks")
+        if a <= t < b:
+            f = soft(f, 0.42)
+            put(f, paper(mk["score"], mk["label"]), W / 2, 760 + 500 * (1 - ease((t - a) / 0.28)), 1 + 0.03 * (t - a))
+    st = S.get("steps")
+    if st:
+        a, b = must(st["at"], "steps"), must(st["end"], "steps")
+        if a <= t < b:
+            n = len(st["items"])
+            al = ease((t - a) / 0.2) * ease((b - t) / 0.15)
+            ph = 150 * n + 50
+            put(f, panel(940, ph, line=YEL + (255,)), W / 2, CAP_Y + 20, 1, al)
+            for i, (at, txt) in enumerate(st["items"]):
+                q = t - must(at, "step")
+                put(f, step_row(i + 1, txt), W / 2 + 60 * (1 - ease(q / 0.25)), CAP_Y + 20 - ph / 2 + 100 + i * 150, 1, ease(q / 0.2) * al)
+    ti = S.get("title")
+    if ti and t < ti["sec"]:
+        al = ease((ti["sec"] - t) / 0.15)
+        put(f, tag(ti["tag"]), W / 2, CAP_Y - 225, 1, al)
+        put(f, text_block("|".join(ti["lines"]), 88, 148), W / 2, CAP_Y, 1 + 0.04 * ease(t / ti["sec"]), al)
+    for a, b, c in CAPS:
+        if a <= t < b:
+            put(f, text_block(c), W / 2, CAP_Y, pop((t - a) / 0.16), ease((t - a) / 0.08))
+    return f
+
+
+def chunk(job):
+    i, o0, src0, n = job
+    path = os.path.join(TMP, f"v{i:03d}.mp4")
+    dec = subprocess.Popen(["ffmpeg", "-v", "error", "-nostdin", "-ss", f"{src0:.4f}", "-i", SRC, "-frames:v", str(n), "-r", str(FPS),
+                            "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
+                            "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", str(S.get("crf", 23)), "-maxrate", "9M", "-bufsize", "18M", "-pix_fmt", "yuv420p", "-threads", "2", path],
+                           stdin=subprocess.PIPE)
+    last = None
+    for k in range(n):
+        buf = dec.stdout.read(W * H * 3)
+        if len(buf) == W * H * 3:
+            last = np.frombuffer(buf, np.uint8).reshape(H, W, 3)
+        if last is None:
+            raise RuntimeError(f"no frames at {src0}")
+        enc.stdin.write(compose(last, o0 + k / FPS).tobytes())
+    enc.stdin.close()
+    dec.stdout.close()
+    dec.wait()
+    if enc.wait():
+        raise RuntimeError("encoder failed")
+    return path
+
+
+def still(t):
+    o = 0.0
+    for a, b in CUTS:
+        if t < o + b - a:
+            s = a + t - o
+            break
+        o += b - a
+    else:
+        s = CUTS[-1][1] - 2 / FPS
+    buf = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-ss", f"{s:.3f}", "-i", SRC, "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                         capture_output=True).stdout
+    p = os.path.join(TMP, f"still_{t:05.1f}.png")
+    Image.fromarray(compose(np.frombuffer(buf, np.uint8).reshape(H, W, 3), t)).save(p)
+    return p
+
+
+def sfx_track(path):
+    rng = np.random.default_rng(7)
+    t_ = lambda d: np.arange(int(SR * d)) / SR
+
+    def whoosh():
+        t = t_(0.34)
+        n = np.convolve(rng.standard_normal(len(t)), np.ones(9) / 9, "same")
+        return 0.9 * n * np.sin(np.pi * t / 0.34) ** 2
+    kit = {"pop": lambda: 0.5 * np.sin(2 * np.pi * (480 * t_(0.09) + 5500 * t_(0.09) ** 2)) * np.exp(-t_(0.09) / 0.022),
+           "whoosh": whoosh,
+           "hit": lambda: 0.9 * np.sin(2 * np.pi * (80 * t_(0.5) - 40 * t_(0.5) ** 2)) * np.exp(-t_(0.5) / 0.13),
+           "ding": lambda: 0.3 * sum(a * np.sin(2 * np.pi * 1320 * h * t_(0.7)) for h, a in ((1, 1), (2, .4), (3, .2))) * np.exp(-t_(0.7) / 0.18)}
+    tr = np.zeros(int(SR * (TOTAL + 1)))
+    hits = [(n, must(t, "sfx"), g) for n, t, g in S.get("sfx", [])]
+    if ENDSEC:
+        hits += [("whoosh", BODY - 0.1, 0.6), ("ding", BODY + 0.35, 0.7)]
+    for n, at, g in hits:
+        s = kit[n]()
+        i = max(0, int(at * SR))
+        tr[i:i + len(s)] += g * s[:len(tr) - i]
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes((np.clip(tr, -1, 1) * 32767).astype(np.int16).tobytes())
+
+
+def main():
+    if "--still" in sys.argv:
+        ts = [float(x) for x in sys.argv[sys.argv.index("--still") + 1].split(",")]
+        with ProcessPoolExecutor(4) as ex:
+            print("\n".join(ex.map(still, ts)))
+        return
+    jobs, o = [], 0.0
+    for a, b in CUTS:
+        n = round((b - a) * FPS)
+        for k in range(0, n, 240):
+            jobs.append((len(jobs), o + k / FPS, a + k / FPS, min(240, n - k)))
+        o += n / FPS
+    if ENDSEC:
+        jobs.append((len(jobs), o, CUTS[-1][1] - 2 / FPS, round(ENDSEC * FPS)))
+    sfx, lst = os.path.join(TMP, "sfx.wav"), os.path.join(TMP, "list.txt")
+    sfx_track(sfx)
+    with ProcessPoolExecutor(4) as ex:
+        parts = list(ex.map(chunk, jobs))
+    with open(lst, "w") as fh:
+        fh.writelines(f"file '{os.path.abspath(p)}'\n" for p in parts)
+    fc = "".join(f"[1:a]atrim={a:.4f}:{b:.4f},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={b - a - 0.03:.4f}:d=0.03[a{i}];"
+                 for i, (a, b) in enumerate(CUTS))
+    fc += "".join(f"[a{i}]" for i in range(len(CUTS))) + (
+        f"concat=n={len(CUTS)}:v=0:a=1,highpass=f=80,afftdn=nr=12:nf=-50,acompressor=threshold=-36dB:ratio=3:attack=8:release=150:makeup=4,"
+        f"loudnorm=I=-14.5:TP=-2:LRA=7,aresample={SR},apad=pad_dur={ENDSEC}[v];[2:a]volume={S.get('sfx_volume', 0.35)}[fx];"
+        "[v][fx]amix=inputs=2:normalize=0:duration=first,volume=3.4dB,alimiter=limit=0.84:level=false[a]")
+    subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-i", SRC, "-i", sfx, "-filter_complex", fc,
+                    "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{TOTAL:.3f}", "-movflags", "+faststart", OUT], check=True)
+    print(json.dumps({"out": OUT, "sec": round(TOTAL, 2), "captions": len(CAPS)}))
+
+
+if __name__ == "__main__":
+    main()
