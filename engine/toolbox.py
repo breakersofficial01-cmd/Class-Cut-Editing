@@ -225,7 +225,8 @@ def c_compress(a):
     if video < 80:
         sys.exit(f"{a.mb} MB is too small for {p['dur']:.0f}s of video")
     h = next(h for h, least in ((1080, 2200), (720, 900), (480, 350), (360, 0)) if video >= least)
-    vf = f"scale=-2:'min(ih,{h})'"
+    # h is the short side, so vertical videos are not shrunk to a tiny width
+    vf = f"scale=-2:'min(ih,{h})'" if p["w"] >= p["h"] else f"scale='min(iw,{h})':-2"
     with tempfile.TemporaryDirectory() as tmp:
         common = ["-i", a.src, "-map", "0:v", "-vf", vf, "-c:v", "libx264", "-preset", "medium",
                   "-b:v", f"{video:.0f}k", "-pix_fmt", "yuv420p", "-passlogfile", os.path.join(tmp, "p")]
