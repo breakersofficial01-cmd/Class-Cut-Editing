@@ -10,6 +10,11 @@ When the owner sends a class video or Drive link and says something like "edit t
 follow `docs/STYLE_GUIDE.md` exactly. The goal is one render that is right first time. Don't re-ask
 style questions: they were settled with the owner and are written down there.
 
+## First check: what kind of video is it?
+Not every video is edited the same way (owner's instruction, Jan 2027). **Standing at the board** → the class
+styles below. **Sitting on a chair, giving a speech** → `docs/styles/seated-talk.md`, not the class styles or
+the `youtube-intro` recipe. Anything else → look at it first and propose an approach.
+
 ## Clips from long lectures (Reels/Shorts) — style library
 When cutting several clips from a long class, never edit randomly: pick one style per clip from
 **`docs/styles/README.md`** (styles A–I plus the House gold-3D intro, studied from the owner's 9
