@@ -1,7 +1,8 @@
 # Seated talks (owner on a chair, speaking to camera)
 
 **Status: first proposal, Jan 2027. The owner has not yet sent a seated video or approved a sample.** The owner
-said only that these must not be edited like the standing board classes. Update this file after the first one.
+said only that these must not be edited like the standing board classes, and that the edit must come from
+**`docs/RESEARCH_FIRST.md`**. What is below is a fallback; research findings replace it.
 
 **How to recognise it:** the owner is sitting and giving a speech. There is usually no board, slide or MCQ.
 Decide the format from `analyze.py`'s contact sheet before choosing any style.

@@ -11,9 +11,11 @@ follow `docs/STYLE_GUIDE.md` exactly. The goal is one render that is right first
 style questions: they were settled with the owner and are written down there.
 
 ## First check: what kind of video is it?
-Not every video is edited the same way (owner's instruction, Jan 2027). **Standing at the board** → the class
-styles below. **Sitting on a chair, giving a speech** → `docs/styles/seated-talk.md`, not the class styles or
-the `youtube-intro` recipe. Anything else → look at it first and propose an approach.
+Not every video is edited the same way (owner's instruction, Jan 2027).
+- **MCQ / board class clips** → the reference styles and workflow below.
+- **Anything new** (sitting on a chair giving a speech, vlog, promo, other) → follow `docs/RESEARCH_FIRST.md`:
+  watch the owner's video, find the best-performing videos of that kind online, and apply the best editing.
+  Do not force a class style onto it. Seated-talk starting notes: `docs/styles/seated-talk.md`.
 
 ## Clips from long lectures (Reels/Shorts) — style library
 When cutting several clips from a long class, never edit randomly: pick one style per clip from

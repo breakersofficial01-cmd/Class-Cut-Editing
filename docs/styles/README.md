@@ -33,7 +33,8 @@ a new reference, study it, add a spec to `catalog.md` and a row above (or note i
 - No top/bottom banners, CTAs, progress bars or answer reveals.
 
 ## How to choose a style for a clip
-0. If the owner is **sitting and giving a speech**, stop here and use `seated-talk.md`.
+0. These styles are for MCQ / board class clips. For any other kind of video, stop here and follow
+   `docs/RESEARCH_FIRST.md`.
 1. Read the clip's transcript and decide what kind of moment it is:
    - motivational / "why learn this" → **B**
    - MCQ with a trap, numbers, units, a common mistake → **C**
