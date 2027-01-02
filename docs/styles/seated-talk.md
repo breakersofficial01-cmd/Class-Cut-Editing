@@ -66,3 +66,10 @@ Spec: `projects/study-distraction-talk/talk.json`. Same style as version 2 above
   alerts, never real app logos.
 - When the talker sits low in frame, put captions at `caption_y` about 1440 so they stay off the beard.
 - YouTube's own transcript with its second marks is good enough to align word times; fix its spelling by hand.
+
+## Caption style for talks: "promo" (owner's choice, 2 Jan 2027)
+The owner rejected the heavy black outline with yellow and red key words, and asked for the text of the MCQ Booster phonk promos
+("aura farming" videos, `projects/promo-*` on branch `claude/busy-darwin-qg9nwk`). Set `"caption_style": "promo"`:
+Anek Bangla Black, white, **no outline**, soft shadow over a darkened lower third; `*key*` in amber #FFB11F; `!key!` in dark text on an
+amber box, tilted 3 degrees, stamping in on the word; plain lines rise; end card on the promo's dark background with light streaks.
+One box per caption at most, kept for the word that matters. No red.

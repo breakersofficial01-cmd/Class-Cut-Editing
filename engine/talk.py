@@ -20,6 +20,7 @@ spec = {
                {"kind": "lock", "at":, "end":, "shut": t, "label":}],                              # phone locks at t
   "auto_grade": [0.35, 0.2, 0.62, 0.58],           # face box x0,y0,x1,y1: removes haze and evens out the light
   "end_card": {"sec": 2.4, "lines": ["..", "..", ".."]},
+  "caption_style": "promo",                        # white without outline, *key* amber, !key! on an amber box that stamps in
   "sfx":      [["pop", t, gain], ...]
 }
 """
@@ -43,6 +44,9 @@ TMP = OUT + ".work"
 os.makedirs(TMP, exist_ok=True)
 CAP_Y = S.get("caption_y", 1265)                       # centre of captions: under the chin, above the app buttons
 YEL, RED, WHITE, INK = (255, 222, 0), (255, 70, 60), (255, 255, 255), (12, 12, 16)
+PROMO = S.get("caption_style") == "promo"              # the MCQ Booster promo look (owner's choice, Jan 2027)
+if PROMO:
+    YEL, INK = (255, 177, 31), (23, 19, 11)
 CUTS = [[round(a * FPS) / FPS, round(b * FPS) / FPS] for a, b in S["cuts"]]
 BODY = sum(b - a for a, b in CUTS)
 ENDSEC = S.get("end_card", {}).get("sec", 0)
@@ -90,8 +94,76 @@ def parse(line):
 
 
 @lru_cache(64)
+def promo_block(text, size=90, key=124, maxw=940):
+    """White heavy letters, no outline; amber key words; !word! sits on an amber box. Tilted when it has a box."""
+    rows, pad = [], 30
+    for line in text.split("|"):
+        parts, k = [(t.strip(), c) for t, c in parse(line) if t.strip()], 1.0
+        while True:
+            fs = [(t, c, font("CCAnekBlack.ttf", int((size if c == WHITE else key) * k))) for t, c in parts]
+            ws = [f.getlength(t) + (2 * pad if c == RED else 0) for t, c, f in fs]
+            gap = 24 * k
+            w = sum(ws) + gap * (len(ws) - 1)
+            if w <= maxw:
+                break
+            k *= maxw / w * 0.99
+        rows.append((fs, ws, w, gap))
+    lh = [int(max(f.size * (1.42 if c == RED else 1.16) for _, c, f in fs)) for fs, *_ in rows]
+    im, sh = Image.new("RGBA", (W, sum(lh) + 160)), Image.new("RGBA", (W, sum(lh) + 160))
+    d, ds, y = ImageDraw.Draw(im), ImageDraw.Draw(sh), 80
+    for (fs, ws, w, gap), h in zip(rows, lh):
+        x, big = (W - w) / 2, max(f.size for _, _, f in fs)
+        base = y + h / 2 + big * 0.27
+        for (t, c, f), wt in zip(fs, ws):
+            if c == RED:
+                box = (x, base - f.size * 0.93, x + wt, base + f.size * 0.37)
+                ds.rounded_rectangle([v + o for v, o in zip(box, (0, 12, 0, 12))], 26, fill=(0, 0, 0, 200))
+                d.rounded_rectangle(box, 26, fill=YEL)
+                d.text((x + pad, base), t, font=f, fill=INK, anchor="ls")
+            else:
+                ds.text((x, base + 7), t, font=f, fill=(0, 0, 0, 255), anchor="ls", stroke_width=5, stroke_fill=(0, 0, 0, 255))
+                d.text((x, base), t, font=f, fill=c, anchor="ls")
+            x += wt + gap
+        y += h
+    out = Image.alpha_composite(sh.filter(ImageFilter.GaussianBlur(13)), im)
+    return out.rotate(3, resample=Image.BICUBIC) if any(c == RED for fs, *_ in rows for _, c, _ in fs) else out
+
+
+@lru_cache(1)
+def promo_shade():
+    """Darkens the bottom of the picture so white text reads without an outline."""
+    y = np.clip((np.arange(H) - (CAP_Y - 330)) / 300, 0, 1)
+    return (1 - 0.52 * y * y * (3 - 2 * y)).astype(np.float32)[:, None, None]
+
+
+@lru_cache(1)
+def promo_rays():
+    return np.random.default_rng(7).random((110, 4)) * (2 * np.pi, 1, 0.9, 1) + (0, 0, 0.35, 0)
+
+
+def promo_bg(q):
+    """Warm dark background with light streaks rushing outwards, as in the promo."""
+    yy, xx = np.mgrid[0:H:8, 0:W:8]
+    g = np.clip(np.hypot(xx - 540, yy - 900) / 1150, 0, 1)[..., None]
+    f = np.where(g < .55, np.array([58, 40, 6]) + (np.array([21, 15, 5]) - np.array([58, 40, 6])) * g / .55,
+                 np.array([21, 15, 5]) + (np.array([7, 5, 3]) - np.array([21, 15, 5])) * (g - .55) / .45)
+    f = cv2.resize(f.astype(np.float32), (W, H)).astype(np.uint8)
+    top = f.copy()
+    for a, o, v, k in promo_rays():
+        z = (o + (q + 1) * v * .8) % 1
+        r0 = 140 + 1300 * z * z
+        r1 = r0 + 20 + 260 * z * z
+        col = [int(c * (.55 if k > .7 else .16) * z) for c in (YEL if k > .7 else WHITE)]
+        cv2.line(top, (int(540 + np.cos(a) * r0), int(900 + np.sin(a) * r0)), (int(540 + np.cos(a) * r1), int(900 + np.sin(a) * r1)),
+                 col, int(1 + 7 * z * z), cv2.LINE_AA)
+    return np.maximum(f, top)
+
+
+@lru_cache(64)
 def text_block(text, size=92, key=112, maxw=960):
     """Centred lines with a heavy dark outline and soft shadow (readable on the light shirt)."""
+    if PROMO:
+        return promo_block(text, size, key)
     rows = []
     for line in text.split("|"):
         parts = parse(line)
@@ -379,6 +451,13 @@ def compose(raw, t, src_t=0.0):
     f = cv2.warpAffine(f, np.float32([[z, 0, (1 - z) * ax * W], [0, z, (1 - z) * ay * H]]), (W, H), flags=cv2.INTER_CUBIC)
 
     ec = S.get("end_card")
+    if PROMO and ec and t >= BODY:
+        q = t - BODY
+        f = (f * (1 - ease(q / 0.2)) + promo_bg(q) * ease(q / 0.2)).astype(np.uint8)
+        for txt, size, y, at in ((ec["lines"][0], 170, 690, 0.1), (ec["lines"][1], 120, 920, 0.45), (ec["lines"][2], 84, 1130, 0.8)):
+            p = ease((q - at) / 0.2)
+            put(f, promo_block(txt, size, size), W / 2, y, 1 + (1.6 if "!" in txt else 0.5) * (1 - p), p)
+        return f
     if ec and t >= BODY:
         q = t - BODY
         f = (f * (1 - ease(q / 0.25)) + soft(f, 0.34) * ease(q / 0.25)).astype(np.uint8)
@@ -398,6 +477,8 @@ def compose(raw, t, src_t=0.0):
         if a <= t < b:
             f = soft(f, 0.42)
             draw_card(f, c, t, a)
+    if PROMO:
+        f = (f * promo_shade()).astype(np.uint8)
     st = S.get("steps")
     if st:
         a, b = must(st["at"], "steps"), must(st["end"], "steps")
@@ -416,7 +497,10 @@ def compose(raw, t, src_t=0.0):
         put(f, tag(ti["tag"]), W / 2, CAP_Y - 225, 1, al)
         put(f, text_block("|".join(ti["lines"]), 88, 148), W / 2, CAP_Y, 1 + 0.04 * ease((t - t0) / ti["sec"]), al)
     for a, b, c in CAPS:
-        if a <= t < b:
+        if a <= t < b and PROMO:                     # boxes stamp down from large, plain lines rise
+            p = ease((t - a) / 0.14)
+            put(f, text_block(c), W / 2, CAP_Y + (0 if "!" in c else 46 * (1 - p)), 1 + (0.9 * (1 - p) if "!" in c else 0), p)
+        elif a <= t < b:
             put(f, text_block(c), W / 2, CAP_Y, pop((t - a) / 0.16), ease((t - a) / 0.08))
     return f
 
