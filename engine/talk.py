@@ -13,7 +13,12 @@ spec = {
   "steps":    {"at":, "end":, "items": [[t, "text"], ...]},            # numbered list on a dark panel
   "marks":    {"at":, "end":, "score": "১৮/৩০", "label": ".."},        # exam-paper cut-away
   "cards":    [{"kind": "calendar", "at":, "end":, "label":, "days": 7},
-               {"kind": "mcq", "at":, "end":, "question":, "options": [4], "picked": 0, "right": 1}],
+               {"kind": "mcq", "at":, "end":, "question":, "options": [4], "picked": 0, "right": 1},
+               {"kind": "notifs", "at":, "end":, "items": [[t, "emoji", "title", "text"], ...]},      # phone alerts piling up
+               {"kind": "routine", "at":, "end":, "label":, "rows": [["time", "emoji", "text"], ...], "pick": 1},
+               {"kind": "timer", "at":, "end":, "minutes": 30, "label":},
+               {"kind": "lock", "at":, "end":, "shut": t, "label":}],                              # phone locks at t
+  "auto_grade": [0.35, 0.2, 0.62, 0.58],           # face box x0,y0,x1,y1: removes haze and evens out the light
   "end_card": {"sec": 2.4, "lines": ["..", "..", ".."]},
   "sfx":      [["pop", t, gain], ...]
 }
@@ -227,6 +232,104 @@ def mcq(question, options, picked, right):
     return im.rotate(-2, expand=True, resample=Image.BICUBIC)
 
 
+BN = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+
+
+@lru_cache(None)
+def emoji(ch, size):
+    im = Image.new("RGBA", (136, 128))
+    ImageDraw.Draw(im).text((0, 0), ch, font=ImageFont.truetype(os.path.join(ENGINE, "assets/emoji/NotoColorEmoji.ttf"), 109), embedded_color=True)
+    im = im.crop(im.getbbox())
+    return im.resize((int(im.width * size / im.height), size), Image.LANCZOS)
+
+
+@lru_cache(None)
+def notif(icon, title, text):
+    im = panel(900, 176, (250, 250, 252, 250), 44).copy()
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((30, 30, 146, 146), 30, fill=(232, 234, 242))
+    e = emoji(icon, 76)
+    im.alpha_composite(e, (88 - e.width // 2, 50))
+    d.text((180, 78), title, font=font("CCAnekBlack.ttf", 52), fill=INK, anchor="ls")
+    d.text((180, 138), text, font=font("CCAnekSemi.ttf", 42), fill=(95, 98, 112), anchor="ls")
+    d.ellipse((836, 36, 866, 66), fill=RED)
+    return im
+
+
+@lru_cache(None)
+def routine(label, rows, pick):
+    """A day plan; row `pick` is highlighted (-1: none yet)."""
+    im = panel(900, 170 + 150 * len(rows), (250, 250, 246, 255), 34).copy()
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((2, 2, 897, 130), 34, fill=YEL)
+    d.text((450, 90), label, font=font("CCAnekBlack.ttf", 68), fill=INK, anchor="ms")
+    for i, (at, icon, text) in enumerate(rows):
+        y, on = 155 + i * 150, i == pick
+        d.rounded_rectangle((36, y, 864, y + 130), 24, fill=(222, 246, 229) if on else (236, 237, 242), outline=(30, 160, 80) if on else None, width=7)
+        d.text((70, y + 84), at, font=font("CCAnekSemi.ttf", 48), fill=(70, 72, 84), anchor="ls")
+        im.alpha_composite(emoji(icon, 70), (400, y + 30))
+        d.text((510, y + 86), text, font=font("CCAnekBlack.ttf", 60), fill=INK, anchor="ls")
+    return im
+
+
+@lru_cache(None)
+def timer(left, whole, label):
+    im = Image.new("RGBA", (1240, 1400))
+    d = ImageDraw.Draw(im)
+    d.ellipse((40, 40, 1200, 1200), fill=(14, 15, 22, 235))
+    d.arc((90, 90, 1150, 1150), 0, 360, fill=(60, 62, 74), width=64)
+    d.arc((90, 90, 1150, 1150), -90, -90 + 360 * left / whole, fill=YEL, width=64)
+    im = im.resize((620, 700), Image.LANCZOS)
+    d = ImageDraw.Draw(im)
+    d.text((310, 345), f"{left // 60:02d}:{left % 60:02d}".translate(BN), font=font("CCAnekBlack.ttf", 126), fill=WHITE, anchor="ms")
+    d.text((310, 435), label, font=font("CCAnekSemi.ttf", 54), fill=YEL, anchor="ms")
+    return im
+
+
+@lru_cache(None)
+def phone(shut, label):
+    im = Image.new("RGBA", (460, 800))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((4, 4, 455, 795), 62, fill=(24, 25, 32), outline=(190, 193, 204), width=8)
+    d.rounded_rectangle((28, 28, 431, 771), 42, fill=(8, 8, 12) if shut else (70, 110, 220))
+    d.rounded_rectangle((170, 48, 290, 74), 13, fill=(24, 25, 32))
+    if shut:
+        e = emoji("🔒", 220)
+        im.alpha_composite(e, (230 - e.width // 2, 240))
+        d.text((230, 590), label, font=font("CCAnekBlack.ttf", 60), fill=YEL, anchor="ms")
+    else:
+        for i, ch in enumerate("💬📸🎮🎵📺🛒"):
+            e = emoji(ch, 100)
+            im.alpha_composite(e, (135 + 190 * (i % 2) - e.width // 2, 150 + 190 * (i // 2)))
+    return im
+
+
+def draw_card(f, c, t, a):
+    q, cy, rise = t - a, 760, 500 * (1 - ease((t - a) / 0.28))
+    k = c["kind"]
+    if k == "notifs":                               # newest on top, older ones pushed down
+        ts = [must(i[0], "notification") for i in c["items"]]
+        for i, (_, icon, title, text) in enumerate(c["items"]):
+            if t >= ts[i]:
+                below = sum(ease((t - x) / 0.2) for x in ts[i + 1:] if t >= x)
+                p = ease((t - ts[i]) / 0.2)
+                put(f, notif(icon, title, text), W / 2 + 9 * np.sin(q * 60) * max(0, 1 - (t - ts[i]) / 0.3), 330 + 196 * below - 200 * (1 - p), 1, p)
+        return
+    if k == "lock":
+        shut = must(c["shut"], "lock")
+        put(f, phone(t >= shut, c["label"]), W / 2, cy + rise, 1 + (0.06 * max(0, 1 - (t - shut) / 0.2) if t >= shut else 0))
+        return
+    if k == "calendar":
+        im = calendar(c["label"], int(min(c["days"], 1 + q / 0.11)))
+    elif k == "mcq":
+        im = mcq(c["question"], tuple(c["options"]), c["picked"], c["right"] if q > 0.9 else -1)
+    elif k == "routine":
+        im = routine(c["label"], tuple(map(tuple, c["rows"])), c["pick"] if q > 0.9 else -1)
+    else:
+        im = timer(int(c["minutes"] * 60 - q * 4), c["minutes"] * 60, c["label"])
+    put(f, im, W / 2, cy + rise, 1 + 0.02 * q)
+
+
 def soft(f, dark):
     s = cv2.GaussianBlur(cv2.resize(f, (135, 240), interpolation=cv2.INTER_AREA), (0, 0), 7)
     return (cv2.resize(s, (W, H), interpolation=cv2.INTER_LINEAR) * dark).astype(np.uint8)
@@ -237,8 +340,37 @@ _x = np.arange(256) / 255.0
 LUT = np.clip((_x ** 0.9 * 1.02) * 255, 0, 255).astype(np.uint8)
 
 
-def compose(raw, t):
-    f = cv2.LUT(raw, LUT)
+def measure_light():
+    """Haze level and face brightness 5 times a second, smoothed, for auto_grade."""
+    path = os.path.join(TMP, "light.json")
+    x0, y0, x1, y1 = S["auto_grade"]
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", SRC, "-vf", "fps=5,scale=108:192", "-f", "rawvideo", "-pix_fmt", "gray", "-"],
+                         capture_output=True, check=True).stdout
+    v = np.frombuffer(raw, np.uint8).reshape(-1, 192, 108)
+    face = v[:, int(y0 * 192):int(y1 * 192), int(x0 * 108):int(x1 * 108)]
+    m = np.stack([np.percentile(v, 1, axis=(1, 2)), np.median(face, axis=(1, 2))], 1)
+    m = np.stack([np.convolve(np.pad(c, 2, "edge"), np.ones(5) / 5, "valid") for c in m.T], 1)
+    json.dump(m.tolist(), open(path, "w"))
+
+
+@lru_cache(1)
+def light():
+    return np.array(json.load(open(os.path.join(TMP, "light.json"))))
+
+
+def graded(raw, src_t):
+    if "auto_grade" not in S:
+        return cv2.LUT(raw, LUT)
+    m = light()
+    p = [np.interp(src_t * 5, np.arange(len(m)), c) / 255 for c in m.T]
+    b = 0.85 * p[0]
+    g = float(np.clip(np.log(0.46) / np.log(max(0.05, (p[1] - b) / (1 - b))), 0.55, 1.05))
+    lut = np.clip(np.clip((_x - b) / (1 - b), 0, 1) ** g * 255, 0, 255).astype(np.uint8)
+    return cv2.LUT(raw, lut)
+
+
+def compose(raw, t, src_t=0.0):
+    f = graded(raw, src_t)
     z0 = next((i for i in range(len(ZOOMS) - 1, -1, -1) if t >= ZOOMS[i][0] - 1e-6), 0)
     a, b = ZOOMS[z0][1:]
     end = ZOOMS[z0 + 1][0] if z0 + 1 < len(ZOOMS) else BODY
@@ -265,9 +397,7 @@ def compose(raw, t):
         a, b = must(c["at"], "card"), must(c["end"], "card")
         if a <= t < b:
             f = soft(f, 0.42)
-            im = calendar(c["label"], int(min(c["days"], 1 + (t - a) / 0.11))) if c["kind"] == "calendar" \
-                else mcq(c["question"], tuple(c["options"]), c["picked"], c["right"] if t - a > 0.9 else -1)
-            put(f, im, W / 2, 760 + 500 * (1 - ease((t - a) / 0.28)), 1 + 0.02 * (t - a))
+            draw_card(f, c, t, a)
     st = S.get("steps")
     if st:
         a, b = must(st["at"], "steps"), must(st["end"], "steps")
@@ -306,7 +436,7 @@ def chunk(job):
             last = np.frombuffer(buf, np.uint8).reshape(H, W, 3)
         if last is None:
             raise RuntimeError(f"no frames at {src0}")
-        enc.stdin.write(compose(last, o0 + k / FPS).tobytes())
+        enc.stdin.write(compose(last, o0 + k / FPS, src0 + k / FPS).tobytes())
     enc.stdin.close()
     dec.stdout.close()
     dec.wait()
@@ -327,7 +457,7 @@ def still(t):
     buf = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-ss", f"{s:.3f}", "-i", SRC, "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
                          capture_output=True).stdout
     p = os.path.join(TMP, f"still_{t:05.1f}.png")
-    Image.fromarray(compose(np.frombuffer(buf, np.uint8).reshape(H, W, 3), t)).save(p)
+    Image.fromarray(compose(np.frombuffer(buf, np.uint8).reshape(H, W, 3), t, s)).save(p)
     return p
 
 
@@ -359,6 +489,8 @@ def sfx_track(path):
 
 
 def main():
+    if "auto_grade" in S:
+        measure_light()
     if "--still" in sys.argv:
         ts = [float(x) for x in sys.argv[sys.argv.index("--still") + 1].split(",")]
         with ProcessPoolExecutor(4) as ex:

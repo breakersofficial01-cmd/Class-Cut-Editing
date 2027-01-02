@@ -58,3 +58,11 @@ are nearly unbroken takes.
 
 **Version 2** (`talk_v2.json`) applies this: opens on "অনেকে জাস্ট মার্ক দেখে", inserts for the marked paper, practice
 calendar and wrong MCQ answer, shorter captions, about 58 s.
+
+## Second talk: study distraction (2 Jan 2027, version 1, not yet approved)
+Spec: `projects/study-distraction-talk/talk.json`. Same style as version 2 above, plus:
+- `auto_grade` (face box) for backlit, hazy phone footage or a walk between rooms: it removes haze and keeps the face evenly lit.
+- New cards: `notifs` (alerts piling up; good cover for a look-away), `routine`, `timer`, `lock`. Use invented, generic app
+  alerts, never real app logos.
+- When the talker sits low in frame, put captions at `caption_y` about 1440 so they stay off the beard.
+- YouTube's own transcript with its second marks is good enough to align word times; fix its spelling by hand.
