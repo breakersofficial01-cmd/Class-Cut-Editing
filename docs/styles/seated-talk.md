@@ -1,6 +1,6 @@
 # Seated talks (owner on a chair, speaking to camera)
 
-**Status: first proposal, Jan 2027. The owner has not yet sent a seated video or approved a sample.** The owner
+**Status: researched and made once, Jan 2027; the owner has not approved it yet.** The owner
 said only that these must not be edited like the standing board classes, and that the edit must come from
 **`docs/RESEARCH_FIRST.md`**. What is below is a fallback; research findings replace it.
 
@@ -39,3 +39,22 @@ Render: `python3 engine/talk.py projects/ssc-practice-talk/talk.json <source> <o
 - Word timing: whisper large-v3 stalled on this recording. Aligning the owner's own transcript to the audio in
   pieces of 10 s or less worked. Check each join for leftover syllables of the removed sentence.
 - Phone recordings can be very quiet (-33.6 LUFS here): `talk.py` raises the voice to about -14.
+
+## Research, 1 Jan 2027: 5 exam-advice Shorts (studied on the owner's Mac)
+Views against the median of that creator's 48 listed Shorts. Older videos are compared with current uploads, so
+ratios are rough. Frames and transcripts only: nobody listened to the sound. Correlation, not proof.
+
+| Short | Views / typical | Editing |
+|---|---|---|
+| `8je2-PtU-zY` Ultimate Ivy League Guide (English, 51 s) | 1.73M / 33K | Cut every ~3 s, captions of 1-4 words 69% down, marked paper at 0.5 s, real study footage, one request |
+| `zfHhkL5f0y4` Nandini Sharma (Hindi, 40 s) | 4.03M / 16K | No visible cuts or captions, fixed title, free PDF for a comment |
+| `5nb-DChz_ww` AlorTarikh2.0 (Bangla, 48 s) | 3.34M / 178K | Insert every ~2 s, keyword captions; its film clips are likely copyrighted, do not copy |
+| `E7ruGNcXG_g` Bong Mistry (Bangla, 60 s, 2025) | 867K / 20K | One take, written list, countdown 4 to 1 |
+| `VMwvpRzgps4` Rojgar with Ankit (Hindi, 52 s, 2025) | 1.65M / 274K | Same message as ours; two reframes, no captions |
+
+**Use:** open on the specific mistake, no greeting; face large; real numbers on screen; mistake first, then one
+doable action; few words; 3-4 short inserts; one request at the end; 50-60 s. Do not over-edit: three of the five
+are nearly unbroken takes.
+
+**Version 2** (`talk_v2.json`) applies this: opens on "অনেকে জাস্ট মার্ক দেখে", inserts for the marked paper, practice
+calendar and wrong MCQ answer, shorter captions, about 58 s.

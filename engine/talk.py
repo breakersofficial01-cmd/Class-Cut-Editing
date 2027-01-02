@@ -3,7 +3,7 @@
 
 usage: python3 engine/talk.py <spec.json> <source.mp4> <out.mp4> [--still t1,t2,...]   (--still: PNGs only)
 
-Every time in the spec is a SOURCE time in seconds, except "title"[...] and "end_card"[...] lengths.
+Every time in the spec is a SOURCE time in seconds (cuts may be in any order), except "title"[...] and "end_card"[...] lengths.
 spec = {
   "cuts":     [[start, end], ...],                 # parts of the source to keep, in order
   "anchor":   [x, y],                              # point that stays put when zooming (the face), 0-1
@@ -12,6 +12,8 @@ spec = {
   "captions": [[start, end, "first line|second *key* line"], ...],     # *key* yellow, !key! red
   "steps":    {"at":, "end":, "items": [[t, "text"], ...]},            # numbered list on a dark panel
   "marks":    {"at":, "end":, "score": "১৮/৩০", "label": ".."},        # exam-paper cut-away
+  "cards":    [{"kind": "calendar", "at":, "end":, "label":, "days": 7},
+               {"kind": "mcq", "at":, "end":, "question":, "options": [4], "picked": 0, "right": 1}],
   "end_card": {"sec": 2.4, "lines": ["..", "..", ".."]},
   "sfx":      [["pop", t, gain], ...]
 }
@@ -60,7 +62,7 @@ def must(t, what):
 
 
 CAPS = [(must(a, c), must(b, c), c) for a, b, c in S["captions"]]
-ZOOMS = [(must(t, "zoom"), a, b) for t, a, b in S["zooms"]]
+ZOOMS = sorted((must(t, "zoom"), a, b) for t, a, b in S["zooms"])
 
 
 @lru_cache(None)
@@ -189,6 +191,42 @@ def paper(score, label):
     return im.rotate(-5, expand=True, resample=Image.BICUBIC)
 
 
+@lru_cache(None)
+def calendar(label, done):
+    """Two practice weeks; the first `done` days are ticked."""
+    im = panel(860, 620, (250, 250, 246, 255), 30).copy()
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((2, 2, 857, 130), 30, fill=YEL)
+    d.text((430, 90), label, font=font("CCAnekBlack.ttf", 66), fill=INK, anchor="ms")
+    for i in range(14):
+        x, y = 50 + i % 7 * 110, 190 + i // 7 * 190
+        d.rounded_rectangle((x, y, x + 96, y + 150), 16, fill=(228, 246, 233) if i < done else (234, 235, 240))
+        d.text((x + 48, y + 52), "".join("০১২৩৪৫৬৭৮৯"[int(k)] for k in str(i + 1)), font=font("CCAnekSemi.ttf", 42), fill=(60, 62, 74), anchor="ms")
+        if i < done:
+            d.line((x + 24, y + 100, x + 42, y + 120, x + 74, y + 78), fill=(30, 160, 80), width=12, joint="curve")
+    return im.rotate(2, expand=True, resample=Image.BICUBIC)
+
+
+@lru_cache(None)
+def mcq(question, options, picked, right):
+    """One question with the wrong answer crossed in red; right >= 0 also shows the correct one."""
+    im = panel(880, 720, (250, 250, 246, 255), 30).copy()
+    d = ImageDraw.Draw(im)
+    d.text((56, 110), question, font=font("CCAnekBlack.ttf", 62), fill=INK, anchor="ls")
+    for i, o in enumerate(options):
+        y = 170 + i * 130
+        bad, ok = i == picked, i == right
+        d.rounded_rectangle((50, y, 830, y + 106), 20, fill=(255, 226, 224) if bad else (222, 246, 229) if ok else (236, 237, 242),
+                            outline=(220, 40, 40) if bad else (30, 160, 80) if ok else None, width=7)
+        d.text((90, y + 74), o, font=font("CCAnekSemi.ttf", 54), fill=INK, anchor="ls")
+        if bad:
+            d.line((752, y + 30, 798, y + 76), fill=(220, 40, 40), width=12)
+            d.line((798, y + 30, 752, y + 76), fill=(220, 40, 40), width=12)
+        if ok:
+            d.line((748, y + 54, 768, y + 76, 802, y + 30), fill=(30, 160, 80), width=12, joint="curve")
+    return im.rotate(-2, expand=True, resample=Image.BICUBIC)
+
+
 def soft(f, dark):
     s = cv2.GaussianBlur(cv2.resize(f, (135, 240), interpolation=cv2.INTER_AREA), (0, 0), 7)
     return (cv2.resize(s, (W, H), interpolation=cv2.INTER_LINEAR) * dark).astype(np.uint8)
@@ -223,6 +261,13 @@ def compose(raw, t):
         if a <= t < b:
             f = soft(f, 0.42)
             put(f, paper(mk["score"], mk["label"]), W / 2, 760 + 500 * (1 - ease((t - a) / 0.28)), 1 + 0.03 * (t - a))
+    for c in S.get("cards", []):
+        a, b = must(c["at"], "card"), must(c["end"], "card")
+        if a <= t < b:
+            f = soft(f, 0.42)
+            im = calendar(c["label"], int(min(c["days"], 1 + (t - a) / 0.11))) if c["kind"] == "calendar" \
+                else mcq(c["question"], tuple(c["options"]), c["picked"], c["right"] if t - a > 0.9 else -1)
+            put(f, im, W / 2, 760 + 500 * (1 - ease((t - a) / 0.28)), 1 + 0.02 * (t - a))
     st = S.get("steps")
     if st:
         a, b = must(st["at"], "steps"), must(st["end"], "steps")
@@ -235,10 +280,11 @@ def compose(raw, t):
                 q = t - must(at, "step")
                 put(f, step_row(i + 1, txt), W / 2 + 60 * (1 - ease(q / 0.25)), CAP_Y + 20 - ph / 2 + 100 + i * 150, 1, ease(q / 0.2) * al)
     ti = S.get("title")
-    if ti and t < ti["sec"]:
-        al = ease((ti["sec"] - t) / 0.15)
+    t0 = must(ti["at"], "title") if ti and "at" in ti else 0.0
+    if ti and t0 <= t < t0 + ti["sec"]:
+        al = ease((t0 + ti["sec"] - t) / 0.15) * (ease((t - t0) / 0.1) if t0 else 1)
         put(f, tag(ti["tag"]), W / 2, CAP_Y - 225, 1, al)
-        put(f, text_block("|".join(ti["lines"]), 88, 148), W / 2, CAP_Y, 1 + 0.04 * ease(t / ti["sec"]), al)
+        put(f, text_block("|".join(ti["lines"]), 88, 148), W / 2, CAP_Y, 1 + 0.04 * ease((t - t0) / ti["sec"]), al)
     for a, b, c in CAPS:
         if a <= t < b:
             put(f, text_block(c), W / 2, CAP_Y, pop((t - a) / 0.16), ease((t - a) / 0.08))
