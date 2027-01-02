@@ -73,3 +73,13 @@ The owner rejected the heavy black outline with yellow and red key words, and as
 Anek Bangla Black, white, **no outline**, soft shadow over a darkened lower third; `*key*` in amber #FFB11F; `!key!` in dark text on an
 amber box, tilted 3 degrees, stamping in on the word; plain lines rise; end card on the promo's dark background with light streaks.
 One box per caption at most, kept for the word that matters. No red.
+
+## Caption style "glitch" (owner's request for the timer talk, 2 Jan 2027, not yet approved)
+Copied from the owner's own Short `6F3_KkYz9u4` ("পরীক্ষায় কোন চিত্র আঁকবা?"), as measured by the Mac session. Set
+`"caption_style": "glitch"`; spec: `projects/study-timer-talk/talk.json`.
+- Anek Bangla Bold slanted 11 degrees (stand-in: the original's font is unknown, ask the owner), Poppins Black for English.
+- 1-3 words a line, each line fitted to 85% of the width. Set-up line white #FBFDFB, punch line orange #FFB11F; the whole line changes colour.
+- Enters at full size with 5 frames of red/green/blue split and sliding slices, then holds still, then cuts out. Line 2 glitches in on its word.
+- A leading `~` adds two hollow echoes below: 3 or 4 key lines per video only.
+- No outline, box or glow; the lower body fades to black. Keep the face high (`anchor` y = 1.0, zoom at least 1.15) so text clears the beard.
+- Render came out 2 dB loud with this style's sounds: check loudness and bring it to about -14 LUFS.

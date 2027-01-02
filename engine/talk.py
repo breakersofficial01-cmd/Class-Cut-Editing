@@ -16,11 +16,13 @@ spec = {
                {"kind": "mcq", "at":, "end":, "question":, "options": [4], "picked": 0, "right": 1},
                {"kind": "notifs", "at":, "end":, "items": [[t, "emoji", "title", "text"], ...]},      # phone alerts piling up
                {"kind": "routine", "at":, "end":, "label":, "rows": [["time", "emoji", "text"], ...], "pick": 1},
+               {"kind": "usage", "at":, "end":, "label":, "rows": [["app", "time", share 0-1], ...]},      # screen time bars
                {"kind": "timer", "at":, "end":, "minutes": 30, "label":},
                {"kind": "lock", "at":, "end":, "shut": t, "label":}],                              # phone locks at t
   "auto_grade": [0.35, 0.2, 0.62, 0.58],           # face box x0,y0,x1,y1: removes haze and evens out the light
   "end_card": {"sec": 2.4, "lines": ["..", "..", ".."]},
   "caption_style": "promo",                        # white without outline, *key* amber, !key! on an amber box that stamps in
+           or "glitch": [start, end, "line 1|*line 2*", t2]: *orange line*, line 2 enters at t2, a leading ~ adds hollow echoes
   "sfx":      [["pop", t, gain], ...]
 }
 """
@@ -45,7 +47,8 @@ os.makedirs(TMP, exist_ok=True)
 CAP_Y = S.get("caption_y", 1265)                       # centre of captions: under the chin, above the app buttons
 YEL, RED, WHITE, INK = (255, 222, 0), (255, 70, 60), (255, 255, 255), (12, 12, 16)
 PROMO = S.get("caption_style") == "promo"              # the MCQ Booster promo look (owner's choice, Jan 2027)
-if PROMO:
+GLITCH = S.get("caption_style") == "glitch"            # slanted, colour-split entry (the owner's "কোন চিত্র আঁকবা" Short)
+if PROMO or GLITCH:
     YEL, INK = (255, 177, 31), (23, 19, 11)
 CUTS = [[round(a * FPS) / FPS, round(b * FPS) / FPS] for a, b in S["cuts"]]
 BODY = sum(b - a for a, b in CUTS)
@@ -70,7 +73,8 @@ def must(t, what):
     return o
 
 
-CAPS = [(must(a, c), must(b, c), c) for a, b, c in S["captions"]]
+CAPS = [(must(c[0], c[2]), must(c[1], c[2]), c[2]) for c in S["captions"]]
+LINE2 = {must(c[0], c[2]): must(c[3], c[2]) for c in S["captions"] if len(c) > 3}
 ZOOMS = sorted((must(t, "zoom"), a, b) for t, a, b in S["zooms"])
 
 
@@ -129,9 +133,94 @@ def promo_block(text, size=90, key=124, maxw=940):
     return out.rotate(3, resample=Image.BICUBIC) if any(c == RED for fs, *_ in rows for _, c, _ in fs) else out
 
 
+GLX = 60                                               # room for the sideways glitch shift
+
+
+@lru_cache(64)
+def glitch_line(text, cap, hollow=False):
+    """One slanted line scaled to 85% of the width (height capped), ink only, on transparent."""
+    col = YEL if text.startswith("*") else (251, 253, 251)
+    text = text.strip("*")
+    latin = text.isascii()
+    f = font("Poppins-Black.ttf" if latin else "CCAnekBold.ttf", 300)
+    m = Image.new("L", (int(f.getlength(text)) + 400, 640))
+    d = ImageDraw.Draw(m)
+    if latin:
+        d.text((200, 420), text, font=f, fill=255, anchor="ls")
+    else:
+        x = 200
+        for w in text.split():                       # word gaps a little wider than the font's own
+            d.text((x, 420), w, font=f, fill=255, anchor="ls")
+            x += f.getlength(w + " ") + 26
+        k = np.tan(np.radians(11))
+        m = m.transform(m.size, Image.AFFINE, (1, k, -k * 420, 0, 1, 0), Image.BICUBIC)
+    m = m.crop(m.getbbox())
+    k = min(918 / m.width, cap / m.height)
+    m = m.resize((int(m.width * k), int(m.height * k)), Image.LANCZOS)
+    a = np.pad(np.asarray(m), ((GLX, GLX), (GLX, GLX)))
+    if hollow:
+        b = (a > 110).astype(np.uint8)
+        a = cv2.GaussianBlur((b - cv2.erode(b, np.ones((3, 3), np.uint8))) * 255, (3, 3), 0)
+        a = np.clip(a.astype(np.float32) * 2.4, 0, 255).astype(np.uint8)
+    return a, col
+
+
+def glitch_put(f, text, cap, cy, t, t0):
+    """Frames 0-4: colours split apart and slices slide; clean from frame 5; echoes drop in after that."""
+    echo = text.startswith("~")
+    text = text.lstrip("~")
+    a, col = glitch_line(text, cap)
+    n = int(round((t - t0) * FPS))
+    h, w = a.shape
+    x, y = (W - w) // 2, int(cy - h / 2)
+
+    def blend(mask, colour, yy, k=1.0):
+        y1 = min(H, yy + h)
+        if y1 <= yy:
+            return
+        m = mask[:y1 - yy].astype(np.float32) * (k / 255)
+        part = f[yy:y1, x:x + w].astype(np.float32)
+        f[yy:y1, x:x + w] = (part * (1 - m[..., None] if m.ndim == 2 else 1 - m) + np.array(colour, np.float32) * (m[..., None] if m.ndim == 2 else m)).astype(np.uint8)
+
+    sh = cv2.GaussianBlur(np.roll(a, 6, 0), (0, 0), 11)
+    blend(np.clip(sh.astype(np.float32) * 1.3, 0, 255), (0, 0, 0), y, 0.7)
+    if n < 5:
+        b = a
+        if n < 3:
+            rng = np.random.default_rng(n + int(t0 * 100))
+            b = a.copy()
+            for _ in range(5):
+                s0 = int(rng.integers(0, h - 20))
+                s1 = s0 + int(rng.integers(14, 46))
+                b[s0:s1] = np.roll(b[s0:s1], int(rng.integers(-34, 35)), 1)
+        o = (16, 12, 8, 4, 2)[max(0, n)]
+        blend(np.stack([np.roll(b, -o, 1), b, np.roll(b, o, 1)], -1), col, y)
+    else:
+        blend(a, col, y)
+        if echo:
+            step = h - 2 * GLX + 14
+            e, _ = glitch_line(text, cap, True)
+            for i, k in ((1, 0.95), (2, 0.5)):
+                blend(e, col, y + i * step, k * min(1, max(0, (n - 4 - 2 * i) / 3)))
+
+
+def glitch_caption(f, c, t, a):
+    lines = c.split("|")
+    if len(lines) == 1:
+        glitch_put(f, c, 190, CAP_Y - (20 if c[0] != "~" else 60), t, a)
+    else:
+        glitch_put(f, lines[0], 165, CAP_Y - 92, t, a)
+        b = LINE2.get(a, a)
+        if t >= b - 1e-6:
+            glitch_put(f, lines[1], 165, CAP_Y + 104, t, b)
+
+
 @lru_cache(1)
 def promo_shade():
     """Darkens the bottom of the picture so white text reads without an outline."""
+    if GLITCH:                                       # the reference fades the lower body to black
+        y = np.clip((np.arange(H) - (CAP_Y - 330)) / 420, 0, 1)
+        return (1 - 0.8 * y * y * (3 - 2 * y)).astype(np.float32)[:, None, None]
     y = np.clip((np.arange(H) - (CAP_Y - 330)) / 300, 0, 1)
     return (1 - 0.52 * y * y * (3 - 2 * y)).astype(np.float32)[:, None, None]
 
@@ -376,6 +465,23 @@ def phone(shut, label):
     return im
 
 
+@lru_cache(40)
+def usage(label, rows, p):
+    """Screen-time report whose bars grow with p (0-1)."""
+    im = panel(900, 190 + 190 * len(rows), (250, 250, 246, 255), 34).copy()
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((2, 2, 897, 130), 34, fill=YEL)
+    d.text((450, 90), label, font=font("CCAnekBlack.ttf", 66), fill=INK, anchor="ms")
+    for i, (app, time, share) in enumerate(rows):
+        y = 170 + i * 190
+        d.text((56, y + 62), app, font=font("CCAnekBlack.ttf", 58), fill=INK, anchor="ls")
+        col = (30, 160, 80) if app.startswith("পড়া") else (214, 40, 40)          # study time is the good bar
+        d.text((844, y + 62), time, font=font("CCAnekBlack.ttf", 54), fill=col, anchor="rs")
+        d.rounded_rectangle((56, y + 92, 844, y + 132), 20, fill=(226, 227, 233))
+        d.rounded_rectangle((56, y + 92, 56 + max(40, 788 * share * p), y + 132), 20, fill=col)
+    return im
+
+
 def draw_card(f, c, t, a):
     q, cy, rise = t - a, 760, 500 * (1 - ease((t - a) / 0.28))
     k = c["kind"]
@@ -395,6 +501,8 @@ def draw_card(f, c, t, a):
         im = calendar(c["label"], int(min(c["days"], 1 + q / 0.11)))
     elif k == "mcq":
         im = mcq(c["question"], tuple(c["options"]), c["picked"], c["right"] if q > 0.9 else -1)
+    elif k == "usage":
+        im = usage(c["label"], tuple(map(tuple, c["rows"])), round(ease((q - 0.2) / 0.9) * 30) / 30)
     elif k == "routine":
         im = routine(c["label"], tuple(map(tuple, c["rows"])), c["pick"] if q > 0.9 else -1)
     else:
@@ -436,7 +544,7 @@ def graded(raw, src_t):
     m = light()
     p = [np.interp(src_t * 5, np.arange(len(m)), c) / 255 for c in m.T]
     b = 0.85 * p[0]
-    g = float(np.clip(np.log(0.46) / np.log(max(0.05, (p[1] - b) / (1 - b))), 0.55, 1.05))
+    g = float(np.clip(np.log(S.get("face_level", 0.46)) / np.log(max(0.05, (p[1] - b) / (1 - b))), 0.45, 1.05))
     lut = np.clip(np.clip((_x - b) / (1 - b), 0, 1) ** g * 255, 0, 255).astype(np.uint8)
     return cv2.LUT(raw, lut)
 
@@ -451,6 +559,13 @@ def compose(raw, t, src_t=0.0):
     f = cv2.warpAffine(f, np.float32([[z, 0, (1 - z) * ax * W], [0, z, (1 - z) * ay * H]]), (W, H), flags=cv2.INTER_CUBIC)
 
     ec = S.get("end_card")
+    if GLITCH and ec and t >= BODY:
+        q = t - BODY
+        f = soft(f, 0.34 - 0.24 * ease(q / 0.2))
+        for i, txt in enumerate(ec["lines"]):
+            if q >= 0.1 + 0.3 * i:
+                glitch_put(f, txt, (150, 170, 170, 110)[i], (600, 800, 1020, 1210)[i], q, 0.1 + 0.3 * i)
+        return f
     if PROMO and ec and t >= BODY:
         q = t - BODY
         f = (f * (1 - ease(q / 0.2)) + promo_bg(q) * ease(q / 0.2)).astype(np.uint8)
@@ -477,7 +592,7 @@ def compose(raw, t, src_t=0.0):
         if a <= t < b:
             f = soft(f, 0.42)
             draw_card(f, c, t, a)
-    if PROMO:
+    if PROMO or GLITCH:
         f = (f * promo_shade()).astype(np.uint8)
     st = S.get("steps")
     if st:
@@ -497,7 +612,9 @@ def compose(raw, t, src_t=0.0):
         put(f, tag(ti["tag"]), W / 2, CAP_Y - 225, 1, al)
         put(f, text_block("|".join(ti["lines"]), 88, 148), W / 2, CAP_Y, 1 + 0.04 * ease((t - t0) / ti["sec"]), al)
     for a, b, c in CAPS:
-        if a <= t < b and PROMO:                     # boxes stamp down from large, plain lines rise
+        if a <= t < b and GLITCH:
+            glitch_caption(f, c, t, a)
+        elif a <= t < b and PROMO:                     # boxes stamp down from large, plain lines rise
             p = ease((t - a) / 0.14)
             put(f, text_block(c), W / 2, CAP_Y + (0 if "!" in c else 46 * (1 - p)), 1 + (0.9 * (1 - p) if "!" in c else 0), p)
         elif a <= t < b:
@@ -540,7 +657,7 @@ def still(t):
         s = CUTS[-1][1] - 2 / FPS
     buf = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-ss", f"{s:.3f}", "-i", SRC, "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
                          capture_output=True).stdout
-    p = os.path.join(TMP, f"still_{t:05.1f}.png")
+    p = os.path.join(TMP, f"still_{t:06.2f}.png")
     Image.fromarray(compose(np.frombuffer(buf, np.uint8).reshape(H, W, 3), t, s)).save(p)
     return p
 
@@ -553,7 +670,11 @@ def sfx_track(path):
         t = t_(0.34)
         n = np.convolve(rng.standard_normal(len(t)), np.ones(9) / 9, "same")
         return 0.9 * n * np.sin(np.pi * t / 0.34) ** 2
-    kit = {"pop": lambda: 0.5 * np.sin(2 * np.pi * (480 * t_(0.09) + 5500 * t_(0.09) ** 2)) * np.exp(-t_(0.09) / 0.022),
+    def glitch():
+        t = t_(0.17)
+        n = np.repeat(rng.uniform(-1, 1, len(t) // 24 + 1), 24)[:len(t)]
+        return 0.5 * n * (np.sin(2 * np.pi * 31 * t) > -0.2) * np.exp(-t / 0.09)
+    kit = {"glitch": glitch, "pop": lambda: 0.5 * np.sin(2 * np.pi * (480 * t_(0.09) + 5500 * t_(0.09) ** 2)) * np.exp(-t_(0.09) / 0.022),
            "whoosh": whoosh,
            "hit": lambda: 0.9 * np.sin(2 * np.pi * (80 * t_(0.5) - 40 * t_(0.5) ** 2)) * np.exp(-t_(0.5) / 0.13),
            "ding": lambda: 0.3 * sum(a * np.sin(2 * np.pi * 1320 * h * t_(0.7)) for h, a in ((1, 1), (2, .4), (3, .2))) * np.exp(-t_(0.7) / 0.18)}
