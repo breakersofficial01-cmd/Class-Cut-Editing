@@ -10,6 +10,13 @@ When the owner sends a class video or Drive link and says something like "edit t
 follow `docs/STYLE_GUIDE.md` exactly. The goal is one render that is right first time. Don't re-ask
 style questions: they were settled with the owner and are written down there.
 
+## First check: what kind of video is it?
+Not every video is edited the same way (owner's instruction, Jan 2027).
+- **MCQ / board class clips** → the reference styles and workflow below.
+- **Anything new** (sitting on a chair giving a speech, vlog, promo, other) → follow `docs/RESEARCH_FIRST.md`:
+  watch the owner's video, find the best-performing videos of that kind online, and apply the best editing.
+  Do not force a class style onto it. Seated-talk starting notes: `docs/styles/seated-talk.md`.
+
 ## Clips from long lectures (Reels/Shorts) — style library
 When cutting several clips from a long class, never edit randomly: pick one style per clip from
 **`docs/styles/README.md`** (styles A–I plus the House gold-3D intro, studied from the owner's 9
@@ -51,11 +58,18 @@ and rotate so consecutive clips never share a style.
   the only accent color.
 - Write "Hard" instead of হঠাৎ.
 
+## Toolkit
+`docs/TOOLKIT.md` lists every tool, which job it is for, and what is deliberately not in the repo. For edits
+outside the house styles (cut, join, 9:16, subtitles, music, compress...) use `engine/toolbox.py`. For styles F
+and H and for title cards use `motion/`. After changing anything in `engine/`, run `python3 engine/selftest.py`.
+
 ## Layout
 - `engine/youtube_intro.py`: the renderer (zooms, light leaks, stickers, 3D captions, SFX kit, mix).
 - `engine/style/house_style.json`: approved style values (fonts, sizes, glow, SFX level).
-- `engine/setup.sh`, `fetch.sh`, `transcribe.py`, `analyze.py`: session setup, Drive download,
-  Bangla transcript, clip analysis.
+- `engine/setup.sh`, `fetch.sh`, `transcribe.py`, `analyze.py`: session setup (runs by itself at session
+  start), Drive download and folder listing, Bangla transcript, clip analysis.
+- `engine/toolbox.py`, `selftest.py`: general edits, and a check that every tool works.
+- `motion/`: HTML + GSAP motion graphics rendered to MP4. `vendor/skills/`: MIT-licensed reference skills.
 - `projects/<slug>/youtube.json`: per-video content (zooms, leaks, captions). The gold example is
   `projects/tarunasthi-mcq11/`.
 - `engine/render.py`, `overlays.py`, `build.sh`: older 9:16 shorts pipeline (rejected for YouTube intros;
@@ -67,4 +81,5 @@ and rotate so consecutive clips never share a style.
 - Li Ador Noirrit fonts are licensed (Lipighor) and **git-ignored**. If `engine/fonts/LiAdorNoirrit-*.ttf`
   are missing, ask the owner to upload them
   (the owner re-uploads them every session by choice; `engine/setup.sh` auto-installs uploads).
-- Never commit videos, audio or fonts. Work in the scratchpad and deliver with SendUserFile.
+- **This repo is public.** Never commit videos, audio, licensed fonts, student data or keys (the open-licence
+  fonts in `engine/` are fine). Work in the scratchpad and deliver with SendUserFile.

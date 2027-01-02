@@ -14,6 +14,8 @@ python3 -I engine/analyze.py   work/src.mp4 work/an
 python3 -I engine/youtube_intro.py projects/<slug>/youtube.json work/src.mp4 work/out.mp4
 ```
 
+All tools and resources: `docs/TOOLKIT.md`. Check a machine with `python3 engine/selftest.py`.
+
 ---
 ## History / older pipelines
 

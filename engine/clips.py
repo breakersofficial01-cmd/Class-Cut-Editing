@@ -224,7 +224,7 @@ _emo = {}
 def emoji_img(ch, px):
     key = (ch, px)
     if key not in _emo:
-        f = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", 109)
+        f = ImageFont.truetype(os.path.join(ENGINE, "assets", "emoji", "NotoColorEmoji.ttf"), 109)
         im = Image.new("RGBA", (180, 180))
         ImageDraw.Draw(im).text((90, 90), ch, font=f, embedded_color=True, anchor="mm")
         im = im.crop(im.getbbox()).resize((px, px), Image.LANCZOS)
